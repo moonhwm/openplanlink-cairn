@@ -102,7 +102,14 @@ def pull(link_id, to=150):
         if alt is not None:
             return alt, {"code": 0, "name": None, "via": "otl.block-query"}
         return None, {"err": "★上游 %s：%s" % (code, msg)}
-    return d.get("content", ""), {"code": code, "name": d.get("name")}
+    # ★2026-12-21 加：content 或为 dict（访客操作数据…）⇒ 尽力抽文本（免 c.strip 之 AttributeError）
+    _c = d.get("content", "")
+    if isinstance(_c, dict):
+        _parts = [x for x in _c.values() if isinstance(x, str)]
+        _c = "\n".join(_parts) if _parts else json.dumps(_c, ensure_ascii=False)
+    if not isinstance(_c, str):
+        _c = json.dumps(_c, ensure_ascii=False)
+    return _c, {"code": code, "name": d.get("name")}
 
 
 def _otl_read(link_id, to=150):
