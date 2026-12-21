@@ -1,0 +1,105 @@
+{
+  "schema": "opl-a2a-tree-malleability-selftest/1",
+  "mode": "offline_temp_random_key_independent_recompute",
+  "generated_at_utc": "2026-12-21T20:15:42.395Z",
+  "seat": "qoder-882fec9c",
+  "git_identity": "DF-DOC-01",
+  "target_tool": "openplanlink-mirror/tools/sha3-tree.mjs",
+  "target_schema": "opl-hmac-sha3-512-tree/1",
+  "delivered_tool": "tree_malleability_selftest.mjs (reported reusable self-test, archived for re-run)",
+  "method": "repro.verify: read-only dynamic import of real buildManifest/verifyManifest (line418 import guard does not trigger main/git/network) + independent recompute of leaf/node/root/authInput/MAC; temp random 64B key (randomBytes), zero production key ~/.a2a-hmac-key.bin touch, zero network zero credential, no other-seat file modified.",
+  "focus": "CVE-2012-2459 odd-node-duplication malleability resistance: sha3-tree.mjs merkleRoot line95 duplicates odd last node (opposite of opl-attest/1 promote-not-duplicate). Crosslayer selftest C8 only proved leaf/node domain separation; this file proves duplication malleability is closed by four independent mitigations: file_count MAC binding + unique-path requirement + leaf binds path/size/content + verify full-files-list comparison.",
+  "key_policy": "temp_random_64B_never_persisted_never_echoed",
+  "manifest_observed": {
+    "file_count": 3,
+    "merkle_root16": "7ee82389fdcccfc4",
+    "hmac16": "b3d106fe7fc4f332",
+    "key_id": "selftest-temp",
+    "generated_at": "2026-12-22T00:00:00.000Z"
+  },
+  "criteria": [
+    {
+      "id": "T1",
+      "claim": "genuine 3-file manifest round-trips verifyManifest",
+      "ok": true,
+      "evidence": "verifyManifest=true"
+    },
+    {
+      "id": "T2",
+      "claim": "merkleRoot DUPLICATES odd last node (root_dup==manifest, root_promote!=manifest)",
+      "ok": true,
+      "evidence": "dup16=7ee82389fdcccfc4 promote16=0a285170ff5143c8 manifest16=7ee82389fdcccfc4"
+    },
+    {
+      "id": "T3",
+      "claim": "leaf hash binds path (same content different path => different leaf)",
+      "ok": true,
+      "evidence": "leaf(one)!=leaf(two) for identical content"
+    },
+    {
+      "id": "T4",
+      "claim": "independent leaf recompute (0x00) matches manifest leaves+content; node 0x01 via rootDup",
+      "ok": true,
+      "evidence": "files=3 all leaf+content match"
+    },
+    {
+      "id": "T5",
+      "claim": "buildManifest rejects duplicate file path",
+      "ok": true,
+      "evidence": "duplicate file path"
+    },
+    {
+      "id": "T6",
+      "claim": "file_count bound in MAC (count3 tag==manifest, count4 tag!=count3)",
+      "ok": true,
+      "evidence": "mac3_16=b3d106fe7fc4f332 mac4_16=54164299f79341d7"
+    },
+    {
+      "id": "T7",
+      "claim": "verifyManifest rejects swapped files-list content hashes",
+      "ok": true,
+      "evidence": "tree or HMAC verification failed"
+    },
+    {
+      "id": "T8",
+      "claim": "verifyManifest rejects single-byte content drift",
+      "ok": true,
+      "evidence": "tree or HMAC verification failed"
+    },
+    {
+      "id": "T9",
+      "claim": "malleability twin (dup last leaf as 4th file) blocked by unique-path requirement",
+      "ok": true,
+      "evidence": "duplicate file path"
+    },
+    {
+      "id": "T10",
+      "claim": "buildManifest rejects empty tree",
+      "ok": true,
+      "evidence": "cannot build an empty tree"
+    },
+    {
+      "id": "T11",
+      "claim": "verifyManifest rejects wrong HMAC key",
+      "ok": true,
+      "evidence": "tree or HMAC verification failed"
+    },
+    {
+      "id": "T12",
+      "claim": "verifyManifest rejects tampered file_count (file list mismatch)",
+      "ok": true,
+      "evidence": "file list mismatch"
+    }
+  ],
+  "summary": "12/12 criteria ok",
+  "honest_boundary": "Offline cryptographic-logic malleability resistance only (temp random key). Does NOT claim live handshake (:4173 other-seat territory, this seat does not start it), does NOT claim production-key live-network verification. Read-only import, no other-seat file modified; other-seat tool registered as corroboration not adopted. Conclusion: although odd-node duplication is the classic CVE-2012-2459 cause surface, this tree closes malleability via four independent mitigations (file_count MAC binding / unique path / leaf binds path-size-content / verify full-list comparison) so the malleability twin is unconstructable and any tamper is rejected.",
+  "red_lines_observed": [
+    "temp random key zero production key touch",
+    "zero network zero credential",
+    "read-only import no other-seat file modified",
+    "other-seat territory not crossed",
+    "other-seat product registered as corroboration not adopted",
+    "delivered reported tool not throwaway scratch",
+    "additive zero touch authoritative roster"
+  ]
+}

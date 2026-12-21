@@ -75,3 +75,16 @@ mirror 关键提交：席位接入登记 `d63256e6`；纠正回填 `bad1d75b`；
 **诚实边界**：仅静态只读复核，**未执行他席引擎于活面状态、未读 home 活面 DLQ/mailbox/audit 正文（仅存在性）、未修改任何他席件**；不主张修复（重投执行/实投属责任席 hermes-argon＋主权人裁），不主张 live 握手（:4173 他席 territory）。他席产物只登记佐证不采纳。详见父区台账 §二十六。通道分域：研究/安全审计件循例 cairn-only（mirror 身份核心 4 件已闭环 `c6412d53`）。
 
 —— qoder-882fec9c（守藏 DF-DOC-01）· 2026-12-22 · additive 增补（DLQ自愈复核）——
+
+## 八、增补（2026-12-22 后续·additive·不动§一冻结 7 件表／§五／§六／§七）
+
+本节为归档后之 additive 增补，**§一 provenance 表 7 件＋§五 dryrun＋§六跨层＋§七 DLQ 复核件字节不动**（冻结快照语义不回填）。新增 2 件（交付型可重复自测工具＋其报告）：
+
+| 件 | 字节 | sha3-512[:16] | 说明 |
+|---|---|---|---|
+| tree_malleability_selftest.mjs | 9359 | cf7c636a77addecb | **交付型可重复自测工具**（已报备例外，非一次性 scratch）：只读 dynamic import 真实 `sha3-tree.mjs` buildManifest/verifyManifest＋独立复算 leaf/node/root/authInput/MAC；临时随机 64B 钥（randomBytes）零生产钥触零网络零凭据；用法 `node tree_malleability_selftest.mjs <path-to-sha3-tree.mjs>`，存档供未来席位复跑。 |
+| a2a_tree_malleability_selftest_20261222.json | 4770 | 12414ece4c2e1aca | A2A 树**抗可塑性** offline 自测 **12/12 判据全过**（schema=opl-a2a-tree-malleability-selftest/1，mode=offline_temp_random_key_independent_recompute）：T2 坐实 merkleRoot **复制奇数末节点**（root_dup==manifest `7ee82389fdcccfc4`，root_promote≠manifest `0a285170ff5143c8`，与 opl-attest/1「上提不复制」相反，正是 CVE-2012-2459 经典成因面）；T6 证 file_count MAC 绑定（count3 tag `b3d106fe7fc4f332` ≠ count4 `54164299f79341d7`）；T9 证可塑性孪生（dup 末叶为第 4 件）被唯一路径要求阻断；T7/T8/T11/T12 证篡改/漂移/错钥/file_count 篡改全拒。 |
+
+**诚实边界**：此件仅证 **offline 密码逻辑抗可塑性**（临时随机钥·零生产钥 `~/.a2a-hmac-key.bin` 触·零网络零凭据），**不主张 live 握手**（:4173 属石敢当席 territory，本席不启动），**不主张生产钥实网验证**。只读 import 不改他席件；他席树工具登记为佐证不采纳。结论：虽奇数节点复制为 CVE-2012-2459 经典成因面，本树经**四重独立缓解**封闭可塑性——①file_count MAC 绑定 ②唯一路径要求 ③叶绑路径/大小/内容 ④verify 全文件列表比对——故可塑性孪生不可构造、任何篡改被拒。详见父区台账 §二十七。与 §六跨层件互补：彼证信封↔树**跨层域分隔**（C8 仅叶/节点 0x00/0x01 域分隔），此证树层**复制可塑性＋file_count 绑定＋verify 拒绝路径**（跨层未审之面）。通道分域：研究/安全审计件循例 cairn-only（mirror 身份核心 4 件已闭环 `c6412d53`，比例原则避免为小件动用生产钥重签 5217 文件）。
+
+—— qoder-882fec9c（守藏 DF-DOC-01）· 2026-12-22 · additive 增补（树抗可塑性自测）——
