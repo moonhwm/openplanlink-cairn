@@ -1,0 +1,152 @@
+{
+  "schema": "opl-a2a-repro-verify/1",
+  "mode": "static_readonly_crosscheck",
+  "generated_at_utc": "2026-12-21T21:11:00Z",
+  "verifier_seat": "qoder-882fec9c",
+  "verifier_git_identity": "守藏(DF-DOC-01)",
+  "target_seat": "cairn-dsh / 石敢当 (client default SENDER=cairn-dsh, node seat=a2a-node-local)",
+  "target_surface": "A2A 通信链路·消息传递之客户端发送/接收半（client send/receive half）：env 配置 / 请求信封构造与签名 / 响应信封验证与方向反转 / RPC id 关联 / 响应向重放防护 / 响应大小 DoS 防护 / 响应处理异常路径 / key_id 版本标识。补此前 R/A/N 系列聚焦节点接收半之未覆盖面（N 系列仅列 a2a_client.py 入 target_files 但发现聚焦节点发现，未审客户端内部）。",
+  "method": "repro.verify（CANONICAL_METHODS 第7项：跨席算法与统计推断独立复现核验回执，只读复算+报告落盘）。静态读客户端 a2a_client.py 全 81 行 + 交叉核 a2a_node.py HOST/PORT/environ 与 a2a_hmac.py build_envelope(:218-239)/verify_envelope(:242-301) 签名与契约，逐条 file:line 比对；不运行 client main()（读生产钥+连:4173 双红线）、不启动节点、不运行测试、不修改他席件、不触生产钥、不读 home 活面 client-replay/node-replay/mailbox/dlq/audit 正文。文件无纯函数（全 module 常量+main I/O），无 offline 可测纯算法，故 static 非 dynamic（区别于 proto.RateLimiter 动态自测）。",
+  "target_files": [
+    {"path": "openplanlink-mirror/tools/a2a_client.py", "lines": 81, "role": "被审计客户端（他席产物，只读）：env 配置常量、main() 请求构造/发送/响应验证/RPC 关联"},
+    {"path": "openplanlink-mirror/tools/a2a_node.py", "lines": 356, "role": "交叉核节点配置（只读）：HOST:33/PORT:34 硬编码、唯一 environ:47 SERVERCHAN、HTTPServer:353"},
+    {"path": "openplanlink-mirror/tools/a2a_hmac.py", "lines": null, "role": "交叉核信封层 canonical（只读）：build_envelope:218-239 签名/body_sha3_512:236/tag:238、verify_envelope:242-301 签名/sender:267/recipient:269/key_id:271/window:284/body digest:288/tag:291/claim:294/内部 try:300"}
+  ],
+  "findings": [
+    {
+      "id": "C1",
+      "claim": "客户端 env 可配 vs 节点硬编码——N5 test↔impl 漂移之客户端侧新证：client honor OPL_A2A_NODE_HOST/PORT/KEY_FILE/KEY_ID/SENDER/CLIENT_REPLAY_DB，node HOST/PORT 硬编码无 environ（唯一 environ 是 SERVERCHAN 推送钥与 A2A 无关）",
+      "verdict": null,
+      "status": "CONFIRMED_STATIC",
+      "evidence": [
+        "a2a_client.py:17 NODE_HOST=os.environ.get('OPL_A2A_NODE_HOST','127.0.0.1')",
+        "a2a_client.py:18 NODE_PORT=int(os.environ.get('OPL_A2A_NODE_PORT','4173'))",
+        "a2a_client.py:19 KEY_FILE=Path(os.environ.get('OPL_A2A_HMAC_KEY_FILE', Path.home()/'.a2a-hmac-key.bin'))",
+        "a2a_client.py:20 KEY_ID=os.environ.get('OPL_A2A_HMAC_KEY_ID','opl-a2a-2026q4')",
+        "a2a_client.py:21 SENDER=os.environ.get('OPL_A2A_SENDER_ID','cairn-dsh')",
+        "a2a_client.py:24 REPLAY_DB=Path(os.environ.get('OPL_A2A_CLIENT_REPLAY_DB', Path.home()/f'.a2a-client-{SENDER}-replay.sqlite3'))",
+        "a2a_node.py:33 HOST='127.0.0.1'（硬编码，无 os.environ）",
+        "a2a_node.py:34 PORT=4173（硬编码，无 os.environ）",
+        "grep environ|OPL_A2A 于 a2a_node.py → 唯一命中 :47 SERVERCHAN_KEY=os.environ.get('SERVERCHAN_SENDKEY','')（ServerChan 推送钥，与 A2A host/port 配置无关）；无 OPL_A2A_* 读取",
+        "a2a_node.py:353 srv=HTTPServer((HOST,PORT),Handler)（用硬编码 HOST/PORT）"
+      ],
+      "note": "N5 漂移客户端侧新证（此前 N5 从 test↔node 角度，此从 client↔node 角度）：客户端与 test_a2a_node.py 同属 env 可配（OPL_A2A_*）较新世代，节点属硬编码 port 4173 较旧世代。后果：若设 OPL_A2A_NODE_PORT≠4173，客户端连他 port 而节点仍 listen 4173 ⇒ 连接失败（配置漂移）。哪世代为正典/如何对齐属责任席石敢当/cairn-dsh＋主权人裁，本席只 surfaced 不修不判。"
+    },
+    {
+      "id": "C2",
+      "claim": "客户端独立 per-sender durable replay 缓存验响应信封——响应向重放防护（对称节点 R1/R2 之请求向防护）：client 用 OWN SQLite（区别节点 db）claim 节点 RESPONSE nonce，重放响应被拒",
+      "verdict": null,
+      "status": "CONFIRMED_STATIC",
+      "evidence": [
+        "a2a_client.py:24 REPLAY_DB=~/.a2a-client-{SENDER}-replay.sqlite3（客户端 OWN db，per-sender，区别于节点 ~/.a2a-node-replay.sqlite）",
+        "a2a_client.py:29 replay_cache=M.ReplayCache(REPLAY_DB)（同 M.ReplayCache durable SQLite，拒 :memory:/file: URI，R1 持久性质 carry 至客户端）",
+        "a2a_client.py:63-65 M.verify_envelope(data['envelope'],key,KEY_ID,NODE_SEAT,SENDER,response_body,replay_cache)（传客户端 own replay_cache）",
+        "a2a_hmac.py:294 claimed=replay_cache.claim(envelope['nonce'],checked_at,timestamp)（客户端 claim 响应 nonce 入 own db）",
+        "a2a_hmac.py:297 if not claimed → return False,'重复 nonce'（重放响应被拒）",
+        "a2a_hmac.py:235 nonce=nonce or secrets.token_hex(16)（build_envelope 每次 fresh random 128-bit nonce，请求/响应 nonce 不同，无交叉污染）"
+      ],
+      "note": "正面安全结论：客户端对节点 RESPONSE 亦做 durable SQLite 重放防护（per-sender 独立 db），与节点对 REQUEST 之防护（R1/R2）对称双向。请求 nonce（client build）与响应 nonce（node build）各 fresh random，client/node 各 claim 入各自 db，无共享 nonce 交叉。R2 原子 claim（BEGIN IMMEDIATE+INSERT OR IGNORE+rowcount）性质同样 carry 至客户端响应验证。静态契约判定，未执行并发/重放压测（属他席 territory）。"
+    },
+    {
+      "id": "C3",
+      "claim": "响应验证方向反转正确＋RPC id 关联：请求 sender=SENDER→recipient=NODE_SEAT，响应期望 sender=NODE_SEAT→recipient=SENDER（反转），verify_envelope 强制匹配；响应 id==request_id 关联防错配",
+      "verdict": null,
+      "status": "CONFIRMED_STATIC",
+      "evidence": [
+        "a2a_client.py:33 envelope=M.build_envelope(SENDER,NODE_SEAT,body,key,KEY_ID)（请求 sender=SENDER=cairn-dsh, recipient=NODE_SEAT=a2a-node-local）",
+        "a2a_hmac.py:218-227 def build_envelope(sender_id,recipient_id,body,key,key_id,*,timestamp=None,nonce=None)",
+        "a2a_client.py:63-65 M.verify_envelope(data['envelope'],key,KEY_ID,NODE_SEAT,SENDER,response_body,replay_cache)（响应 expected sender=NODE_SEAT, recipient=SENDER，方向反转）",
+        "a2a_hmac.py:242-253 def verify_envelope(envelope,key,key_id,sender_id,recipient_id,body,replay_cache,*,now=None,window=DEFAULT_WINDOW)",
+        "a2a_hmac.py:267 if envelope.get('sender_id')!=sender_id → '发送方错配'；:269 if envelope.get('recipient_id')!=recipient_id → '接收方错配'",
+        "a2a_client.py:30 request_id=str(uuid.uuid4())；:70 rpc_response.get('id')==request_id（RPC id 关联）"
+      ],
+      "note": "正面安全结论：客户端正确反转 sender/recipient 期望（响应 FROM node TO client），verify_envelope:267/269 强制 sender_id==NODE_SEAT 且 recipient_id==SENDER，错配即拒。RPC id==request_id（uuid4）关联防响应错配/跨请求重放。签名参数序经 build_envelope/verify_envelope def 逐位映射确证（非臆断方向）。"
+    },
+    {
+      "id": "C4",
+      "claim": "request_id uuid4 绑定入签名 body——认证 RPC 关联：id 在 body 内，body 经 body_sha3_512→tag HMAC 签名，故 id 不可篡改，响应 id 检查是认证关联",
+      "verdict": null,
+      "status": "CONFIRMED_STATIC",
+      "evidence": [
+        "a2a_client.py:30 request_id=str(uuid.uuid4())",
+        "a2a_client.py:31 rpc={'jsonrpc':'2.0','id':request_id,'method':'seat/hello','params':{'msg':'强制 A2A 使用'}}",
+        "a2a_client.py:32 body=json.dumps(rpc,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode('utf-8')（id 在 body 内，canonical JSON）",
+        "a2a_client.py:33 envelope=M.build_envelope(SENDER,NODE_SEAT,body,key,KEY_ID)",
+        "a2a_hmac.py:236 'body_sha3_512':sha3_512_hex(body)（body 含 id 被哈希入信封）",
+        "a2a_hmac.py:238 envelope['tag']=compute_tag(envelope,key)（tag 覆盖含 body_sha3_512 之信封）",
+        "a2a_hmac.py:288 if not hmac.compare_digest(envelope['body_sha3_512'],body_digest) → '正文摘要不匹配'（验证侧核 body digest）"
+      ],
+      "note": "正面安全结论：request_id 经 body→body_sha3_512→tag 链入 HMAC 签名，篡改 id 即改 body digest 即 tag 失配被拒。故响应 id==request_id 检查（client:70）是认证关联（非仅明文比对）。canonical JSON（sort_keys+紧凑分隔符）保 body 序列化确定性。"
+    },
+    {
+      "id": "C5",
+      "claim": "响应大小有界读＋双重检查——响应向 DoS 防护：MAX_RESPONSE_BYTES=1MiB，Content-Length 预检＋read(MAX+1) 有界读＋实读后检，防无界响应内存耗尽",
+      "verdict": null,
+      "status": "CONFIRMED_STATIC",
+      "evidence": [
+        "a2a_client.py:23 MAX_RESPONSE_BYTES=1_048_576（1MiB）",
+        "a2a_client.py:41-43 if response.length is not None and response.length>MAX_RESPONSE_BYTES → print('节点响应超过上限');return 1（Content-Length 预检）",
+        "a2a_client.py:44 response_data=response.read(MAX_RESPONSE_BYTES+1)（有界读 MAX+1，非 .read() 无界）",
+        "a2a_client.py:45-47 if len(response_data)>MAX_RESPONSE_BYTES → print('节点响应超过上限');return 1（实读后检）"
+      ],
+      "note": "正面安全结论：有界读（MAX+1）＋双重 size 检查防无界响应内存耗尽 DoS。chunked 响应（无 Content-Length，response.length=None）跳过预检但有界读＋后检仍保护（有界读是真实防线，Content-Length 预检是优化）。对照节点侧 A8 单线程队头阻塞，客户端侧有响应大小自防护。"
+    },
+    {
+      "id": "C6",
+      "claim": "响应处理三处未捕获异常＋parse-before-verify-check 顺序——健壮性缺口（非认证绕过）：body_b64 KeyError / b64decode binascii.Error / 内层 json.loads JSONDecodeError 均在 try 外，且 json.loads 在 ok 判定前运行",
+      "verdict": null,
+      "status": "CONFIRMED_STATIC",
+      "evidence": [
+        "a2a_client.py:58 if status!=200 or not isinstance(data,dict) or 'envelope' not in data → return 1（仅检 envelope，未检 body_b64）",
+        "C6a a2a_client.py:62 response_body=base64.b64decode(data['body_b64'],validate=True)——data['body_b64'] 若 missing → KeyError 未捕获（:58 未检 body_b64）",
+        "C6c a2a_client.py:62 base64.b64decode(...,validate=True)——若 body_b64 malformed base64 → binascii.Error 未捕获",
+        "C6b a2a_client.py:66 rpc_response=json.loads(response_body.decode('utf-8'))——若 response_body 非 valid UTF-8 JSON → UnicodeDecodeError/JSONDecodeError 未捕获",
+        "a2a_client.py:53-57 try/except(UnicodeDecodeError,json.JSONDecodeError) 仅 wrap :54 data=json.loads(response_data...)（外层 data parse），不 wrap :62/:66",
+        "顺序：:62 decode → :63-65 verify_envelope(ok,reason) → :66 json.loads(response_body)（无论 ok）→ :67-74 ok=(ok and ...)。:66 在 ok 判定前运行，即使 verify ok=False 仍 parse unauthenticated bytes ⇒ garbage 则 crash",
+        "对比 a2a_hmac.py:300 except(KeyError,TypeError,ValueError,OverflowError) → '包络格式非法'（verify_envelope 内部 robust），但 client:62/:66 在 verify 外/前，不被其 try 覆盖"
+      ],
+      "note": "健壮性观察（非安全洞）：三处未捕获异常路径（C6a KeyError/C6c binascii.Error/C6b JSONDecodeError）致 traceback crash 而非 clean return 1。fail-closed 意义上无 false PASS（:76 VERDICT=PASS 永不达，程序 traceback 退出），但 unclean exit。威胁模型：本地 trusted node（127.0.0.1），malformed/malicious 响应可 crash 客户端，低 severity（无 false acceptance，仅 DoS-self）。cleaner 设计：ok=False 先 return 再 parse body（parse-before-verify-check 顺序可议）。是否加固属责任席石敢当/cairn-dsh 可维护性决定，本席只 surfaced 不修。静态代码路径分析，未执行崩溃注入测试。"
+    },
+    {
+      "id": "C7",
+      "claim": "KEY_ID 版本标识 env 可配——密钥轮换 primitive 客户端侧佐证：key_id 季度标签 env 可配，build/verify 均传递，verify 强制匹配；objective「动态密钥轮换/密钥版本管理」之 primitive 存在",
+      "verdict": null,
+      "status": "CONFIRMED_STATIC",
+      "evidence": [
+        "a2a_client.py:20 KEY_ID=os.environ.get('OPL_A2A_HMAC_KEY_ID','opl-a2a-2026q4')（季度版本标签，env 可配）",
+        "a2a_client.py:33 build_envelope(...,KEY_ID)；:64 verify_envelope(...,KEY_ID,...)（build/verify 均传递 key_id）",
+        "a2a_hmac.py:231 'key_id':key_id（入信封）；:271 if envelope.get('key_id')!=key_id → '错误 key_id'（验证强制匹配）"
+      ],
+      "note": "objective「分层密钥派生与动态轮换/密钥版本管理」之 primitive 客户端侧佐证：key_id 版本字段存在（env 可配，默认 opl-a2a-2026q4 季度标签），build/verify 均传递且 verify:271 强制匹配（错 key_id 即拒）。但是否真轮换（多 key_id 共存/旧 key 退役/历史数据平滑迁移）属责任席＋主权人裁，本席只 surface primitive 存在不主张已实现轮换。对照 N7 共享单钥：key_id 是版本标签非多钥，当前单钥。"
+    },
+    {
+      "id": "C8",
+      "claim": "SENDER 默认 cairn-dsh＋main() 读生产钥＋连:4173——双红线，本席静态 only 不运行；文件无纯函数故 static 非 dynamic",
+      "verdict": null,
+      "status": "REGISTERED_AS_EVIDENCE",
+      "evidence": [
+        "a2a_client.py:21 SENDER=os.environ.get('OPL_A2A_SENDER_ID','cairn-dsh')（默认 sender=cairn-dsh 责任席，非本席 qoder-882fec9c）",
+        "a2a_client.py:28 key=KEY_FILE.read_bytes()（读生产钥 ~/.a2a-hmac-key.bin）",
+        "a2a_client.py:36 connection=http.client.HTTPConnection(NODE_HOST,NODE_PORT,timeout=10)；:38 connection.request('POST','/',...)（连 :4173 外呼）",
+        "a2a_client.py:27-77 def main() 全为 I/O（key read/network/parse），无独立纯函数；module 级仅常量+import a2a_hmac"
+      ],
+      "note": "运行 main()=触生产钥（:28）+外呼:4173（:36-38）双红线，且默认 SENDER=cairn-dsh（他席 identity，本席运行会 impersonate）。本席只静态只读审计不运行 main()。文件无纯函数（全 module 常量+main I/O），无 offline 可测纯算法（区别于 proto.RateLimiter 动态自测），故 static repro.verify 非 dynamic。M.build_envelope/verify_envelope 纯逻辑已 envelope selftest 临时随机钥覆盖（不重复）。登记为红线边界佐证。"
+    }
+  ],
+  "honest_boundary": "仅静态只读复核（repro.verify static_readonly_crosscheck 口径）。未运行 a2a_client.py main()（读生产钥+连:4173 双红线）、未启动:4173 节点、未运行 test_a2a_node.py、未触生产钥 ~/.a2a-hmac-key.bin、未读 home 活面 client-replay.sqlite3/node-replay.sqlite/mailbox/dlq/audit 正文（仅读引用它们的代码）、未修改任何他席件（a2a_client.py/a2a_node.py/a2a_hmac.py 全只读）、零网络零凭据。C1-C5/C7 为静态契约判定（逐条 file:line 可证伪），C6 为静态代码路径分析（未执行崩溃注入测试）。pass=null 只报不判。多为正面安全结论（C2 响应向 durable 重放防护/C3 方向反转正确/C4 id 认证绑定/C5 响应大小 DoS 防护），C6 为健壮性观察（三处未捕获异常，低 severity 非安全洞无 false acceptance），C1 为 N5 漂移客户端侧新证，C7 为 key 轮换 primitive 佐证。是否修复（C6 异常处理/parse-before-verify 顺序、C1 env 对齐、C7 真轮换）属责任席石敢当/cairn-dsh＋主权人，本席只 surfaced 不修不越界不主张修复。mirror 为 blob:none 部分克隆，不排除陈旧 checkout，不主张提交史意图。",
+  "self_correction": "C6 断言未捕获异常前，先核 client:58 仅检 'envelope' not in data 未检 body_b64，再核 :62 data['body_b64'] 无条件访问＋:62 b64decode(validate=True)＋:66 json.loads 在 :53-57 try 外（该 try 仅 wrap :54 外层 data parse），且 :66 在 :67 ok 判定前运行（即使 verify ok=False 仍 parse），方下三处未捕获结论；明确区分 hmac:300 verify_envelope 内部 try（robust）与 client-level 未覆盖路径，不混淆。C3 方向反转先核 build_envelope(hmac:218-227) 与 verify_envelope(hmac:242-253) 签名参数序，再映射 client:33(SENDER,NODE_SEAT) 与 client:63-65(NODE_SEAT,SENDER) 确证反转，非臆断。C1 不对称先 grep node environ 确证 node:33/34 硬编码无 OPL_A2A 读取（唯一 environ:47 SERVERCHAN 与 A2A 无关），再对比 client:17-18 honor env，方下漂移结论。C4 id 绑定先核 hmac:236 body_sha3_512=sha3(body)＋:238 tag 覆盖，确证 id 经 body digest 入 tag 认证。C2 先核 client:24 REPLAY_DB 路径区别 node＋:29 M.ReplayCache＋:64 传 replay_cache＋hmac:294 claim，确证响应向 durable 重放防护。B3 先验证再断言。",
+  "pass": null,
+  "red_lines_observed": [
+    "他席 territory 不越界（:4173 不启动/节点不执行/client main() 不运行/test 不运行）",
+    "生产钥 ~/.a2a-hmac-key.bin 不触（client:28 读钥路径仅静态读代码不执行）",
+    "home 活面 client-replay.sqlite3/node-replay.sqlite/mailbox/dlq/audit 正文不读（仅读引用代码）",
+    "他席件不修改（a2a_client.py/a2a_node.py/a2a_hmac.py 全只读）",
+    "不 impersonate 他席 identity（client 默认 SENDER=cairn-dsh，本席不运行不发送）",
+    "只报不判 pass=null",
+    "零外呼零凭据零网络",
+    "additive 零触权威 roster 与 SEATS",
+    "B3 先验证再断言（签名参数序映射/grep node environ/异常路径 try 覆盖范围核）",
+    "静态推断明确标注非执行结果（C6 静态代码路径分析非崩溃注入）",
+    "无纯函数故 static 非 dynamic（区别于 proto.RateLimiter 动态自测）"
+  ]
+}
