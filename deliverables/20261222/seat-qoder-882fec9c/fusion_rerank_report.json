@@ -1,0 +1,184 @@
+{
+  "schema": "opl-fusion-rerank/1",
+  "generated_at_utc": "2026-12-21T19:09:56Z",
+  "seat": "qoder-882fec9c",
+  "objective_clause": "向量编码与重排序模块（向量化＋重排序机制提升检索精度）",
+  "corpus": {
+    "index_path": "localcorpus\\section_index.json",
+    "index_sha3_16": "613289cba1baf979",
+    "N": 3327,
+    "pool_size": 207,
+    "pool_docs": 20,
+    "access": "read_only"
+  },
+  "params": {
+    "seed": 42,
+    "mask": 0.4,
+    "rrf_k": 60,
+    "topk": 50,
+    "embed_model": null,
+    "batch": 25
+  },
+  "query_regimes": {
+    "self": "正例＝查询来源节自身（前件口径，预期饱和，作对照）",
+    "adjacent": "正例＝同文档内 i+1／i+2 之他节 ⇒ 正例不含查询标题词面，非饱和",
+    "counts": {
+      "self": 162,
+      "adjacent": 162
+    },
+    "gold_counts": {
+      "self": 162,
+      "adjacent": 323
+    },
+    "label_provenance": "★自监督（由文档结构给出），非人工标注"
+  },
+  "rankers": {
+    "zero_api": [
+      "R1_BM25",
+      "R2_BigramCos",
+      "R3_HeadBM25",
+      "R4_RareCover"
+    ],
+    "vector": null
+  },
+  "leakage_permutation_test": {
+    "trials": 2,
+    "all_orderings_identical": true,
+    "per_trial": [
+      true,
+      true
+    ],
+    "rule": "置换/逆序文档标签后，各排序器 top-30 名次须逐一不变；变即证其偷用文档同一性"
+  },
+  "results": {
+    "self": {
+      "R1_BM25": {
+        "queries": 162,
+        "topk": 50,
+        "hit_at_1": 0.796296,
+        "hit_at_5": 0.993827,
+        "P_at_5": 0.198765,
+        "MRR": 0.888632
+      },
+      "R2_BigramCos": {
+        "queries": 162,
+        "topk": 50,
+        "hit_at_1": 0.759259,
+        "hit_at_5": 0.993827,
+        "P_at_5": 0.198765,
+        "MRR": 0.867331
+      },
+      "R3_HeadBM25": {
+        "queries": 162,
+        "topk": 50,
+        "hit_at_1": 0.814815,
+        "hit_at_5": 1.0,
+        "P_at_5": 0.2,
+        "MRR": 0.901235
+      },
+      "R4_RareCover": {
+        "queries": 162,
+        "topk": 50,
+        "hit_at_1": 0.592593,
+        "hit_at_5": 0.734568,
+        "P_at_5": 0.146914,
+        "MRR": 0.657407
+      },
+      "F_RRF4_zero_api": {
+        "queries": 162,
+        "topk": 50,
+        "hit_at_1": 0.808642,
+        "hit_at_5": 1.0,
+        "P_at_5": 0.2,
+        "MRR": 0.896091
+      }
+    },
+    "adjacent": {
+      "R1_BM25": {
+        "queries": 162,
+        "topk": 50,
+        "hit_at_1": 0.0,
+        "hit_at_5": 0.302469,
+        "P_at_5": 0.060494,
+        "MRR": 0.130796
+      },
+      "R2_BigramCos": {
+        "queries": 162,
+        "topk": 50,
+        "hit_at_1": 0.006173,
+        "hit_at_5": 0.271605,
+        "P_at_5": 0.054321,
+        "MRR": 0.122557
+      },
+      "R3_HeadBM25": {
+        "queries": 162,
+        "topk": 50,
+        "hit_at_1": 0.0,
+        "hit_at_5": 0.209877,
+        "P_at_5": 0.041975,
+        "MRR": 0.09119
+      },
+      "R4_RareCover": {
+        "queries": 162,
+        "topk": 50,
+        "hit_at_1": 0.0,
+        "hit_at_5": 0.080247,
+        "P_at_5": 0.016049,
+        "MRR": 0.031964
+      },
+      "F_RRF4_zero_api": {
+        "queries": 162,
+        "topk": 50,
+        "hit_at_1": 0.0,
+        "hit_at_5": 0.246914,
+        "P_at_5": 0.049383,
+        "MRR": 0.10044
+      }
+    }
+  },
+  "vector_usage": null,
+  "verdicts": {
+    "F1_benchmark_non_saturated": {
+      "pass": true,
+      "derived_from": "results.adjacent.R1_BM25.MRR vs results.self.R1_BM25.MRR",
+      "observed": {
+        "self_BM25_MRR": 0.888632,
+        "adjacent_BM25_MRR": 0.130796
+      },
+      "rule": "adjacent 制下 BM25 之 MRR 须较 self 制低逾 0.05，否则基准仍饱和、本件结论无效"
+    },
+    "F2_fusion_beats_best_single": {
+      "pass": false,
+      "derived_from": "results.adjacent.F_RRF4_zero_api.MRR vs max(单排序器 MRR)",
+      "observed": {
+        "fusion": 0.10044,
+        "best_single": 0.130796,
+        "best_single_name": "R1_BM25"
+      },
+      "rule": "adjacent 制下融合之 MRR 须**严格高于**最优单排序器；不高于即如实报「融合无增益」，禁改口径重挑"
+    },
+    "F3_no_document_identity_leakage": {
+      "pass": true,
+      "derived_from": "leakage_permutation_test.all_orderings_identical",
+      "observed": [
+        true,
+        true
+      ],
+      "rule": "置换与逆序文档标签后各排序器 top-30 名次须逐一不变"
+    }
+  },
+  "honesty_notes": [
+    "评测宇宙限于池内（207 节），非全 3126 节；池按整文档确定性圈取，故结论只及于该池。",
+    "正例由文档结构（相邻节）给出，属**代理相关**而非人工判定之语义相关；其效度受限于此。",
+    "查询由标题掩码生成，非真实用户查询。",
+    "重排之 API 路径（qwen3.7-text-rerank）本轮**未通**：403 AllocationQuota.FreeTierOnly；故此处「重排序」由 RRF 融合承担，属零 API 实现。",
+    "F2 若为 FAIL，即如实报「融合无增益」，不得改换口径重挑至通过。"
+  ],
+  "reproduce": [
+    "python fusion_rerank.py --index <section_index.json> --out <dir> --pool-size 200 --seed 42",
+    "纯零 API：加 --no-api（不做任何外呼）",
+    "同 seed 同池须得同报告；嵌入有磁盘缓存 embed_cache.json，重跑零花费。"
+  ],
+  "elapsed_sec": 16.71,
+  "credentials_printed": "none"
+}

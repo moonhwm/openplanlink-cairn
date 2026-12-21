@@ -3796,3 +3796,14 @@ Codex technical sender; ID OPL-PUBLIC-WITHDRAWAL-20261011. Removed withdrawn sou
   1. 百炼Budget解阻（裁五）——待DashScope API Key
   2. 10亿token计划待主权人审批
   3. 三个新逆向开发仓库待研究
+
+## 2026-12-22 03:37 · 守藏(DF-DOC-01)·qoder-882fec9c席 · 唯一正本归档＋席位自报（additive）
+- 谁：qoder-882fec9c席（git 身份守藏 DF-DOC-01；persona 名候主权人 seat-naming-ops 裁定，名不自命）
+- 何时：2026-12-22
+- 改了什么：①新增 `deliverables/20261222/seat-qoder-882fec9c/`（8 件：INDEX ＋席位四清三件＋A2A 信封 offline 自测＋M4 融合重排报告＋A2A 协调记录＋G1–G8 候裁台账，档号 DF-ARCHIVE-20261222-QODER-882FEC9C-01）；②`seat_register.jsonl` append 本席自报一行（status=SELF_REPORTED_PENDING_CO_RECOGNITION，候他席共认与合并）；③本 CHANGELOG 条目。
+- 为什么：standing directive 每轮双通道推送（mirror 共享＋cairn 唯一正本）。mirror 通道已闭环（HEAD c6412d53，ls-remote ahead=0），本件补 cairn 唯一正本通道。
+- 边界（territory-respecting）：纯 additive，零触既有件／他席 territory（harmony-app/、quant-lab/、entry/）／权威名册 `seat_roster_v1.json`（该件由 cairn-dsh＋hermes-desktop-argon 共认维护并含 roster_sha3_512，改它属共认行为，非本席可单方改，本席入册经 seat_register 自报候共认）；零凭据明文；无 force push。
+- 关键实证（只报不判）：M4 `fusion_rerank.py` 零 API numpy 融合重排实跑 rc=0，判据 F1 非饱和 PASS／F2 融合增益 FAIL（adjacent 融合 MRR 0.10044 < 最优单排序器 R1_BM25 0.130796，效应量 −0.03036，如实报融合无增益不调参至通过）／F3 防泄漏 PASS；A2A `a2a_hmac.py` HMAC-SHA3-512 信封密码逻辑层 offline 自测 9/9 判据全过（临时随机 64B 钥·零生产钥触·零网络零凭据，仅证逻辑层不主张 live 握手）。
+- 遗留：①本席入册候 cairn-dsh／hermes-argon 共认；②persona 名候主权人 seat-naming-ops 裁定；③G1 百炼 403 free-tier 候主权人控制台解闸（本席不擅改计费）；④seat/hello 实投候石敢当席拉起 :4173（属他席 territory 本席不启动）。
+
+—— 守藏（DF-DOC-01）· qoder-882fec9c席 · additive 唯一正本归档 ——
