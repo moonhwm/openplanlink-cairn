@@ -1,0 +1,39 @@
+{
+  "schema": "opl-a2a-crosslayer-domain-selftest/1",
+  "generated_at_utc": "2026-12-21T19:53:29Z",
+  "mode": "offline_temp_random_key",
+  "key_handling": "temp_random_64B_in_process_and_subprocess_env_only__never_printed__never_persisted__zero_production_key",
+  "network": "none",
+  "envelope_layer": {
+    "impl": "tools/a2a_hmac.py",
+    "version": "a2a-hmac-sha3-512/v1",
+    "domain_prefix_hex": "4f70656e506c616e4c696e6b2d4132412d484d41432d763100",
+    "tag_sha3_16": "e064306a5ed7be47"
+  },
+  "tree_layer": {
+    "impl": "tools/sha3-tree.mjs",
+    "schema": "opl-hmac-sha3-512-tree/1",
+    "domain_prefix_hex": "4f70656e506c616e4c696e6b2d4132412d4d65726b6c652d763100",
+    "mac_sha3_16": "0e99f48152c9ffa7",
+    "merkle_root_sha3_16": "635653e996f0b95e",
+    "mac_encoding": "UTF8(OpenPlanLink-A2A-Merkle-v1\\0) || root_digest || uint64be(file_count) || uint16be(key_id_utf8_len) || key_id_utf8 || uint16be(generated_at_utf8_len) || generated_at_utf8",
+    "leaf_encoding": "0x00 || uint32be(path_utf8_len) || path_utf8 || uint64be(size) || sha3_512(content)",
+    "node_encoding": "0x01 || left_digest || right_digest; duplicate odd right node"
+  },
+  "domain_first_divergence_byte": 17,
+  "checks": {
+    "C1_cross_protocol_mac_distinct_under_shared_key": true,
+    "C2_domain_prefixes_differ": true,
+    "C3_domain_divergence_at_byte17": true,
+    "C4_envelope_domain_null_terminated": true,
+    "C5_tree_domain_null_terminated": true,
+    "C6_envelope_domain_versioned": true,
+    "C7_tree_domain_versioned": true,
+    "C8_tree_leaf_node_domain_separated": true,
+    "C9_envelope_tag_128hex": true,
+    "C10_tree_mac_128hex": true
+  },
+  "all_pass": true,
+  "finding": "两套HMAC-SHA3-512层域前缀相异(OpenPlanLink-A2A-HMAC-v1+NUL vs OpenPlanLink-A2A-Merkle-v1+NUL)，于第17字节无条件分歧，共享密钥下跨协议MAC不可互冒；树层另有叶/节点0x00/0x01域分隔。跨层域分隔健全。",
+  "honest_boundary": "仅证offline域分隔密码逻辑，临时随机钥零生产钥触零网络；不主张live握手(:4173他席territory本席不启动)。"
+}

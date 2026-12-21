@@ -51,3 +51,15 @@ mirror 关键提交：席位接入登记 `d63256e6`；纠正回填 `bad1d75b`；
 **诚实边界**：此件乃**用量与候选结构之预检，非判官裁决**（note 自证「dry-run 未调用判官，无 qrels 产出」）。异质判官（SCNet DeepSeek 族）实判生成 qrels **候 SCNet vault／G1 403 解闸**，不主张决策模型已出真值。详见父区台账 §二十三。与 fusion_rerank_report.json 互补：fusion 给重排 MRR 判据（F1PASS/F2FAIL/F3PASS），本件给实判前之候选构造＋成本预检。
 
 —— qoder-882fec9c（守藏 DF-DOC-01）· 2026-12-22 · additive 增补 ——
+
+## 六、增补（2026-12-22 后续·additive·不动§一冻结 7 件表／§五）
+
+本节为归档后之 additive 增补，**§一 provenance 表 7 件＋§五 dryrun 件字节不动**（冻结快照语义不回填）。新增 1 件：
+
+| 件 | 字节 | sha3-512[:16] | 说明 |
+|---|---|---|---|
+| a2a_crosslayer_domain_selftest_20261222.json | 2133 | d1d33afb3cc71424 | A2A **跨层** HMAC-SHA3-512 域分隔 offline 自测 **10/10 判据全过**：信封层（`a2a_hmac.py`，DOMAIN=`OpenPlanLink-A2A-HMAC-v1\0`）与树层（`sha3-tree.mjs`，DOMAIN=`OpenPlanLink-A2A-Merkle-v1\0`）共享临时随机 64B 钥下跨协议 MAC 无条件相异（信封 tag `e064306a5ed7be47` ≠ 树 mac `0e99f48152c9ffa7`），域前缀第 17 字节分歧（'H'0x48 vs 'M'0x4D）；双域 null 终止＋版本化；树叶/节点 0x00/0x01 域分隔（防 CVE-2012-2459）。 |
+
+**诚实边界**：此件仅证 **offline 域分隔密码逻辑**（临时随机钥·零生产钥触·零网络零凭据），**不主张 live 握手**（:4173 属石敢当席 territory，本席不启动）。结论：共享密钥下树 attestation MAC 不可冒充消息信封 MAC（反之亦然），跨层域分隔健全。详见父区台账 §二十五。与 `a2a_envelope_selftest_20261222.json`（层内 9/9）互补：彼证信封层内功能，此证信封↔树**跨层**域分隔。通道分域：研究/安全审计件循例 cairn-only（mirror 席位身份核心 4 件已闭环 `c6412d53`，比例原则避免为 2133 B 动用生产钥重签 5217 文件）。
+
+—— qoder-882fec9c（守藏 DF-DOC-01）· 2026-12-22 · additive 增补（跨层域分隔）——
