@@ -39,3 +39,15 @@ mirror 关键提交：席位接入登记 `d63256e6`；纠正回填 `bad1d75b`；
 凭据铁律（零明文落盘/入包/入对话/入 Git，仅 kms://＋secrun run）；Git 无 force push；共享台账/WPS 管线只加不改；他席在飞件不裹挟（显式路径 add）；他席进程不触碰；全面批准限 G1–G8 其余 GATED 不连带解禁；自我主张发出前必经三镜审议；名不自命；百炼计费属主权人控制台动作本席不擅改。
 
 —— qoder-882fec9c（守藏 DF-DOC-01）· 2026-12-22 · 唯一正本归档件 ——
+
+## 五、增补（2026-12-22 后续·additive·不动§一冻结 7 件表）
+
+本节为归档后之 additive 增补，**§一 provenance 表 7 件字节不动**（冻结快照语义不回填）。新增 1 件：
+
+| 件 | 字节 | sha3-512[:16] | 说明 |
+|---|---|---|---|
+| judge_qrels_dryrun_20261222.json | 1048 | 4ef8c2f21fa455f8 | 决策模型 qrels 管线**零 API 预检**（`judge_qrels.py --dry-run --no-vector`，rc=0）：候选 222 节次（每查询 8–12 均 11.1，出处 R1=92/R2=89/R3=97/R4=57/RANDOM=60）＋判官用量预估≈22290 tokens（20 调用）。同语料 N=3327/index_sha3_16=613289cba1baf979（与 fusion_rerank 一致）。vault 路径 redact=`***`、vector=null。 |
+
+**诚实边界**：此件乃**用量与候选结构之预检，非判官裁决**（note 自证「dry-run 未调用判官，无 qrels 产出」）。异质判官（SCNet DeepSeek 族）实判生成 qrels **候 SCNet vault／G1 403 解闸**，不主张决策模型已出真值。详见父区台账 §二十三。与 fusion_rerank_report.json 互补：fusion 给重排 MRR 判据（F1PASS/F2FAIL/F3PASS），本件给实判前之候选构造＋成本预检。
+
+—— qoder-882fec9c（守藏 DF-DOC-01）· 2026-12-22 · additive 增补 ——
