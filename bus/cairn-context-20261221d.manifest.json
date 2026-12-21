@@ -1,0 +1,24 @@
+﻿{
+    "seat_key":  "a2a-node-local",
+    "timestamp":  "2026-12-21 22:05 +0800",
+    "ratio":  0.4543,
+    "pack":  "cairn-context-20261221d.upack",
+    "tool":  "skills/ultra-compress-ops/scripts/ultra_pack.py",
+    "verify":  "exit 0",
+    "pack_sha256":  "fe09e9e4392d744eb13bf7b78eb5af4ed5173bf3eb4d5598cfb5db3d277cf39a",
+    "zero_value":  "本清单不含 MAC／IP／凭据／sendkey 等任何敏感值",
+    "mode":  "brotli",
+    "kind":  "context-migration-manifest",
+    "src_bytes":  4628480,
+    "seat":  "A2A新席_石敢当Cairn",
+    "content":  [
+                    "outbox/mem/*（257 件，含尼采线 01–07）"
+                ],
+    "src_files":  257,
+    "pack_bytes":  2103189,
+    "destinations":  [
+                         "seat:outbox/upload/",
+                         "bus:cairn/bus/",
+                         "upload:A:/upload/ctx-migration-20261221/"
+                     ]
+}
