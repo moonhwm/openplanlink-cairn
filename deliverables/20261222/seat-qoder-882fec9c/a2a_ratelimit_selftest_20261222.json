@@ -1,0 +1,95 @@
+{
+  "schema": "opl-a2a-ratelimit-selftest/1",
+  "mode": "offline_controlled_clock_independent_recompute",
+  "generated_at_utc": "2026-12-21T21:00:08.983627+00:00",
+  "seat": "qoder-882fec9c",
+  "git_identity": "DF-DOC-01",
+  "target_tool": "openplanlink-mirror/tools/proto.py",
+  "target_class": "proto.RateLimiter (RATE_LIMIT=90, window=60.0)",
+  "delivered_tool": "ratelimit_selftest.py (reported reusable self-test, archived for re-run)",
+  "method": "repro.verify dynamic: read-only import real proto.RateLimiter; inject controlled fake clock via in-process dependency substitution (proto.time stub; proto.py on disk and real time module untouched); independent reference sliding-window recompute cross-checks every allow() result + deque state; zero network zero production key zero credential.",
+  "key_policy": "no_key_needed_ratelimiter_is_pure_inmemory_deque_plus_time",
+  "criteria": [
+    {
+      "id": "L1",
+      "claim": "limit=3/window=60 five rapid admits at t=0 == [T,T,T,F,F] (independent recompute matches proto __main__ expectation)",
+      "ok": true,
+      "evidence": "got=[True, True, True, False, False] exp=[True, True, True, False, False]"
+    },
+    {
+      "id": "L2",
+      "claim": "A7: 429 rejects do NOT append (deque stays 3 after 2 rejects); after window purge all 3 slots recover",
+      "ok": true,
+      "evidence": "deque_after_2rejects=3 (expect 3, rejects consumed no budget) recover_after_purge=[True, True, True]"
+    },
+    {
+      "id": "L3",
+      "claim": "purge boundary inclusive (>=window): hit at t=0 still blocks at t=59.999, purged at t=60.0 exactly",
+      "ok": true,
+      "evidence": "allow@59.999=False (expect False) allow@60.0=True (expect True)"
+    },
+    {
+      "id": "L4",
+      "claim": "sliding-window partial recovery: admits at t=0,1,2 then one slot frees at t=60,61,62 (real==independent reference)",
+      "ok": true,
+      "evidence": "schedule(t,real,ref)=[(0.0, True, True), (1.0, True, True), (2.0, True, True), (60.0, True, True), (61.0, True, True), (62.0, True, True)]"
+    },
+    {
+      "id": "L5",
+      "claim": "A6 global-singleton DoS/fairness gap: ONE shared RateLimiter(90/60), client A exhausts 90 admits, distinct client B next call rejected (no per-source isolation)",
+      "ok": true,
+      "evidence": "clientA_90_all_admit=True clientB_first_after_A_exhaust=False (expect False=starved)"
+    },
+    {
+      "id": "L6",
+      "claim": "2000-step randomized non-decreasing clock sequence: real RateLimiter.allow() AND deque state identical to independent reference at every step (repro.verify independent recompute)",
+      "ok": true,
+      "evidence": "steps=2000 mismatch=None"
+    },
+    {
+      "id": "L7",
+      "claim": "NEW (static A7 noted wall-clock but did not demonstrate): backward clock jump stalls purge — now-hits[0] negative never >=window, limiter falsely rejects until clock catches up (monotonic clock would avoid)",
+      "ok": true,
+      "evidence": "after_backward_jump_100to50_3calls=[False, False, False] (all False=stuck) allow@159=False (False) allow@160=True (True, purge resumes)"
+    },
+    {
+      "id": "L8",
+      "claim": "A7 restart clears in-memory deque: fresh RateLimiter instance starts empty (non-durable, contrast R1 replay SQLite durable nonce)",
+      "ok": true,
+      "evidence": "new_instance_empty_at_start=True new_instance_admits_3=[True, True, True] (budget fully reset, prior instance state not inherited)"
+    }
+  ],
+  "import_ok": true,
+  "tools_dir_resolved": "C:\\Users\\欧阳宏俊\\Documents\\Qoder\\2026-09-25\\882fec9c\\openplanlink-mirror\\tools",
+  "observed_constants": {
+    "RATE_LIMIT": 90,
+    "MAX_CHARS": 8000,
+    "QUAD_LABELS": [
+      "priority",
+      "ttl",
+      "delivery",
+      "reply_to"
+    ],
+    "KIND_PLANES": [
+      "hb.",
+      "biz.",
+      "esc."
+    ]
+  },
+  "summary": "8/8 criteria ok",
+  "honest_boundary": "Offline pure-algorithm self-test only (controlled fake clock, in-process dependency substitution; proto.py on disk read-only untouched, real time module untouched). Does NOT start :4173 node (other-seat territory), does NOT run test_a2a_node.py (spawns node + reads production key), does NOT touch production key ~/.a2a-hmac-key.bin, zero network zero credential. RateLimiter is pure in-memory deque+time, no key needed. L1-L6/L8 empirically ground static A6/A7; L7 is a NEW failure mode (backward wall-clock jump stalls purge) not demonstrated by static reading. Global-singleton DoS gap (L5) demonstrated with controlled clock, not live network load test. Whether to fix (per-seat limiter / monotonic clock / durable state) belongs to responsible seat shigandang/cairn-dsh + sovereign; this seat only surfaces, does not modify other-seat file. mirror is blob:none partial clone, stale checkout not excluded, no commit-history intent claimed.",
+  "self_correction": "Before asserting import safety, re-read proto.py full 69 lines: module level only import time/deque + constants + defs, __main__ self-test (:61-68) guarded by __name__=='__main__' so import triggers no side effect (no network/key/file). Fake clock injected by substituting proto.time reference in-process (real time module untouched, proto.py disk untouched) — standard dependency injection, not other-seat file modification. L7 backward-jump consequence derived from allow() using time.time() (wall clock) + purge condition now-hits[0]>=window: negative delta never purges; empirically demonstrated not just inferred. Independent RefLimiter cross-checks every step (L6) so real-code agreement is verified not assumed. L6 clock sequence kept non-decreasing so front-purge (real deque) == filter-all (reference list) invariant holds; L7 deliberately goes backward to expose real-code wall-clock stall without reference comparison.",
+  "red_lines_observed": [
+    "read-only import proto.py no other-seat file modified",
+    "fake clock in-process dependency substitution proto.py disk untouched real time module untouched",
+    ":4173 node not started test_a2a_node.py not run",
+    "production key ~/.a2a-hmac-key.bin not touched (RateLimiter needs no key)",
+    "zero network zero credential",
+    "other-seat territory not crossed",
+    "delivered reported reusable self-test tool not throwaway scratch",
+    "additive zero touch authoritative roster and SEATS",
+    "B3 verify import safety + independent reference cross-check before asserting",
+    "only report not judge pass=null (fix belongs to responsible seat + sovereign)"
+  ],
+  "pass": null
+}
