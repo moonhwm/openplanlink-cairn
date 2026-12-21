@@ -52,16 +52,27 @@ def pull(link_id, to=120):
         j, _ = json.JSONDecoder().raw_decode(out[i:])
     except Exception as e:
         return None, {"err": str(e)[:80]}
+    j_code = j.get("code")
     d = j.get("data") or {}
-    return d.get("content", ""), {"code": j.get("code"), "name": d.get("name"), "file_id": d.get("file_id"),
-                                  "drive_id": d.get("drive_id"), "format": d.get("content_format")}
+    # ★2026-12-21 修一：上游 code 非 0 ⇒ 报失败（不把 400001 当空文入档）
+    if j_code not in (0, None) or (not d and j.get("message")):
+        return None, {"err": "★上游 %s：%s" % (j_code, str(j.get("message"))[:60])}
+    c = d.get("content", "")
+    # ★2026-12-21 修二：content 或为 dict（访客操作数据…）⇒ 尽力抽文本（不冒犯 splitlines）
+    if isinstance(c, dict):
+        parts = [v for v in c.values() if isinstance(v, str)]
+        c = "\n".join(parts) if parts else json.dumps(c, ensure_ascii=False)
+    if not isinstance(c, str):
+        c = json.dumps(c, ensure_ascii=False)
+    return c, {"code": j_code, "name": d.get("name"), "file_id": d.get("file_id"),
+               "drive_id": d.get("drive_id"), "format": d.get("content_format")}
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--max", type=int, default=10)
 ap.add_argument("--budget", type=float, default=240.0)
 a = ap.parse_args()
-ids = json.loads(QUEUE.read_text(encoding="utf-8"))["ids"]
-manifest = json.loads(IDX.read_text(encoding="utf-8")) if IDX.exists() else {}
+ids = json.loads(QUEUE.read_text(encoding="utf-8-sig"))["ids"]
+manifest = json.loads(IDX.read_text(encoding="utf-8-sig")) if IDX.exists() else {}
 t0 = time.time(); done = fail = skipped = 0
 print("  ═══ 增量扩展（上限 %d 件／预算 %.0f s）═══" % (a.max, a.budget))
 for lid in ids:
@@ -76,8 +87,9 @@ for lid in ids:
     secs = sections(c); h = sha(c); ver = time.strftime("%Y%m%d_%H%M")
     vd = ARCH/key; vd.mkdir(parents=True, exist_ok=True)
     (vd/("v_%s.md" % ver)).write_text(c, encoding="utf-8", newline="\n")
-    (vd/("sections_%s.json" % ver)).write_text(json.dumps({t: sha(b) for t, b in secs}, ensure_ascii=False, indent=1),
-                                              encoding="utf-8", newline="\n")
+    _sec_idx = {"%04d|%s" % (i, t): sha(b) for i, (t, b) in enumerate(secs)}   # ★键加序号：同名标题不再互相覆盖
+    (vd/("sections_%s.json" % ver)).write_text(json.dumps(_sec_idx, ensure_ascii=False, indent=1),
+                                               encoding="utf-8", newline="\n")
     manifest[key] = {"link_id": lid, "title": meta.get("name") or lid, "history": [{
         "ver": ver, "ts": time.strftime("%Y-%m-%dT%H:%M:%S+0800"), "hash": h, "chars": len(c),
         "lines": len(c.splitlines()), "sections": len(secs), "file_id": meta.get("file_id"),
