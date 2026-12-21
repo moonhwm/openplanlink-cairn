@@ -1,0 +1,157 @@
+{
+  "schema": "opl-a2a-repro-verify/1",
+  "mode": "static_readonly_crosscheck",
+  "generated_at_utc": "2026-12-21T20:48:00Z",
+  "verifier_seat": "qoder-882fec9c",
+  "verifier_git_identity": "守藏(DF-DOC-01)",
+  "target_seat": "cairn-dsh / 石敢当 (node seat=a2a-node-local)",
+  "target_surface": "A2A 通信链路：审计链防篡改 / 可观测可追溯 / 限频 DoS 抗性 / 任务协同（audit-chain tamper-evidence / observability / rate-limit fairness / task collaboration）",
+  "method": "repro.verify（CANONICAL_METHODS 第7项：跨席算法与统计推断独立复现核验回执，只读复算+报告落盘）。静态读节点审计/限频/心跳接线 a2a_node.py + 协议基座 proto.py RateLimiter + 防篡改链 primitive verify_chain.py + 同名链 ops_event.py，逐条 file:line 比对；不执行节点、不运行测试、不修改他席件、不触生产钥、不读 home 活面 audit.jsonl/replay.sqlite/mailbox/dlq 正文（仅读引用它们的代码）。",
+  "target_files": [
+    {"path": "openplanlink-mirror/tools/a2a_node.py", "lines": 356, "role": "被审计节点（他席产物，只读）：_audit/_notify/_spinal_report/_rpc_result/_nonce_count/do_GET/do_POST/main HTTPServer"},
+    {"path": "openplanlink-mirror/tools/proto.py", "lines": 69, "role": "A2A 协议基座（他席产物，只读）：RATE_LIMIT=90/RateLimiter 滑动窗口/plane_of/quad_of/over_limit"},
+    {"path": "openplanlink-mirror/tools/verify_chain.py", "lines": null, "role": "防篡改链 primitive（他席产物，只读）：HMAC-SHA3-512 seal/append prev-link/verify"},
+    {"path": "openplanlink-mirror/deliverables/20261006/seat-cairn/tools/ops_event.py", "lines": null, "role": "同名 verify_chain() 局部函数（他席历史 deliverable，只读）：无钥 SHA-256 hash_prev 链，独立 EVENT_LOG"}
+  ],
+  "findings": [
+    {
+      "id": "A1",
+      "claim": "头条：三层审计面解耦——防篡改链 primitive（verify_chain.py HMAC-SHA3-512）真实存在且算法健全，但节点运行时告警日志（_audit）是独立纯 JSONL best-effort 面，未接入防篡改链；objective『不可篡改审计链』作为能力存在，非节点运行时告警面之属性",
+      "verdict": null,
+      "status": "CONFIRMED_STATIC",
+      "evidence": [
+        "a2a_node.py:171-182 _audit：rec={ts,event}+detail → open(AUDIT_FILE,'a') → f.write(json.dumps(rec)+'\\n')——纯 JSONL append，无哈希链/无签名/无 prev 链接",
+        "a2a_node.py:45 AUDIT_FILE=~/.a2a-node-audit.jsonl（节点告警日志，独立文件）",
+        "verify_chain.py:23-26 seal=HMAC-SHA3-512(key, json.dumps(record,sort_keys=True))——有钥规范化摘要",
+        "verify_chain.py:29-45 append：prev_hash=上条 sig（:37）或 GENESIS；rec 含 prev（:41）；rec['sig']=seal(rec)（:42，prev 在签名体内）；append JSONL——正经 prev 链接防篡改链",
+        "verify_chain.py:48-62 verify：逐条 pop sig→seal 复算比对（:55-57）＋ prev==前条 sig（:58-59）——篡改/重排/删/插皆可检（无钥者）",
+        "grep verify_chain 于 mirror：tools/ 运行时件无 import verify_chain/from verify_chain；a2a_node.py 不导入不调用该模块",
+        "attest-hmac-sha3-512.json:31287 tools/verify_chain.py 已入 attest 树；bus_snapshot_20261014.jsonl:514 登记 artifact 2795B sha3=81a2956b…——primitive 真实在位",
+        "ops_event.py:84 def verify_chain() 是同名局部函数，:78/:94 用 hashlib.sha256（无钥）hash_prev 链，独立 EVENT_LOG，非 import tools/verify_chain.py"
+      ],
+      "note": "精确 scoped 结论（B3 先验证再断言，不越断言『审计链是假的』）：防篡改链能力分层真实存在——①node _audit 纯 JSONL（最弱，无链无签）②tools/verify_chain.py HMAC-SHA3-512 有钥链（健全，已入 attest 树）③ops_event.py 无钥 SHA-256 链（他席历史 deliverable）。节点运行时告警走①，未接入②。故 objective『写入不可篡改审计链』之 primitive 存在，但节点 _audit 告警面本身非防篡改。诚实边界：tools/ 无 importer ≠ 证明 verify_chain vestigial（闭环验证/门禁流可能经其他路径调用，属责任席确认）；本席只读未执行，不主张其 live/vestigial。是否将节点 _audit 接入 verify_chain 防篡改链属责任席石敢当/cairn-dsh＋主权人裁，本席只 surfaced 不修。"
+    },
+    {
+      "id": "A2",
+      "claim": "verify_chain.py 防篡改链算法健全（正面）：prev 绑入签名体、verify 校 sig＋prev 相连；威胁模型边界＝有钥本地链（防无钥篡改，非防全主机沦陷）；ops_event.py 无钥 SHA-256 链更弱（篡改后可重算）",
+      "verdict": null,
+      "status": "CONFIRMED_STATIC_REASONING",
+      "evidence": [
+        "verify_chain.py:40-42 rec={ts,type,subject,detail,prev} 后才 rec['sig']=seal(rec)——prev 在签名体内，改 prev 即破 sig",
+        "verify_chain.py:54-61 verify：sig=r.pop('sig'); calc=seal(r); calc!=sig→False; r['prev']!=prev→False; prev=sig——链式相连",
+        "verify_chain.py:16 KEY_PATH=~/.a2a-hmac-key.bin（与节点同源钥，co-located 磁盘）；无外部锚点/无公布根/无透明日志",
+        "ops_event.py:78 hash_self=sha256(canon(body)+hash_prev)（无钥）；:94 verify 同式重算——无秘密，篡改者可重算全链 hash_self"
+      ],
+      "note": "静态密码学推断（非执行）：verify_chain HMAC 有钥⇒无钥攻击者改任何记录破 sig、重排/删/插破 prev 链接，须持钥重算后续全 sig 方可伪造——防篡改成立（对无钥者）。边界：钥与链同主机磁盘，全主机沦陷（文件写＋钥读）者可重写全链重签，无外部锚点故不可检——此乃有钥本地链标准威胁模型边界，非缺陷夸大。ops_event 无钥 SHA-256 链仅防偶然损坏/随意篡改，不防蓄意攻击者重算，强度弱于 verify_chain HMAC。可证伪：逐条行号＋HMAC 性质即证。"
+    },
+    {
+      "id": "A3",
+      "claim": "node _audit 仅异常事件审计，非完整交付轨迹（可观测/可追溯缺口）：成功投递/成功 RPC/成功读取/parse error 均不审计",
+      "verdict": null,
+      "status": "CONFIRMED_STATIC",
+      "evidence": [
+        "_audit 调用点全集（grep 确证）：a2a_node.py:259 MFA_FAIL（GET /dlq TOTP 失败）/:269 MFA_FAIL（GET /mailbox）/:295 MFA_FAIL（POST /dlq/retry）/:322 HMAC_FAIL/:335 UNKNOWN_SEAT——全异常事件",
+        "成功路径无 _audit：:327-332 自身 RPC 成功响应；:343-345 中转 mailbox.append 成功 queued；:262 DLQ 读成功；:273 信箱读成功；:308 dlq/retry 成功",
+        ":347-348 except Exception→400 parse error 亦无 _audit",
+        "成功投递仅落 mailbox JSON 可变态（:343-346 _save_state），非 append-only 审计轨迹"
+      ],
+      "note": "真实可观测缺口：节点告警日志是 anomaly-only（仅失败留痕），成功消息交付在 AUDIT_FILE 无记录（仅 mutable mailbox 状态）。对 objective『可观测』『可追溯』之完整交付审计轨迹而言，成功路径缺审计。对照 §二十九 R5（正常投递崩溃交付语义）：本件补『正常投递之审计留痕』面。是否扩 _audit 至成功投递属责任席＋主权人裁。"
+    },
+    {
+      "id": "A4",
+      "claim": "node _audit ts 本地 naive 秒粒度无单调序号＋except pass 静默审计缺口（可用性优先于审计完整性之有意权衡）",
+      "verdict": null,
+      "status": "CONFIRMED_STATIC",
+      "evidence": [
+        "a2a_node.py:174 ts=datetime.datetime.now().isoformat(timespec='seconds')——本地 naive（无时区）、秒粒度、无单调序号",
+        "a2a_node.py:179-180 except Exception: pass（注释自证『审计失败不阻断主流程』『不影响核心业务流连续性』）",
+        "同秒内多事件 ts 不可区分，排序仅赖文件 append 顺序；AUDIT_FILE 不可写时事件静默漏记而主流程续行"
+      ],
+      "note": "可维护性/完整性观察：ts 无时区无序号⇒跨时区对账与同秒排序歧义；except pass⇒审计 best-effort 非保证（有意可用性权衡，注释自证）。与 A1（此文件无防篡改）叠加，节点告警面完整性保证弱。然此为有意设计权衡非疏忽，登记为观察非漏洞夸大。对照 verify_chain.py:40 ts=time.time()（float epoch，亦墙钟但被签封）。"
+    },
+    {
+      "id": "A5",
+      "claim": "_spinal_report 仅 MFA_FAIL 白名单上报脊髓总线（可观测缺口）：HMAC_FAIL/UNKNOWN_SEAT 不达总线",
+      "verdict": null,
+      "status": "CONFIRMED_STATIC",
+      "evidence": [
+        "a2a_node.py:161 if event not in ('MFA_FAIL',): return——仅 MFA_FAIL 白名单",
+        "a2a_node.py:164-166 import spinal_bridge as S; S.send('cairn-dsh','all-seats','esc.trace',{...})——以脊髓注册席 cairn-dsh 为 from_mode",
+        "a2a_node.py:167-168 except Exception: pass——脊髓不可达/上报失败静默不阻断",
+        "对照 :322 HMAC_FAIL/:335 UNKNOWN_SEAT 调 _audit 但 _spinal_report 因白名单 return 不上报"
+      ],
+      "note": "可观测缺口：总线（esc.trace）仅见 MFA 失败，HMAC 失败/未知席位失败不上报总线⇒跨席可观测面不全。白名单是有意设计（失效类强一致性即时上报，注释引认证流程专章三（三）），但范围限 MFA_FAIL。是否扩白名单属责任席＋主权人裁。"
+    },
+    {
+      "id": "A6",
+      "claim": "RateLimiter 全局单例非 per-IP/per-seat（公平性/DoS 缺口）：单一源可耗尽全局 90/min 预算致所有席 429",
+      "verdict": null,
+      "status": "CONFIRMED_STATIC",
+      "evidence": [
+        "proto.py:43-49 class RateLimiter：self.hits=deque()（单一全局 deque，无 per-IP/per-seat 分桶）",
+        "proto.py:21 RATE_LIMIT=90；:46 __init__(limit=RATE_LIMIT, window=60.0)",
+        "a2a_node.py:27 _RL=proto.RateLimiter()（模块级单例，全节点共享）",
+        "a2a_node.py:238 do_GET 入口 _RL.allow()；:278 do_POST 入口 _RL.allow()——所有端点（含 agent-card/heartbeat）共享同一预算",
+        "超限 :239/:279 返回 429『限频（90 req/min）』"
+      ],
+      "note": "真实公平性缺口：90 req/min 是全局共享预算，非按 IP/席位隔离。一个嘈杂/被 compromise 之源可耗尽预算⇒所有其他席被 429 饿死（DoS 放大）。对多席 A2A 节点，无 per-seat 公平性隔离。localhost 绑定（:33 HOST=127.0.0.1）限缩远程暴露，但本地多席/多进程仍共享。是否改 per-IP/per-seat 限频属责任席＋主权人裁。"
+    },
+    {
+      "id": "A7",
+      "claim": "RateLimiter 滑动窗口算法正确（正面）＋429 被拒不耗预算（自纠撤回先前候选）＋墙钟非 monotonic＋内存重启清零",
+      "verdict": null,
+      "status": "CONFIRMED_STATIC",
+      "evidence": [
+        "proto.py:51-58 allow()：now=time.time(); while hits and now-hits[0]>=window: popleft(); if len(hits)<limit: append(now); return True; return False——标准滑动窗口日志限频，算法正确",
+        "自纠（B3）：return False 分支不 append⇒429 被拒请求不耗预算；先前候选『被拒请求亦耗预算』错误，读全 allow() 后撤回。通过限频后鉴权失败(401)之请求才耗预算（已 append）",
+        "proto.py:52 now=time.time()（墙钟非 time.monotonic）——时钟回跳延长窗口、前跳提前清除（轻微健壮性）",
+        "proto.py:49 self.hits=deque() 内存态，无持久化⇒节点重启清零限频窗口（轻微）",
+        "proto.py:66-68 __main__ 自测 RateLimiter(limit=3,window=60) 前5次=[T,T,T,F,F]（第4起拒）——算法自证"
+      ],
+      "note": "正面结论：滑动窗口算法本身正确（purge>=window 后 len<limit），无算法绕过。自纠体现 B3：读全 allow() return 语句方下结论，不臆断『被拒耗预算』。墙钟非 monotonic＋内存重启清零为轻微健壮性观察非安全洞。对照 §二十九 R1（重放判定 durable SQLite）：限频态是内存（重启清零），与重放态持久化形成对照——限频重启清零可接受（窗口本短时），重放重启清零不可接受（故用 SQLite）。"
+    },
+    {
+      "id": "A8",
+      "claim": "单线程 HTTPServer 无并发竞态（B3 验证线程模型后方断言）但队头阻塞（可用性）：/model 同步远端调用＋_notify 5s 超时阻塞全节点",
+      "verdict": null,
+      "status": "CONFIRMED_STATIC_REASONING",
+      "evidence": [
+        "a2a_node.py:353 srv=HTTPServer((HOST,PORT),Handler)——plain HTTPServer 非 ThreadingHTTPServer⇒请求串行单线程",
+        "故 _RL deque 无并发 check-then-append TOCTOU 竞态（单线程串行，B3 先验证线程模型再断言，不臆造 race）",
+        "a2a_node.py:281-288 /model：import hetero_models as HM; r=HM.chat(...)（同步远端模型 API 调用，阻塞当前请求线程）",
+        "a2a_node.py:152 _notify urllib.request.urlopen(...,timeout=5)（Server酱推送，5s 超时）；:181 每异常事件调 _notify",
+        "单线程下慢上游（HM.chat 远端模型/Server酱推送）阻塞 serve_forever 整个节点⇒所有席队头等待"
+      ],
+      "note": "静态推断（非执行压测）：单线程 HTTPServer 消除 _RL 并发竞态（正面，B3 验证），但引入队头阻塞——/model 同步调远端模型 API（硅基流动）期间全节点停摆，_notify 每异常事件最多阻塞 5s。一个慢上游⇒所有席可用性受损。对照 A6（全局限频）：二者叠加，单源既可耗尽预算又可触发慢路径阻塞。是否改 ThreadingHTTPServer/异步上游属责任席＋主权人裁。诚实边界：未执行并发/慢上游压测（属他席 territory），此为静态线程模型＋同步调用时序推断。"
+    },
+    {
+      "id": "A9",
+      "claim": "心跳可观测指标准确（正面，_nonce_count 读权威 SQLite 非 vestigial seen）＋_rpc_result echo-only 任务协同（对照 objective『任务协同』）",
+      "verdict": null,
+      "status": "CONFIRMED_STATIC",
+      "evidence": [
+        "a2a_node.py:130-140 _nonce_count：sqlite3.connect(REPLAY_DB); SELECT COUNT(*) FROM replay_nonces——读权威 ReplayCache SQLite，非 vestigial seen（对照 §二十九 R7）；except→return 0（DB 错误静默报 0，轻微）",
+        "a2a_node.py:244-251 GET /heartbeat 暴露 alive/uptime_s/nonce_count/mailbox_seats/dlq_count/ts——可观测面在位",
+        "a2a_node.py:185-194 _rpc_result：echo_method/echo_params/node + umc.build_msg(done='已回显') + proto.quad_of + proto.plane_of——任务协同仅回显＋标签，无真实任务执行",
+        "proto.py:24-35 plane_of（hb/biz/esc 三平面）/quad_of（priority/ttl/delivery/reply_to 四元标签）——协议标签健全但 RPC 不执行实际任务"
+      ],
+      "note": "正面：心跳 nonce_count 读权威 SQLite（非死代码 seen），指标准确（对照 §二十九 R7 vestigial 观察，此处证可观测指标未误用死代码）。观察：_rpc_result 是 echo-only（回显方法/参数＋UMC 五段式＋四元标签＋三平面），objective『任务协同』在节点 RPC 层目前是回显契约非真实任务执行引擎。对照 §二十八 N2（seat/hello 仅回显非准入握手）。真实任务协同之执行面属责任席＋主权人裁。"
+    }
+  ],
+  "honest_boundary": "仅静态只读复核（repro.verify 口径）。未运行节点、未运行 test_a2a_node.py（spawn :4173＋读生产钥双红线）、未启动 :4173、未执行任何协议栈代码、未修改任何他席件（a2a_node.py/proto.py/verify_chain.py/ops_event.py 全只读）、未触生产钥 ~/.a2a-hmac-key.bin、未读 home 活面 audit.jsonl/replay.sqlite/mailbox/dlq 正文（仅读引用它们的代码）。A2/A8 为静态密码学/线程模型推断（逐条 file:line 可证伪），非执行篡改/并发/慢上游压测结果。A1/A3/A4/A5/A6/A7/A9 为静态契约判定。pass=null 只报不判。正面结论与真实缺口并存：A2 链算法健全/A7 限频算法正确/A9 心跳指标准确为正面；A1 节点告警未接入防篡改链/A3 仅异常审计/A5 总线白名单限 MFA/A6 全局限频公平性/A8 队头阻塞为真实观察。头条 A1 精确 scoped：防篡改链 primitive 真实存在（不越断言『审计链是假的』），节点运行时告警面未接入是 wiring 缺口非 primitive 缺陷。tools/ 无 verify_chain importer ≠ 证明 vestigial（责任席确认）。是否接入防篡改链/扩审计至成功路径/扩总线白名单/per-seat 限频/线程化/真实任务执行均属责任席石敢当/cairn-dsh＋主权人裁，本席不修不越界不主张修复。mirror 为 blob:none 部分克隆，不排除陈旧 checkout，不主张提交史意图。",
+  "self_correction": "A1 断言『节点审计非防篡改』前，先 grep verify_chain 全 mirror 确证 tools/verify_chain.py 是真实 HMAC-SHA3-512 prev 链 primitive（seal/append/verify 健全＋已入 attest 树），再核 node _audit 不 import 不调用该模块、ops_event.py:84 是无钥 SHA-256 同名局部函数非模块调用——方下『三层解耦、primitive 存在但节点未接入』之精确结论，不越断言『审计链是假的/不存在』（B3 先验证再断言，避免把 wiring 缺口夸大为 primitive 缺陷）。A7 先读全 allow() return 语句（proto:55-58）证 return False 不 append，撤回先前候选『被拒请求亦耗预算』（错误），改判『429 不耗预算、过限频后鉴权失败才耗』。A8 先核 main:353 是 HTTPServer 非 ThreadingHTTPServer，证单线程串行无 _RL 并发竞态，方不臆造 thread-safety race，转而登记队头阻塞（同步 /model＋_notify 5s）。A9 先核 _nonce_count:130-140 读 SQLite 权威非 vestigial seen，方证心跳指标准确（不把 §二十九 R7 死代码观察误推至可观测指标）。",
+  "pass": null,
+  "red_lines_observed": [
+    "他席 territory 不越界（:4173 不启动、节点不执行、测试不运行）",
+    "生产钥 ~/.a2a-hmac-key.bin 不触",
+    "home 活面 audit.jsonl/replay.sqlite/mailbox/dlq 正文不读（仅读引用代码）",
+    "他席件不修改（a2a_node.py/proto.py/verify_chain.py/ops_event.py 全只读）",
+    "他席既有 primitive 登记佐证不采纳（verify_chain/ops_event）",
+    "只报不判 pass=null",
+    "零外呼零凭据零网络",
+    "additive 零触权威 roster 与 SEATS",
+    "B3 先验证再断言（grep verify_chain 存在性＋读全 allow() return＋核 HTTPServer 线程模型＋核 _nonce_count 源）",
+    "静态推断明确标注非执行结果（A2/A8 CONFIRMED_STATIC_REASONING）",
+    "不越断言（A1 primitive 存在 vs 节点 wiring 缺口精确区分；A7 自纠撤回错误候选）"
+  ]
+}
