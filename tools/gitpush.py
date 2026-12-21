@@ -23,7 +23,7 @@
     python gitpush.py --msg "提交说明" --add <仓内相对路径> [--add …] [--dry]
     python gitpush.py --msg "提交说明" --sync-only      # 仅同步账件并按 ①-③ 暂存
 """
-import os, pathlib, subprocess, sys
+import os, pathlib, re, subprocess, sys
 
 sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
 HOME = pathlib.Path.home()
@@ -114,6 +114,17 @@ def main() -> int:
                        text=True, encoding="utf-8", errors="replace", env=env)
     for ln in ((r.stdout or "") + (r.stderr or "")).splitlines():
         print("     │ " + ln[:150])
+    # ★2026-12-21 加：代理不可达（Could not connect/Connection was reset/ENETUNREACH 等）时
+    #   以「-c http.proxy= -c https.proxy=」一次性直连重试一次 —— 不改配置、不动 VPN（承 led_1603）
+    if r.returncode != 0 and re.search(
+            r"over proxy|could not connect|connection was reset|resolve host|timed out|unreachable",
+            (r.stdout or "") + (r.stderr or ""), re.I):
+        print("   ★代理不可达 ⇒ 一次性直连重试（-c http.proxy=；不改配置、不动 VPN）")
+        r = subprocess.run([GIT, "-c", "http.proxy=", "-c", "https.proxy=", "push", "origin", "main"],
+                           cwd=str(CAIRN), capture_output=True,
+                           text=True, encoding="utf-8", errors="replace", env=env)
+        for ln in ((r.stdout or "") + (r.stderr or "")).splitlines():
+            print("     │ " + ln[:150])
 
     print("⑤ 核未推 0")
     rc, out = run([GIT, "log", "origin/main..HEAD", "--oneline"], echo=False)
