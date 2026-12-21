@@ -1,0 +1,232 @@
+{
+  "schema": "opl-a2a-repro-verify/1",
+  "mode": "dynamic_offline_independent_recompute_plus_static_wiring_scan",
+  "generated_at_utc": "2026-12-21T21:25:28.240486+00:00",
+  "verifier_seat": "qoder-882fec9c",
+  "verifier_git_identity": "守藏(DF-DOC-01)",
+  "target_seat": "cairn-dsh/石敢当 (node SEAT=a2a-node-local)",
+  "target_surface": "A2A 任务协同消息契约层(umc/proto quad-plane)+权限模型(perm)+节点响应发送半(duplex)",
+  "target_files": [
+    "openplanlink-mirror/tools/umc.py",
+    "openplanlink-mirror/tools/proto.py",
+    "openplanlink-mirror/tools/perm.py",
+    "openplanlink-mirror/tools/a2a_node.py",
+    "openplanlink-mirror/tools/spinal_bridge.py"
+  ],
+  "method": "repro.verify hybrid: read-only import real umc/proto/perm pure functions; independent reference recompute cross-checks msg_hash/kind_of/plane_of/quad_of/over_limit/perm.check/required_for; static source scan of a2a_node.py + all tools/*.py locates runtime call sites of enforcement symbols (perm.check/required_for/over_limit/is_valid) to ground wiring conclusions; zero network zero production key zero credential.",
+  "key_policy": "no_key_needed_umc_proto_perm_are_pure_stdlib (msg_hash is UNKEYED sha3_512, perm/proto pure logic)",
+  "criteria": [
+    {
+      "id": "K1",
+      "claim": "umc.build_msg returns 9 keys (umc/kind/item/status/done/blocked/next/sender/msg_hash); msg_hash == independent sha3_512 recompute over the 8 content fields (sort_keys,ensure_ascii=False), msg_hash excluded from its own preimage",
+      "ok": true,
+      "evidence": "keys=['blocked', 'done', 'item', 'kind', 'msg_hash', 'next', 'sender', 'status', 'umc'] msg_hash_match_independent=True hash16=48f658bd42a9713f",
+      "kind": "dynamic"
+    },
+    {
+      "id": "K2",
+      "claim": "build_msg rejects kind not in KINDS with ValueError; accepts hb/biz/esc",
+      "ok": true,
+      "evidence": "invalid_kind_raises_ValueError=True hb_biz_esc_accepted=True",
+      "kind": "dynamic"
+    },
+    {
+      "id": "K3",
+      "claim": "msg_hash is content-addressed deterministic: identical args -> identical hash (node echo args constant => constant msg_hash across all hello responses, idempotency key is content-derived NOT per-message unique; per-message uniqueness comes from envelope nonce secrets.token_hex(16)); changing sender changes hash",
+      "ok": true,
+      "evidence": "identical_args_same_hash=True different_sender_different_hash=True echo_hash16=48f658bd42a9713f",
+      "kind": "dynamic"
+    },
+    {
+      "id": "K4",
+      "claim": "msg_hash is UNKEYED sha3_512 (NOT HMAC): anyone can recompute/forge it with no secret — it is an integrity/idempotency/provenance tag, NOT authentication (contrast envelope tag which requires the 64B HMAC key). Demonstrated by independent no-secret recompute matching.",
+      "ok": true,
+      "evidence": "no_secret_recompute_matches=True (msg_hash forgeable by design; auth lives in envelope HMAC tag, not UMC msg_hash)",
+      "kind": "dynamic"
+    },
+    {
+      "id": "K5",
+      "claim": "GENUINE GAP: umc.is_valid is STRUCTURAL-ONLY — it passes a message whose msg_hash is tampered to all-zeros, and even a message with msg_hash entirely removed. is_valid does NOT recompute/verify msg_hash; umc.py has NO verify_msg_hash primitive. A consumer trusting is_valid to authenticate msg_hash would be wrong.",
+      "ok": true,
+      "evidence": "is_valid(tampered_hash_all_zeros)=True is_valid(msg_hash_removed)=True (both True => is_valid does not verify integrity)",
+      "kind": "dynamic"
+    },
+    {
+      "id": "K6",
+      "claim": "is_valid rejects missing five-segment field (next), wrong umc version, invalid kind, non-dict; accepts a well-formed message (structural contract enforced)",
+      "ok": true,
+      "evidence": "is_valid_results={'missing_next': False, 'wrong_version': False, 'bad_kind': False, 'non_dict': False, 'valid_control': True}",
+      "kind": "dynamic"
+    },
+    {
+      "id": "K7",
+      "claim": "umc.kind_of === proto.plane_of === independent reference for all tested methods (DUPLICATE classification logic in two modules; node calls BOTH at :189/:193 => result.umc.kind always == result.plane, redundant two-source-of-truth); prefix requires the DOT ('hb'->biz not hb, 'hb.'->hb); empty/unknown/uppercase->biz catch-all",
+      "ok": true,
+      "evidence": "all_agree=True dot_required(hb->biz,hb.->hb)=True rows(method,umc.kind_of,proto.plane_of,ref)=[('hb.ping', 'hb', 'hb', 'hb'), ('hb.', 'hb', 'hb', 'hb'), ('hb', 'biz', 'biz', 'biz'), ('biz.seat/send', 'biz', 'biz', 'biz'), ('biz.', 'biz', 'biz', 'biz'), ('esc.trace', 'esc', 'esc', 'esc'), ('esc.', 'esc', 'esc', 'esc'), ('esc', 'biz', 'biz', 'biz'), ('seat/hello', 'biz', 'biz', 'biz'), ('', 'biz', 'biz', 'biz'), ('heartbeat', 'biz', 'biz', 'biz'), ('HB.ping', 'biz', 'biz', 'biz'), ('xhb.ping', 'biz', 'biz', 'biz')]",
+      "kind": "dynamic"
+    },
+    {
+      "id": "K8",
+      "claim": "proto.quad_of projects exactly QUAD_LABELS (priority/ttl/delivery/reply_to), absent label -> None (docstring says '缺省给出默认值' but default is None, NOT a semantic default), extra keys (msg/extra) dropped; node hello params={msg:...} => all four labels None",
+      "ok": true,
+      "evidence": "quad_of({msg,priority:high,extra})={'priority': 'high', 'ttl': None, 'delivery': None, 'reply_to': None} quad_of({})={'priority': None, 'ttl': None, 'delivery': None, 'reply_to': None} matches_independent=True",
+      "kind": "dynamic"
+    },
+    {
+      "id": "K9",
+      "claim": "proto.over_limit boundary EXCLUSIVE (>MAX_CHARS=8000): 8000 chars -> False (not over), 8001 -> True; real == independent reference (contrast RateLimiter purge which is INCLUSIVE >=window)",
+      "ok": true,
+      "evidence": "over_limit(n,real,ref)=[(7999, False, False), (8000, False, False), (8001, True, True)]",
+      "kind": "dynamic"
+    },
+    {
+      "id": "K10",
+      "claim": "perm.check linear order read<execute<manage<audit: full 4x4 matrix == independent reference; audit SATISFIES manage (audit>=manage True => linear order grants auditor manage/write privilege, a separation-of-duties design choice per docstring '审计高于管理'); unknown level/required fail-CLOSED False",
+      "ok": true,
+      "evidence": "matrix(level->[read,execute,manage,audit])=[('read', [True, False, False, False]), ('execute', [True, True, False, False]), ('manage', [True, True, True, False]), ('audit', [True, True, True, True])] audit>=manage=True unknown_fail_closed=True",
+      "kind": "dynamic"
+    },
+    {
+      "id": "K11",
+      "claim": "perm.required_for endpoint mapping == independent reference: /mailbox/<seat> prefix-matches read; unmapped REAL node endpoints (/panel do_GET:241, /model do_POST:281) and unknown paths default to 'execute' (fail-OPEN-to-execute, NOT read) — perm map does not even cover /panel,/model",
+      "ok": true,
+      "evidence": "rows(method,path,real,ref)=[('GET', '/', 'read', 'read'), ('GET', '/.well-known/agent-card.json', 'read', 'read'), ('GET', '/heartbeat', 'read', 'read'), ('GET', '/mailbox', 'read', 'read'), ('GET', '/mailbox/cairn-dsh', 'read', 'read'), ('POST', '/', 'execute', 'execute'), ('GET', '/dlq', 'audit', 'audit'), ('POST', '/dlq/retry', 'manage', 'manage'), ('GET', '/audit', 'audit', 'audit'), ('GET', '/panel', 'execute', 'execute'), ('POST', '/model', 'execute', 'execute'), ('GET', '/unknown', 'execute', 'execute')] unmapped_real_endpoints_default_execute=True",
+      "kind": "dynamic"
+    },
+    {
+      "id": "K12",
+      "claim": "required_for is method-sensitive: GET /dlq/retry -> audit (prefix-matches GET /dlq earlier in dict), POST /dlq/retry -> manage (exact match). Same path different method different required level.",
+      "ok": true,
+      "evidence": "GET /dlq/retry=audit (audit) POST /dlq/retry=manage (manage)",
+      "kind": "dynamic"
+    },
+    {
+      "id": "K13",
+      "claim": "WIRING GAP (parallel A1 audit-chain): node imports perm (:24) but perm.check / required_for have ZERO runtime call sites in ANY tools/*.py (only perm.py def + __main__ self-test). The four-level permission model (read<execute<manage<audit) is DECLARED but NOT ENFORCED at the node; do_GET/do_POST gate on TOTP(MFA)+HMAC verify_envelope+RateLimiter only, never perm.check. perm.py is import-only dead enforcement.",
+      "ok": true,
+      "evidence": "node_imports_perm=True required_for_runtime_sites=[] perm.check_runtime_sites=[] required_for_selftest_sites=['perm.py:48', 'perm.py:49'] defs=['perm.py:35']",
+      "kind": "static_wiring"
+    },
+    {
+      "id": "K14",
+      "claim": "WIRING GAP: proto.over_limit / MAX_CHARS=8000 declared but ZERO runtime call sites in ANY tools/*.py (only proto.py def + __main__). node do_POST reads Content-Length and json.loads with NO 8000-char cap check (over_limit/MAX_CHARS absent from a2a_node.py). The declared message char limit is NOT enforced at the node request handler.",
+      "ok": true,
+      "evidence": "over_limit_runtime_sites=[] selftest_sites=['proto.py:65'] node_contains_over_limit_or_MAX_CHARS=False",
+      "kind": "static_wiring"
+    },
+    {
+      "id": "K15",
+      "claim": "WIRING GAP: umc.is_valid has ZERO runtime call sites (only umc.py def + __main__). node EMITS umc.build_msg into the response (_rpc_result :189) but NEVER calls is_valid nor verifies msg_hash on any incoming message. UMC msg_hash is an EMIT-ONLY provenance/idempotency tag with no verification primitive wired anywhere (contrast envelope tag which has verify_envelope).",
+      "ok": true,
+      "evidence": "is_valid_runtime_sites=[] node_emits_umc.build_msg=True node_contains_is_valid=False",
+      "kind": "static_wiring"
+    },
+    {
+      "id": "K16",
+      "claim": "DUPLEX SEND-HALF CONFIRMED (completes client C2/C3 receive-half): node response build_envelope(SEAT, envelope[sender_id], resp_bytes, KEY, KEY_ID) (:331) sets sender=node SEAT, recipient=original request sender — direction reversal EXACTLY matches client C3 expectation (response sender=NODE_SEAT recipient=SENDER). RPC id echoed (:194) into resp_bytes which is signed (:330-331) => id authenticated; build_envelope default nonce=secrets.token_hex(16) => FRESH response nonce (not request nonce, so client per-sender replay cache C2 won't reject); KEY_ID symmetric. Full duplex handshake closes correctly.",
+      "ok": true,
+      "evidence": "node_build_envelope(SEAT,sender,resp_bytes,KEY,KEY_ID)=True id_echoed=True resp_bytes_signed=True",
+      "kind": "static_duplex"
+    },
+    {
+      "id": "K17",
+      "claim": "CROSS-MODULE msg_hash DIVERGENCE: umc.py msg_hash = hashlib.sha3_512 full 128-hex (:22) vs spinal_bridge.py msg_hash = hashlib.md5(payload)[:16] 64-bit (:48, docstring :7 explicitly '去重核验，非本席本地 HMAC 信封'). SAME field name 'msg_hash' carries DIFFERENT algorithm/length across layers (UMC message contract vs spinal bus dedup). Both are dedup/provenance NOT MAC, so not an auth hole; but MD5[:16] is a weak 64-bit collision-prone dedup key and the shared field name risks cross-layer confusion.",
+      "ok": true,
+      "evidence": "umc_uses_sha3_512=True spinal_bridge_uses_md5_trunc16=True spinal_exists=True",
+      "kind": "static_crossmodule"
+    }
+  ],
+  "import_ok": true,
+  "tools_dir_resolved": "C:\\Users\\欧阳宏俊\\Documents\\Qoder\\2026-09-25\\882fec9c\\openplanlink-mirror\\tools",
+  "observed_constants": {
+    "umc.KINDS": [
+      "hb",
+      "biz",
+      "esc"
+    ],
+    "proto.QUAD_LABELS": [
+      "priority",
+      "ttl",
+      "delivery",
+      "reply_to"
+    ],
+    "proto.KIND_PLANES": [
+      "hb.",
+      "biz.",
+      "esc."
+    ],
+    "proto.MAX_CHARS": 8000,
+    "proto.RATE_LIMIT": 90,
+    "perm.LEVELS": [
+      "read",
+      "execute",
+      "manage",
+      "audit"
+    ],
+    "perm.HIGH_RISK": [
+      "audit",
+      "manage"
+    ],
+    "perm.ENDPOINT_PERMS": {
+      "GET /": "read",
+      "GET /.well-known/agent-card.json": "read",
+      "GET /heartbeat": "read",
+      "GET /mailbox": "read",
+      "POST /": "execute",
+      "GET /dlq": "audit",
+      "POST /dlq/retry": "manage",
+      "GET /audit": "audit"
+    }
+  },
+  "summary": "17/17 criteria ok",
+  "wiring_scan": {
+    "required_for": {
+      "runtime": [],
+      "selftest": [
+        "perm.py:48",
+        "perm.py:49"
+      ],
+      "defs": [
+        "perm.py:35"
+      ]
+    },
+    "perm.check": {
+      "runtime": [],
+      "selftest": [],
+      "defs": []
+    },
+    "over_limit": {
+      "runtime": [],
+      "selftest": [
+        "proto.py:65"
+      ],
+      "defs": [
+        "proto.py:38"
+      ]
+    },
+    "is_valid": {
+      "runtime": [],
+      "selftest": [
+        "umc.py:47"
+      ],
+      "defs": [
+        "umc.py:36"
+      ]
+    }
+  },
+  "honest_boundary": "Offline pure-function self-test (read-only import umc/proto/perm, __main__-guarded so import has no side effect; independent reference recompute cross-checks every pure-function result) PLUS reproducible static source scan of a2a_node.py and all tools/*.py for runtime call sites. Does NOT start :4173 node (other-seat 石敢当 territory), does NOT run test_a2a_node.py (spawns node + reads production key), does NOT run a2a_client.py main() (reads production key + connects :4173), does NOT touch production key ~/.a2a-hmac-key.bin, zero network zero credential. umc/proto/perm are pure stdlib (msg_hash UNKEYED sha3_512, perm/proto pure logic), no key needed. K1-K12 empirically ground the message-contract/permission pure functions via independent recompute. K13-K15/K17 are STATIC source-scan conclusions (call-site absence/presence), NOT live runtime exploit demonstrations: 'not wired' means no runtime call site exists in the scanned source, grounded by reproducible regex scan, not by sending live requests. K16 is STATIC source confirmation of the response build_envelope direction args, NOT a live handshake. Wiring gaps (K13 perm not enforced / K14 char limit not enforced / K15 msg_hash emit-only) are parallel to A1 (audit-chain primitive exists but node _audit not wired): primitive exists, runtime enforcement absent. Whether to wire them (perm.check gate / over_limit gate / msg_hash verify) belongs to responsible seat 石敢当/cairn-dsh + sovereign; this seat only surfaces, does not modify other-seat files. msg_hash unkeyed/forgeable (K4) and is_valid structural-only (K5) are BY-DESIGN per docstrings (msg_hash=幂等/溯源 not auth; auth lives in envelope HMAC tag), surfaced as semantic boundaries not as broken authentication. mirror is blob:none partial clone, stale checkout not excluded, no commit-history intent claimed.",
+  "self_correction": "Before asserting import safety, re-read umc.py(48)/proto.py(69)/perm.py(51) full: module level only stdlib imports + constants + defs, __main__ self-test guarded so import triggers no network/key/file side effect. Before asserting 'not wired' (K13/K14/K15), did NOT infer from reading a2a_node.py alone — ran a reproducible regex call-site scan across ALL tools/*.py separating def / __main__ self-test / RUNTIME sites, so the absence-of-runtime-call claim is grounded by full-directory evidence not single-file inference (B3). K5 tampered-hash demonstration: confirmed is_valid source (:36-40) checks only structure keys, never recomputes msg_hash, before asserting the gap. K7 dot-prefix edge ('hb'->biz not hb) derived from startswith('hb.') then empirically confirmed, not assumed. K10 audit>=manage separation-of-duties observation grounded in full 4x4 matrix vs independent order reference, and labeled a DESIGN CHOICE per docstring not a bug. K16 duplex direction: confirmed exact build_envelope(SEAT, envelope[sender_id],...) arg order in node source (:331) matches client C3 verify_envelope(...,NODE_SEAT,SENDER,...) expectation before asserting symmetry. K17 cross-module divergence: read both umc.py:22 (sha3_512) and spinal_bridge.py:48 (md5[:16]) actual source, labeled dedup-not-MAC so not overclaimed as auth hole. Independent references (ref_msg_hash/ref_kind/ref_quad/ref_over/ref_check/ref_required) are my own recompute, real-code agreement verified not assumed.",
+  "red_lines_observed": [
+    "read-only import umc/proto/perm no other-seat file modified",
+    "static source scan reads a2a_node.py + tools/*.py text only no execution of node",
+    ":4173 node not started test_a2a_node.py not run a2a_client.py main() not run",
+    "production key ~/.a2a-hmac-key.bin not touched (umc/proto/perm need no key)",
+    "zero network zero credential",
+    "other-seat territory not crossed no impersonation",
+    "delivered reported reusable self-test tool not throwaway scratch",
+    "additive zero touch authoritative roster and SEATS",
+    "B3 full-directory call-site scan before asserting not-wired; independent reference cross-check before asserting agreement",
+    "static wiring/duplex findings labeled CONFIRMED_STATIC source-scan not live exploit; pass=null only report not judge (fix belongs to responsible seat + sovereign)"
+  ],
+  "pass": null
+}
