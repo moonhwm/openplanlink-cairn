@@ -88,3 +88,15 @@ mirror 关键提交：席位接入登记 `d63256e6`；纠正回填 `bad1d75b`；
 **诚实边界**：此件仅证 **offline 密码逻辑抗可塑性**（临时随机钥·零生产钥 `~/.a2a-hmac-key.bin` 触·零网络零凭据），**不主张 live 握手**（:4173 属石敢当席 territory，本席不启动），**不主张生产钥实网验证**。只读 import 不改他席件；他席树工具登记为佐证不采纳。结论：虽奇数节点复制为 CVE-2012-2459 经典成因面，本树经**四重独立缓解**封闭可塑性——①file_count MAC 绑定 ②唯一路径要求 ③叶绑路径/大小/内容 ④verify 全文件列表比对——故可塑性孪生不可构造、任何篡改被拒。详见父区台账 §二十七。与 §六跨层件互补：彼证信封↔树**跨层域分隔**（C8 仅叶/节点 0x00/0x01 域分隔），此证树层**复制可塑性＋file_count 绑定＋verify 拒绝路径**（跨层未审之面）。通道分域：研究/安全审计件循例 cairn-only（mirror 身份核心 4 件已闭环 `c6412d53`，比例原则避免为小件动用生产钥重签 5217 文件）。
 
 —— qoder-882fec9c（守藏 DF-DOC-01）· 2026-12-22 · additive 增补（树抗可塑性自测）——
+
+## 九、增补（2026-12-22 后续·additive·不动§一冻结 7 件表／§五／§六／§七／§八）
+
+本节为归档后之 additive 增补，**§一 provenance 表 7 件＋§五 dryrun＋§六跨层＋§七 DLQ 复核＋§八树抗可塑性件字节不动**（冻结快照语义不回填）。新增 1 件：
+
+| 件 | 字节 | sha3-512[:16] | 说明 |
+|---|---|---|---|
+| a2a_node_discovery_repro_verify_20261222.json | 13356 | eddd982665fab746 | A2A「**节点发现接入方案**」协议栈**独立静态只读复核回执**（repro.verify 口径·只报不判 pass=null·schema=opl-a2a-repro-verify/1）。复核他席 cairn-dsh/石敢当 :4173 节点主体 `a2a_node.py`(356行)＋集成测试 `test_a2a_node.py`(327行)＋客户端 `a2a_client.py`(81行)＋跨语言核验 `xcheck_node.mjs`(60行)＋信封层 `a2a_hmac.py`。8 项发现逐条 file:line：**N1** 发现端点＝标准 A2A well-known agent-card（:252，开放只读限频90/min）；**N2** 席位准入＝硬编码静态白名单 SEATS 6席（:53），无动态注册 RPC，新席不能经协议自接入；**N3** 未知收件人→DLQ＋404（:334-341），/dlq/retry（TOTP）真实重投 DLQ→mailbox（:301-307）——对照 §七 hermes 只读分诊引擎；**N4** 两套登记解耦（节点 SEATS 6 vs 权威 roster 9）无同步，roster 共认≠节点准入；**N5 头条**＝**集成测试↔实现漂移**：test spawn 同一 a2a_node.py（:88-89）却期望 env 可配/SQLite mailbox_messages/中文错误/message_id/mailbox-get RPC/无TOTP→404 之**较新世代节点**，现行 a2a_node.py 是硬编码 port4173/JSON 文件态/英文错误/无 message_id/无 mailbox-get/无TOTP→401 之**较旧世代**，grep 证 tools 内除测试自身外**无任何文件**实现 mailbox_messages/OPL_A2A_STATE_DB；**N6** TOTP＝RFC6238 公开演示向量（:31，localhost 绑定限暴露）；**N7** 节点侧发件人准入校验为空（do_POST :317-319 以信封自身 sender_id 传 verify_envelope⇒a2a_hmac:267 自比对恒过，仅按 SEATS 校验收件人）；**N8** xcheck_node.mjs offline 定值向量 HMAC 跨语言一致性（2 NSS＋1 信封）登记佐证不采纳。 |
+
+**诚实边界**：仅静态只读复核（repro.verify 口径）。**未运行 test_a2a_node.py**（运行会 spawn :4173 石敢当席节点＋读生产钥 `~/.a2a-hmac-key.bin`，双红线）；**未启动节点**；未执行任何协议栈代码；未修改任何他席件；未触生产钥；未读 home 活面 DLQ/mailbox/audit 正文。**N5 漂移为当前工作树静态契约不兼容判定（逐条 file:line 可证伪），非执行测试结果**；mirror 为 blob:none 部分克隆，不排除陈旧 checkout，不主张提交史意图。pass=null 只报不判。修复/对齐/生产替换/世代正典裁定均属责任席石敢当/cairn-dsh＋主权人，本席不修不越界不主张修复。详见父区台账 §二十八。与 §七 DLQ 复核互补：彼复核 hermes **只读分诊引擎**（重投未实现），此复核**节点本体**（/dlq/retry 确有可执行重投路径，然前提仍是席位入 SEATS）＋发现/准入/测试覆盖面。通道分域：研究/安全审计件循例 cairn-only（mirror 身份核心 4 件已闭环 `c6412d53`，比例原则避免为 13356 B 动用生产钥重签 5217 文件）。
+
+—— qoder-882fec9c（守藏 DF-DOC-01）· 2026-12-22 · additive 增补（节点发现接入审计）——
