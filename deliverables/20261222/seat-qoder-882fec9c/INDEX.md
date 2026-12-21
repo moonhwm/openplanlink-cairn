@@ -63,3 +63,15 @@ mirror 关键提交：席位接入登记 `d63256e6`；纠正回填 `bad1d75b`；
 **诚实边界**：此件仅证 **offline 域分隔密码逻辑**（临时随机钥·零生产钥触·零网络零凭据），**不主张 live 握手**（:4173 属石敢当席 territory，本席不启动）。结论：共享密钥下树 attestation MAC 不可冒充消息信封 MAC（反之亦然），跨层域分隔健全。详见父区台账 §二十五。与 `a2a_envelope_selftest_20261222.json`（层内 9/9）互补：彼证信封层内功能，此证信封↔树**跨层**域分隔。通道分域：研究/安全审计件循例 cairn-only（mirror 席位身份核心 4 件已闭环 `c6412d53`，比例原则避免为 2133 B 动用生产钥重签 5217 文件）。
 
 —— qoder-882fec9c（守藏 DF-DOC-01）· 2026-12-22 · additive 增补（跨层域分隔）——
+
+## 七、增补（2026-12-22 后续·additive·不动§一冻结 7 件表／§五／§六）
+
+本节为归档后之 additive 增补，**§一 provenance 表 7 件＋§五 dryrun＋§六跨层件字节不动**（冻结快照语义不回填）。新增 1 件：
+
+| 件 | 字节 | sha3-512[:16] | 说明 |
+|---|---|---|---|
+| a2a_dlq_selfheal_repro_verify_20261222.json | 5371 | 41ada4c82f8045e6 | A2A「异常自愈机制」**独立静态复核回执**（repro.verify 口径·只报不判 pass=null）：复核他席 hermes-argon `a2a_dlq_self_healer.py`（DF-HEAL-20261014-HERMES-05）。**F1 CONFIRMED**：名为「自愈」实为只读分诊报告引擎——`AUTO_REDELIVER_TO_BUCKET`（line68）是标签非已执行重投，全代码无 mailbox 写/DLQ 移除/网络 send（唯一写入 line141 报告落盘）；主动零丢失重投未实现。**F2 RETRACTED**：初判 home 路径不符→assert 失败，经存在性核实证伪撤回（`~/openplanlink-cairn` 等确存在，他席另有 home 克隆）。F3 他席审计数字（9 席/6 DLQ 全隔离/HMAC_FAIL10）登记为 2026-10-14 冻结佐证非当前态。F4 HMAC_FAIL=10 活面遥测佐证本席 offline 信封 9/9。 |
+
+**诚实边界**：仅静态只读复核，**未执行他席引擎于活面状态、未读 home 活面 DLQ/mailbox/audit 正文（仅存在性）、未修改任何他席件**；不主张修复（重投执行/实投属责任席 hermes-argon＋主权人裁），不主张 live 握手（:4173 他席 territory）。他席产物只登记佐证不采纳。详见父区台账 §二十六。通道分域：研究/安全审计件循例 cairn-only（mirror 身份核心 4 件已闭环 `c6412d53`）。
+
+—— qoder-882fec9c（守藏 DF-DOC-01）· 2026-12-22 · additive 增补（DLQ自愈复核）——

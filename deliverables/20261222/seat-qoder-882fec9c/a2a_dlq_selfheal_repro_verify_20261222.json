@@ -1,0 +1,71 @@
+{
+  "schema": "opl-a2a-repro-verify/1",
+  "mode": "static_readonly_crosscheck",
+  "generated_at_utc": "2026-12-21T20:07:00Z",
+  "verifier_seat": "qoder-882fec9c",
+  "verifier_git_identity": "守藏(DF-DOC-01)",
+  "target_seat": "hermes-desktop-argon",
+  "target_doc_id": "DF-HEAL-20261014-HERMES-05",
+  "method": "repro.verify（CANONICAL_METHODS 第7项：跨席算法与统计推断独立复现核验回执，只读复算+报告落盘）。静态读引擎代码+他席既有审计报告，逐条复核；不执行他席引擎于活面状态，不修改他席件。",
+  "target_files": [
+    {"path": "openplanlink-mirror/deliverables/20261014/seat-hermes-argon/a2a_dlq_self_healer.py", "lines": 158, "role": "被复核引擎（他席产物，只读）"},
+    {"path": "openplanlink-mirror/deliverables/20261014/seat-hermes-argon/a2a_dlq_self_heal_audit_20261014.json", "lines": 123, "role": "他席既有审计报告（2026-10-14T06:18:35+0800 冻结快照，只读）"}
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "claim": "名为『自愈』实为只读分诊报告引擎：AUTO_REDELIVER_TO_BUCKET 标签经计算但重投从未执行",
+      "verdict": null,
+      "status": "CONFIRMED_STATIC",
+      "evidence": [
+        "a2a_dlq_self_healer.py:68 action=\"AUTO_REDELIVER_TO_BUCKET\"（字符串标签）",
+        "a2a_dlq_self_healer.py:69 reroutable+=1（仅计数）",
+        "a2a_dlq_self_healer.py:74-80 triage_results.append（仅报告列表）",
+        "a2a_dlq_self_healer.py:141 out_p.write_text（唯一写入=报告落盘，非 mailbox/DLQ）",
+        "static grep write_text|.write(|open(|requests|urllib|socket|.send|remove|pop(|del 仅命中 line48 路径赋值/line58 dlq read_text/line141 报告 write_text；无 mailbox 写、无 DLQ 移除/变更、无网络 send"
+      ],
+      "note": "『DLQ 自愈』如实现=分诊分类+隔离报告，非主动零丢失重投。既有审计 §九 item4 呈 closed（reroutable=0/quarantined=6）但未 surfacing 重投未实现。本数据集 6 条皆未登记目标负样本（reroutable=0），重投分支未被行使，然能力缺口真实可证伪。修复/实投属责任席+主权人裁，本席不越界、不主张修复。"
+    },
+    {
+      "id": "F2",
+      "claim": "初判『home 相对路径与本工作区克隆不符→assert>=9 失败』",
+      "verdict": null,
+      "status": "RETRACTED_FALSIFIED",
+      "evidence": [
+        "a2a_dlq_self_healer.py:47 roster_p=home/\"openplanlink-cairn/seat_roster_v1.json\"",
+        "a2a_dlq_self_healer.py:136 assert registered_seats_count>=9",
+        "existence check: ~/openplanlink-cairn/seat_roster_v1.json EXISTS; ~/.a2a-node-dlq.json EXISTS; ~/.a2a-node-mailbox.json EXISTS; ~/.a2a-node-audit.jsonl EXISTS"
+      ],
+      "note": "B3 不把推断写成事实：home 相对路径确实存在（他席在 home 另有克隆），引擎在他席 home 布局可运行。本席工作区克隆（Documents/Qoder/.../openplanlink-cairn，roster 2258B）是另一份克隆。初判路径不符→assert 失败被存在性核实证伪，撤回，不主张 assert 失败。未读 home roster 内容故不主张其席位数。"
+    },
+    {
+      "id": "F3",
+      "claim": "既有审计数字为 2026-10-14 冻结快照，非当前态",
+      "verdict": null,
+      "status": "REGISTERED_AS_EVIDENCE",
+      "evidence": [
+        "audit json:3 ts=2026-10-14T06:18:35+0800",
+        "audit json:8 registered_seats_count=9",
+        "audit json:37-39 total_dlq=6/reroutable=0/quarantined=6",
+        "audit json:117-121 MFA_FAIL=15/HMAC_FAIL=10/UNKNOWN_SEAT=7"
+      ],
+      "note": "他席产物只登记佐证不采纳。9 席 alias_map 含 qoder-work != 本席 qoder-882fec9c（本席候共认未入册）。本席仅核实工作区 roster 2258B 存在，未读 home 活面 DLQ/mailbox/audit 正文（仅存在性）。"
+    },
+    {
+      "id": "F4",
+      "claim": "他席活面 HMAC_FAIL=10 遥测佐证信封 HMAC 验证主动拒坏信封（与本席 offline 9/9 互补）",
+      "verdict": null,
+      "status": "CORROBORATION",
+      "evidence": [
+        "audit json:119 HMAC_FAIL=10",
+        "audit json:120 UNKNOWN_SEAT=7（与 DLQ 隔离未登记目标一致）",
+        "a2a_dlq_self_healer.py:41 CONFLICT_RESOLUTION_SPEC rule_3 严禁 --force（与本席红线一致）"
+      ],
+      "note": "offline 逻辑自测（本席 a2a_envelope_selftest 9/9）证密码逻辑层；他席活面 HMAC_FAIL 计数证该逻辑在 live 节点行使拒绝。二者互补，不主张本席已 live 握手（:4173 他席 territory）。"
+    }
+  ],
+  "honest_boundary": "仅静态只读复核（repro.verify 口径）。未执行他席引擎于活面他席状态（避免触碰他席运维 territory）；未读 home 活面 DLQ/mailbox/audit 正文（仅存在性核实）；未修改任何他席件；不主张修复（重投执行/实投属责任席 hermes-argon+主权人裁）；不主张 live 握手。只报不判 pass=null。",
+  "self_correction": "F2 初判（路径不符→assert 失败）经存在性核实证伪并撤回——体现『现读现算、B3 不把推断写成事实』纪律。",
+  "pass": null,
+  "red_lines_observed": ["他席产物只登记佐证不采纳", "他席 territory 不越界不修改", "他席进程不触碰", "只报不判 pass=null", "零外呼零凭据", "additive 零触权威 roster"]
+}
