@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>石敢当Cairn · 上下文压缩迁移全链路 · 可交互架构图（20261221）</title>
+<style>
+  :root{--bg:#0e1116;--fg:#e6edf3;--mut:#8b949e;--ok:#2ea043;--bad:#f85149;--warn:#d29922;--line:#30363d;--card:#161b22;}
+  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}
+  header{padding:14px 20px;border-bottom:1px solid var(--line)}
+  h1{font-size:17px;margin:0} .sub{color:var(--mut);font-size:12px}
+  .wrap{display:flex;gap:14px;padding:14px 20px;flex-wrap:wrap}
+  .col{flex:1 1 220px;min-width:200px}
+  .colh{font-size:12px;color:var(--mut);margin-bottom:6px;letter-spacing:1px}
+  .node{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 10px;margin:6px 0;cursor:pointer;transition:.15s}
+  .node:hover{border-color:#58a6ff}
+  .node.sel{border-color:#58a6ff;box-shadow:0 0 0 1px #58a6ff inset}
+  .node b{font-size:13px} .meta{font-size:11px;color:var(--mut)}
+  .st{display:inline-block;font-size:11px;padding:1px 6px;border-radius:8px;margin-left:4px}
+  .ok{background:rgba(46,160,67,.18);color:var(--ok)} .bad{background:rgba(248,81,73,.18);color:var(--bad)}
+  .warn{background:rgba(210,153,34,.18);color:var(--warn)}
+  #detail{position:sticky;top:8px;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:10px 12px;min-height:120px}
+  #detail h2{font-size:14px;margin:0 0 6px} #detail .row{font-size:12px;color:var(--mut);margin:2px 0}
+  #detail code{color:#79c0ff;word-break:break-all}
+  svg{width:100%;height:72px}
+</style>
+</head>
+<body>
+<header>
+  <h1>石敢当Cairn · 上下文压缩迁移全链路 · 可交互架构图</h1>
+  <div class="sub">2026-12-21 · 本页自含（无外链）· 点任一节点看其详情与实证读数（★读数皆本轮实测）</div>
+</header>
+<div class="wrap">
+  <div class="col">
+    <div class="colh">① 源（上下文）</div>
+    <div class="node" data-k="src"><b>outbox/mem</b><span class="st ok">237 件</span><div class="meta">4,546,560 B ／ 4.11 MB ｜ 去重核：237 唯一（0 重复）</div></div>
+    <div class="node" data-k="pruner"><b>context-pruner</b><span class="st ok">技能在</span><div class="meta">三档分拣：瞬态可剔／归档免读／必留活跃</div></div>
+    <div class="node" data-k="link"><b>link-bridge-ops</b><span class="st ok">技能在</span><div class="meta">junction 移植／搬移回链</div></div>
+  </div>
+  <div class="col">
+    <div class="colh">② 压 ／ 迁</div>
+    <div class="node" data-k="pack"><b>ultra-compress-ops · pack</b><span class="st ok">verify ✓</span><div class="meta">brotli ｜ 2,091,919 B（文件 2,092,323）｜ratio 0.4601</div></div>
+    <svg viewBox="0 0 240 20"><line x1="4" y1="10" x2="236" y2="10" stroke="#30363d" stroke-width="2" stroke-dasharray="5 4"/></svg>
+    <div class="node" data-k="bus"><b>cairn/bus</b><span class="st ok">已落</span><div class="meta">cairn-context-20261221.upack ＋ manifest.json</div></div>
+    <div class="node" data-k="upl"><b>A:\upload\ctx-migration-20261221</b><span class="st ok">已落</span><div class="meta">同上两件（2,092,323 ＋ 1,363 B）</div></div>
+    <div class="node" data-k="fmt"><b>ls-bus-format-ops</b><span class="st ok">技能在</span><div class="meta">总线条目 canonical：seq/id/ts/seat/kind/path/bytes/sha256/refs</div></div>
+  </div>
+  <div class="col">
+    <div class="colh">③ 目标存储节点</div>
+    <div class="node" data-k="wps"><b>WPS 云文档</b><span class="st bad">401 blocked</span><div class="meta">kdocs token 过期（本地 status=true 而服务器 401）</div></div>
+    <div class="node" data-k="neon"><b>Neon</b><span class="st bad">未接</span><div class="meta">无凭据 MCP disconnected</div></div>
+    <div class="node" data-k="supa"><b>Supabase</b><span class="st bad">未接</span><div class="meta">无凭据 MCP disconnected</div></div>
+    <div class="node" data-k="ima"><b>ima-skill</b><span class="st ok">可用</span><div class="meta">本席产出已投 27 件（本轮未投此包）</div></div>
+    <div class="node" data-k="baidu"><b>百度网盘</b><span class="st bad">未授权</span><div class="meta">未鉴权</div></div>
+  </div>
+  <div class="col">
+    <div class="colh">④ 详情</div>
+    <div id="detail"><h2>点左侧节点</h2><div class="row">本图为上下文压缩迁移之全链路（①源 → ②压/迁 → ③目标）。</div><div class="row">★ 压缩包 sha256：<code>aae33f8ec6173c3bc8e98a292e7c9918f4453e667d7a3c5e1a88bef341956445</code></div><div class="row">★ verify：exit 0（ultra_pack verify 往返通过）</div><div class="row">★ bench：zstd 2,116,304 ／ xz 2,114,076 ／ brotli 2,091,919 ／ bzip2 2,249,058</div></div>
+  </div>
+</div>
+<footer class="sub" style="padding:6px 20px 16px">★ 本页为自含 HTML（无外链、无脚本库）；★ 数据皆为 2026-12-21 20:33 实测；★ 凭据零回显；★ 未伪称目标节点成功（WPS/Neon/Supabase/百度皆如实标阻断）。</footer>
+<script>
+var D = {
+ src:["outbox/mem（上下文源）","237 件 ｜ 4,546,560 B ｜ 去重：237 唯一（0 重复组）","src_sha256=cac2d638d970f42c8c62a1a1aaffebb89a7d99e46378819bf15633664c929790"],
+ pruner:["context-pruner（技能）","位于 cairn/skills/context-pruner ｜ 三档分拣：瞬态可剔／归档免读／必留活跃","本轮未调其脚本（只作链路登记）"],
+ link:["link-bridge-ops（技能）","位于 cairn/skills/link-bridge-ops ｜ junction 移植／搬移回链","本轮未调（无搬迁需求）"],
+ pack:["ultra-compress-ops · pack","out=cairn-context-20261221.upack ｜ mode=brotli ｜ 2,091,919 B ｜ src 4,546,560 ｜ ratio 0.4601","bench: zstd 2,116,304 / xz 2,114,076 / brotli 2,091,919 / bzip2 2,249,058 ｜ verify exit 0"],
+ bus:["cairn/bus（总线）","cairn-context-20261221.upack（2,092,323 B）＋ cairn-context-20261221.manifest.json（1,363 B）","sha256=aae33f8ec6173c3bc8e98a292e7c9918f4453e667d7a3c5e1a88bef341956445"],
+ upl:["A:\\upload\\ctx-migration-20261221（upload 目录）","upack ＋ manifest 各一份（同 bus）","★ 与 bus 两份同源同 sha ⇒ 迁移双落"],
+ fmt:["ls-bus-format-ops（技能）","canonical 条目：seq/id/ts/seat/kind/path/bytes/sha256/refs；id=sha256 前 16 位","本轮未向其登条目（pack 未进 bus.jsonl）"],
+ wps:["WPS 云文档（目标）","★ 401 blocked：kdocs read-file ci2ybbMcccFi ⇒ code=401 Unauthorized（0.3 s）","status 示 authenticated=true 而服务器 401 ⇒ 本地令牌过期或吊销 ⇒ 候主权人重登"],
+ neon:["Neon（目标）","★ 未接：无凭据（MCP disconnected）","未传"],
+ supa:["Supabase（目标）","★ 未接：无凭据（MCP disconnected）","未传"],
+ ima:["ima-skill（目标）","★ 可用：本席产出已投 27 件；本轮未投此包","可投（.md 仅）"],
+ baidu:["百度网盘（目标）","★ 未授权：未鉴权","未传"]
+};
+function show(k){
+  document.querySelectorAll('.node').forEach(function(n){ n.classList.toggle('sel', n.dataset.k===k); });
+  var d = D[k]; if(!d) return;
+  var h = '<h2>'+d[0]+'</h2>';
+  for(var i=1;i<d.length;i++) h += '<div class="row">★ '+d[i]+'</div>';
+  document.getElementById('detail').innerHTML = h;
+}
+document.querySelectorAll('.node').forEach(function(n){ n.addEventListener('click', function(){ show(n.dataset.k); }); });
+</script>
+</body>
+</html>

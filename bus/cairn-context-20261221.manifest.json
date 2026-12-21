@@ -1,0 +1,32 @@
+﻿{
+    "seat_key":  "a2a-node-local",
+    "tool":  "skills/ultra-compress-ops/scripts/ultra_pack.py (cairn 正本)",
+    "targets":  [
+                    "WPS云文档: 401 blocked（kdocs token 过期）",
+                    "Neon: 未接",
+                    "Supabase: 未接",
+                    "ima-skill: 可用（27 件）",
+                    "百度网盘: 未授权"
+                ],
+    "bench":  "zstd 2116304 / xz 2114076 / brotli 2091919 / bzip2 2249058（brotli 最优）",
+    "seat":  "A2A新席_石敢当Cairn",
+    "pack":  "cairn-context-20261221.upack",
+    "src_bytes":  4546560,
+    "pack_sha256":  "aae33f8ec6173c3bc8e98a292e7c9918f4453e667d7a3c5e1a88bef341956445",
+    "timestamp":  "2026-12-21 20:33 +0800",
+    "kind":  "context-migration-manifest",
+    "ratio":  0.4601,
+    "zero_value":  "本清单不含 MAC／IP／凭据／sendkey 等任何敏感值",
+    "destinations":  [
+                         "seat:outbox/upload/",
+                         "bus:cairn/bus/",
+                         "upload:A:/upload/ctx-migration-20261221/"
+                     ],
+    "content":  [
+                    "outbox/mem/*（记忆层 237 件）"
+                ],
+    "pack_bytes":  2092323,
+    "src_files":  237,
+    "verify":  "exit 0（ultra_pack verify 往返通过）",
+    "mode":  "brotli"
+}
