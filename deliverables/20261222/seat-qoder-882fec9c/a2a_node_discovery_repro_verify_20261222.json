@@ -1,0 +1,138 @@
+{
+  "schema": "opl-a2a-repro-verify/1",
+  "mode": "static_readonly_crosscheck",
+  "generated_at_utc": "2026-12-21T20:25:30Z",
+  "verifier_seat": "qoder-882fec9c",
+  "verifier_git_identity": "守藏(DF-DOC-01)",
+  "target_seat": "cairn-dsh / 石敢当 (node seat=a2a-node-local)",
+  "target_surface": "A2A 节点发现接入方案 (node discovery / seat admission / onboarding) + 其集成测试覆盖",
+  "method": "repro.verify（CANONICAL_METHODS 第7项：跨席算法与统计推断独立复现核验回执，只读复算+报告落盘）。静态读节点主体+集成测试+客户端+跨语言核验工具，逐条 file:line 比对；不执行节点、不运行测试、不修改他席件、不触生产钥。",
+  "target_files": [
+    {"path": "openplanlink-mirror/tools/a2a_node.py", "lines": 356, "role": "被审计节点主体（他席产物，只读）"},
+    {"path": "openplanlink-mirror/tools/test_a2a_node.py", "lines": 327, "role": "节点集成测试（他席产物，只读）"},
+    {"path": "openplanlink-mirror/tools/a2a_client.py", "lines": 81, "role": "单请求客户端（他席产物，只读）"},
+    {"path": "openplanlink-mirror/tools/xcheck_node.mjs", "lines": 60, "role": "跨语言 HMAC 定值向量核验（他席产物，只读）"},
+    {"path": "openplanlink-mirror/tools/a2a_hmac.py", "lines": null, "role": "信封层 verify_envelope（grep 定位 sender/recipient 校验，只读）"}
+  ],
+  "findings": [
+    {
+      "id": "N1",
+      "claim": "节点发现端点＝标准 A2A well-known agent-card（开放只读，限频90/min）",
+      "verdict": null,
+      "status": "CONFIRMED_STATIC",
+      "evidence": [
+        "a2a_node.py:252 GET /.well-known/agent-card.json → 返回 AGENT_CARD",
+        "a2a_node.py:244 GET /heartbeat → alive+uptime+nonce_count+mailbox_seats+dlq_count",
+        "a2a_node.py:241 GET /panel → HTML 看板；:275 GET / → status up",
+        "a2a_node.py:27 _RL=proto.RateLimiter() 90 req/min；:238/:278 超限 429",
+        "AGENT_CARD:56 protocolVersion=0.3.0；:73 capabilities streaming/pushNotifications/stateTransitionHistory 全 False"
+      ],
+      "note": "发现层健全：well-known agent-card 是 A2A 标准发现机制，只读、限频、localhost 绑定（:33 HOST=127.0.0.1）。发现≠准入（见 N2）。"
+    },
+    {
+      "id": "N2",
+      "claim": "席位准入＝硬编码静态白名单 SEATS（6席），无动态注册 RPC，新席不能经协议自接入",
+      "verdict": null,
+      "status": "CONFIRMED_STATIC",
+      "evidence": [
+        "a2a_node.py:53 SEATS={cairn-dsh, workbuddy-hy4, a2a-node-local, shoucang-seat, zcode-moon, kimi-seat}（注释：中转前校验目标合法；未知席位拒绝）",
+        "a2a_node.py:185-194 _rpc_result 仅回显 echo_method/echo_params/umc/quad/plane，无 register/hello 准入逻辑",
+        "a2a_node.py:334 中转仅按 recipient_id in SEATS 判定；无 seat/register 端点"
+      ],
+      "note": "『节点发现接入方案』之准入面＝静态白名单＋人工代码编辑（属石敢当席），非自注册协议。seat/hello 在测试中仅作回显方法（test:235/239），非准入握手。本席 qoder-882fec9c 不在 SEATS。"
+    },
+    {
+      "id": "N3",
+      "claim": "未知收件人→DLQ（不丢失）＋404；/dlq/retry（TOTP）真实重投 DLQ→mailbox——与他席 hermes 只读分诊引擎形成对照",
+      "verdict": null,
+      "status": "CONFIRMED_STATIC",
+      "evidence": [
+        "a2a_node.py:334-341 recipient not in SEATS → _audit UNKNOWN_SEAT + dlq.append + 404 -32602 未知席位",
+        "a2a_node.py:289-309 POST /dlq/retry TOTP 保护；:301 if r in SEATS → :302 mailbox.append（真实投递）；:306 dlq[:]=remaining（真实移除）；:307 _save_state",
+        "对照本席 §七回执 a2a_dlq_selfheal_repro_verify_20261222.json：hermes-argon a2a_dlq_self_healer.py:68 AUTO_REDELIVER_TO_BUCKET 是标签非执行，全代码无 mailbox 写/DLQ 移除"
+      ],
+      "note": "两个不同组件：节点本体 a2a_node.py 的 /dlq/retry 确有可执行重投路径（条件＝收件人现已入 SEATS＋TOTP）；hermes 的 self_healer 引擎是只读分诊报告。重投成功之前提仍是席位被加入 SEATS（需 N2 之代码编辑），故『自愈』实为『运维加白名单后 TOTP 授权重试排水』。不主张本席已 live 验证（:4173 他席 territory）。"
+    },
+    {
+      "id": "N4",
+      "claim": "两套席位登记解耦——节点 SEATS（6硬编码）vs 权威 seat_roster_v1.json（9席冻结快照），无同步机制；roster 共认≠节点准入",
+      "verdict": null,
+      "status": "CONFIRMED_STATIC",
+      "evidence": [
+        "a2a_node.py:53 SEATS 6席硬编码，代码内无读取 seat_roster_v1.json 之逻辑",
+        "本席 §七回执 F3：hermes 冻结审计 registered_seats_count=9（seat_roster_v1.json，2026-10-14T06:18:35+0800）",
+        "本席 seat_register.jsonl 自报 status=SELF_REPORTED_PENDING_CO_RECOGNITION；qoder-882fec9c 既不在 SEATS:53 亦未入权威 roster"
+      ],
+      "note": "本席接入须双轨：①roster 共认（cairn-dsh/hermes-argon）②节点 SEATS 代码编辑（石敢当席）——二者独立，无自动同步。此为『节点发现接入方案』之具体缺口。本席不单方改 SEATS（他席件）亦不单方改 roster（共认件）。"
+    },
+    {
+      "id": "N5",
+      "claim": "头条：集成测试↔节点实现漂移——test_a2a_node.py spawn 同一 a2a_node.py 但期望一份当前工作树中不存在的节点契约",
+      "verdict": null,
+      "status": "CONFIRMED_STATIC",
+      "evidence": [
+        "test_a2a_node.py:88-89 subprocess.Popen([sys.executable,-B,TOOLS_DIR/a2a_node.py]) → 测试目标确为同一 a2a_node.py",
+        "test:82-86 注入 env OPL_A2A_NODE_HOST/PORT/HMAC_KEY_FILE/HMAC_KEY_ID/STATE_DB；a2a_node.py:33-39 HOST/PORT=4173/KEY_FILE=生产路径/KEY_ID 全硬编码，:47 仅读 SERVERCHAN_SENDKEY，忽略全部 OPL_A2A_* env",
+        "test:41-44 建 SQLite mailbox_messages 表(message_id/recipient/sender/payload/created_at/expires_at)；a2a_node.py:41-49 用 JSON 文件态(mailbox/dlq/nonces.json)，:132-134 sqlite 仅用于 REPLAY_DB 非信箱",
+        "test:165 test_migration_backfills_null_expiry；a2a_node.py 无 expires_at/迁移逻辑",
+        "test:221/227/233 断言中文错误『解析错误』；a2a_node.py:348 返回英文 'parse error: %s'",
+        "test:243 『重复 nonce』/test:250 『正文摘要不匹配』；a2a_node.py 经 M.verify_envelope 返回 reason（措辞须 a2a_hmac 核，但节点本身无中文错误常量）",
+        "test:273-274 queued 响应含 message_id==envelope.nonce；a2a_node.py:345 queued 仅 {queued:True, recipient} 无 message_id",
+        "test:279 method mailbox/get 返回 result.messages；a2a_node.py 无 mailbox/get RPC（信箱经 GET /mailbox/<seat>+TOTP）",
+        "test:265 GET /mailbox/{B} 无 TOTP → 期望 404；a2a_node.py:268-270 无 TOTP → 401 MFA_FAIL",
+        "grep OPL_A2A_STATE_DB|mailbox_messages 于 tools/ → 仅命中 test_a2a_node.py 自身，无任何实现文件（a2a_client.py 仅匹配 OPL_A2A_NODE_PORT:18，是客户端非 SQLite 节点）"
+      ],
+      "note": "测试与实现属两个世代：测试针对 env 可配/SQLite 信箱/TTL 过期迁移/message_id/mailbox-get RPC/中文错误/无TOTP→404 之较新节点；现行 a2a_node.py 是硬编码/JSON 文件态/port4173/英文错误/无 message_id/无 mailbox-get/无TOTP→401 之较旧节点。若运行该测试：setUpClass 注入隔离随机端口但节点忽略之绑4173→测试连 cls.port 连接拒绝；节点读生产钥忽略 temp key→测试 temp-key 信封 HMAC 失败401；mailbox_messages 表节点从不建→迁移测试查无此表。故集成测试套件无法验证现行节点。可证伪：逐条引用行号即证。诚实边界：本席未运行测试（运行会 spawn :4173 石敢当席节点＋读生产钥 ~/.a2a-hmac-key.bin，双红线），此为静态契约不兼容判定非执行结果；漂移属当前工作树态（mirror 为 blob:none 部分克隆，不排除陈旧 checkout，不主张提交史意图）；修复/对齐属责任席石敢当/cairn-dsh＋主权人裁（更新测试至现行节点 或 恢复/补全测试期望之 env/SQLite 节点），本席不修不判哪世代为正典。"
+    },
+    {
+      "id": "N6",
+      "claim": "TOTP 第二因子＝RFC6238 公开演示向量（demo 级），信箱/DLQ 读取＋DLQ 重试仅由此公开可算 TOTP 保护；localhost 绑定限暴露",
+      "verdict": null,
+      "status": "CONFIRMED_STATIC",
+      "evidence": [
+        "a2a_node.py:31 TOTP_SECRET=base64.b32decode('GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ')（注释自证 RFC6238 演示向量 '12345678901234567890'，生产应替换随机20字节）",
+        "a2a_node.py:258/268/294 DLQ读/信箱读/DLQ重试均 TOTP.verify(TOTP_SECRET, code)",
+        "a2a_node.py:33 HOST=127.0.0.1（仅本地回环，非 0.0.0.0）"
+      ],
+      "note": "第二因子在 demo 配置下公开可算（任何人可由 RFC 测试向量生成有效 TOTP），故信箱/DLQ 读取与重试之 MFA 在此配置下不构成真实秘密屏障。然 localhost 绑定＋第一因子 HMAC（共享64B钥）限缩暴露面。登记为发现非修复（他席 territory，生产替换属石敢当席＋主权人裁）。"
+    },
+    {
+      "id": "N7",
+      "claim": "节点侧发件人准入校验为空——do_POST 以信封自身 sender_id 传入 verify_envelope，『发送方错配』守卫成自比对恒过；节点仅按 SEATS 校验收件人",
+      "verdict": null,
+      "status": "CONFIRMED_STATIC",
+      "evidence": [
+        "a2a_node.py:317-319 M.verify_envelope(envelope, KEY, KEY_ID, envelope.get('sender_id'), envelope.get('recipient_id'), body, replay)",
+        "a2a_hmac.py:267 if envelope.get('sender_id') != sender_id → '发送方错配'（sender_id 参数即信封自身值⇒自比对恒等）",
+        "a2a_node.py:334 仅 recipient_id not in SEATS 触发拒绝；无 sender_id in SEATS 校验",
+        "a2a_node.py:35-36 单一共享64B钥 KEY_FILE；test:255 期望未知发件人→401（现行节点逻辑不依发件人身份单独拒绝）"
+      ],
+      "note": "共享单钥信任模型下 sender_id 是持钥者间不可认证之标签（HMAC 证持钥非证席位身份）。测试期望未知发件人401，然若节点真以 temp key 运行于隔离端口，该401实源于钥不匹配（N5漂移）而非发件人准入。登记为安全观察＋漂移佐证，不主张可利用性结论（须 live 验证，属他席 territory）。"
+    },
+    {
+      "id": "N8",
+      "claim": "跨语言一致性核验工具 xcheck_node.mjs＝offline 定值向量 HMAC-SHA3-512 规范化核验（2 NSS＋1 信封），证 Python↔Node 信封 MAC 一致",
+      "verdict": null,
+      "status": "REGISTERED_AS_EVIDENCE",
+      "evidence": [
+        "xcheck_node.mjs:5 DOMAIN_PREFIX=OpenPlanLink-A2A-HMAC-v1\\0（与本席信封/跨层自测同域）",
+        "xcheck_node.mjs:36-37 2 NSS 定值向量；:44 assert hmacSha3512(key,message)==expected",
+        "xcheck_node.mjs:47 测试钥 000102..3f（64B 非生产）；:48-59 信封规范化+EXPECTED_TAG 比对；:60 输出 {ok:true,nssVectors:2,envelopeVector:true}"
+      ],
+      "note": "他席工具只登记佐证不采纳。offline 定值向量·零网络·零生产钥。与本席 a2a_envelope_selftest（层内9/9）/a2a_crosslayer_domain_selftest（跨层10/10）/tree_malleability（树12/12）互补：彼证本席独立复算，此证他席跨语言定值向量一致性。"
+    }
+  ],
+  "honest_boundary": "仅静态只读复核（repro.verify 口径）。未运行 test_a2a_node.py（运行会 spawn :4173 石敢当席节点＋读生产钥 ~/.a2a-hmac-key.bin，双红线）；未启动节点；未执行任何协议栈代码；未修改任何他席件；未触生产钥；未读 home 活面 DLQ/mailbox/audit 正文。N5 漂移为当前工作树静态契约不兼容判定（逐条 file:line 可证伪），非执行测试结果；mirror 为 blob:none 部分克隆，不排除陈旧 checkout，不主张提交史意图。pass=null 只报不判。修复/对齐/生产替换/世代正典裁定均属责任席石敢当/cairn-dsh＋主权人，本席不修不越界不主张修复。",
+  "self_correction": "初读 test 期望（中文错误/message_id/mailbox-get/404）与 a2a_node.py 不符时，未即断言漂移，先核 test:88-89 spawn 目标确为同一 a2a_node.py，再 grep 证 tools/ 内无 mailbox_messages/OPL_A2A_STATE_DB 实现文件，方下 N5 结论——体现『现读现算、B3 不把推断写成事实』。N7 发件人401之 mechanism 亦先核 a2a_hmac:267 自比对＋test temp-key 漂移，不臆断为发件人准入拒绝。",
+  "pass": null,
+  "red_lines_observed": [
+    "他席 territory 不越界（:4173 不启动、节点不执行、测试不运行）",
+    "生产钥 ~/.a2a-hmac-key.bin 不触",
+    "他席件不修改（a2a_node.py/test/client/xcheck/hmac 全只读）",
+    "他席产物只登记佐证不采纳（xcheck N8）",
+    "只报不判 pass=null",
+    "零外呼零凭据零网络",
+    "additive 零触权威 roster 与 SEATS",
+    "B3 先验证再断言（spawn 目标+grep 实现存在性）"
+  ]
+}

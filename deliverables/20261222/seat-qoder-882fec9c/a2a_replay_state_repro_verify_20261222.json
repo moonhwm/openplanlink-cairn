@@ -1,0 +1,132 @@
+{
+  "schema": "opl-a2a-repro-verify/1",
+  "mode": "static_readonly_crosscheck",
+  "generated_at_utc": "2026-12-21T20:35:00Z",
+  "verifier_seat": "qoder-882fec9c",
+  "verifier_git_identity": "守藏(DF-DOC-01)",
+  "target_seat": "cairn-dsh / 石敢当 (node seat=a2a-node-local)",
+  "target_surface": "A2A 通信链路：重放防护 / nonce 状态持久化 / 消息交付语义 / 崩溃恢复（replay protection / nonce durability / delivery semantics / crash recovery）",
+  "method": "repro.verify（CANONICAL_METHODS 第7项：跨席算法与统计推断独立复现核验回执，只读复算+报告落盘）。静态读节点状态层 a2a_node.py + 信封层 a2a_hmac.py ReplayCache/verify_envelope/_ensure_schema，逐条 file:line 比对；不执行节点、不运行测试、不修改他席件、不触生产钥、不读 home 活面 replay.sqlite/mailbox/dlq/audit 正文。",
+  "target_files": [
+    {"path": "openplanlink-mirror/tools/a2a_node.py", "lines": 356, "role": "被审计节点状态层（他席产物，只读）：NONCE_FILE/seen/replay 单例、_load_state/_save_state/_atomic_json、do_POST verify 接线"},
+    {"path": "openplanlink-mirror/tools/a2a_hmac.py", "lines": null, "role": "信封层 canonical（他席产物，只读）：DEFAULT_WINDOW、ReplayCache.__init__/_ensure_schema/claim、verify_envelope 窗口+claim 接线"}
+  ],
+  "findings": [
+    {
+      "id": "R1",
+      "claim": "重启重放窗口封闭：权威重放判定是 durable SQLite ReplayCache（拒 :memory:/file: URI），nonce 跨重启持久；内存 seen=set() 是 vestigial 死代码不被 consult，故重启不重开重放窗",
+      "verdict": null,
+      "status": "CONFIRMED_STATIC",
+      "evidence": [
+        "a2a_hmac.py:188-189 ReplayCache.__init__ 若 path==':memory:' 或 path.startswith('file:') 或空 → raise ValueError('nonce 缓存必须使用持久 SQLite 文件')",
+        "a2a_hmac.py:168-169 CREATE TABLE IF NOT EXISTS replay_nonces (nonce TEXT PRIMARY KEY, expires_at REAL NOT NULL)——持久表",
+        "a2a_node.py:49 replay = M.ReplayCache(REPLAY_DB)（模块级单例，REPLAY_DB=~/.a2a-node-replay.sqlite :44）",
+        "a2a_node.py:317-319 do_POST 传 replay（SQLite）入 verify_envelope，非 seen",
+        "a2a_node.py:48 seen=set() 注释自证『兼容旧 nonce 计数（ReplayCache 系 SQLite 权威 replay 判定）』",
+        "grep seen|NONCE_FILE 于 a2a_node.py → 仅命中定义行 :41/:48，无其他引用（ never read/written/consulted）",
+        "a2a_node.py:103-114 _load_state 只加载 MAILBOX_FILE/DLQ_FILE，不含 NONCE_FILE；:125-127 _save_state 只落 mailbox/dlq"
+      ],
+      "note": "正面安全结论：重放防护之权威态在 durable SQLite 而非进程内存，故节点重启后已 claim 的 nonce 仍被拒（重启不重开重放窗）。此补 envelope 层内自测（9/9 证密码逻辑往返/重放）未覆盖之『重启持久性』面。seen/NONCE_FILE 为 vestigial 遗留（见 R7），其丢失不影响重放判定。不主张 live 验证（:4173 他席 territory，未启动未读活面 replay.sqlite）。"
+    },
+    {
+      "id": "R2",
+      "claim": "原子 claim 无 TOCTOU：BEGIN IMMEDIATE 先取写锁，DELETE 过期 + INSERT OR IGNORE（nonce PRIMARY KEY）+ rowcount==1 判定在同一写事务内，并发重复 nonce 恰一个 claim 成功",
+      "verdict": null,
+      "status": "CONFIRMED_STATIC",
+      "evidence": [
+        "a2a_hmac.py:203 connection.execute('BEGIN IMMEDIATE')——立即取写锁（非 deferred，避免 check-then-record 竞态）",
+        "a2a_hmac.py:204 DELETE FROM replay_nonces WHERE expires_at < ?（current）",
+        "a2a_hmac.py:205-208 INSERT OR IGNORE INTO replay_nonces (nonce, expires_at) VALUES (?, ?)——nonce PRIMARY KEY 冲突即 IGNORE",
+        "a2a_hmac.py:209 connection.commit(); :210 return cursor.rowcount == 1（rowcount==1=首用插入成功；==0=IGNORE 重复→重放）",
+        "a2a_hmac.py:211-213 except → rollback + raise; :214-215 finally close",
+        "a2a_hmac.py:194-195 _connect isolation_level=None + PRAGMA busy_timeout=5000",
+        "a2a_hmac.py:293-298 verify_envelope: claimed=claim(...); except sqlite3.Error → 'nonce 缓存不可用'; if not claimed → '重复 nonce'"
+      ],
+      "note": "正面安全结论：claim 之 DELETE+INSERT+rowcount 判定在单个 BEGIN IMMEDIATE 写事务内原子完成，SQLite 行锁串行化并发 claim，无『先查后录』TOCTOU 窗口。INSERT OR IGNORE + PRIMARY KEY + rowcount==1 是标准原子去重惯用法。静态契约判定，未执行并发压测（属他席 territory）。"
+    },
+    {
+      "id": "R3",
+      "claim": "时间窗固定 300s 且双向：verify_envelope 拒 window!=DEFAULT_WINDOW（含 bool True==1 陷阱），timestamp 校验用 abs() 双向±300s，既拒陈旧也拒未来消息，调用方不能放宽窗口",
+      "verdict": null,
+      "status": "CONFIRMED_STATIC",
+      "evidence": [
+        "a2a_hmac.py:32 DEFAULT_WINDOW = 300",
+        "a2a_hmac.py:263-264 if window != DEFAULT_WINDOW or isinstance(window, bool) → '时间窗必须固定为 300 秒'（bool 显式拒，防 True==1 绕过）",
+        "a2a_hmac.py:284 if abs((checked_at - timestamp).total_seconds()) > window → '时间窗超界'（abs 双向）",
+        "a2a_hmac.py:280-282 checked_at = now or datetime.now(timezone.utc); 缺时区 → '当前时间缺少时区'",
+        "a2a_hmac.py:46 NONCE_HEX = ^[0-9a-f]{32,256}$（nonce 128–1024 位）; :92-93 nonce 须至少 128 位小写十六进制"
+      ],
+      "note": "正面安全结论：窗口被钉死 300s 且双向（abs），未来时间戳消息（clock-skew 攻击面）与陈旧消息同拒；window 参数虽存在但被强制等于 DEFAULT_WINDOW，调用方无法放宽。bool 陷阱（Python True==1）被 isinstance 显式封堵。"
+    },
+    {
+      "id": "R4",
+      "claim": "过期清除与窗口边界对齐（无 purge-then-replay 缺口）：claim DELETE expires_at<current，expires_at=msg_ts+300，故 nonce 被清除当且仅当 msg_ts<checked_at-300——正是 timestamp 校验已拒之边界",
+      "verdict": null,
+      "status": "CONFIRMED_STATIC_REASONING",
+      "evidence": [
+        "a2a_hmac.py:199 current = checked_at.timestamp()",
+        "a2a_hmac.py:200 expires_at = message_timestamp.timestamp() + DEFAULT_WINDOW",
+        "a2a_hmac.py:204 DELETE WHERE expires_at < current ⇔ msg_ts + 300 < checked_at ⇔ msg_ts < checked_at - 300",
+        "a2a_hmac.py:284 timestamp 校验拒 abs(checked_at - msg_ts) > 300 ⇔ 拒 msg_ts < checked_at - 300（陈旧侧）"
+      ],
+      "note": "静态推断（非执行测试）：清除条件 msg_ts<checked_at-300 与 timestamp 校验之陈旧拒绝边界重合，故被清除的 nonce 其消息本已过窗被拒，不存在『nonce 被清除后同消息又过窗』的重放缺口。可证伪：逐条行号代数推导即证。诚实边界：此为静态代数推理，未做活面时钟漂移/并发清除压测；未来侧（msg_ts>checked_at+300）由 abs 校验拒，其 nonce expires_at 更晚不被清除，亦无缺口。"
+    },
+    {
+      "id": "R5",
+      "claim": "头条：双写 at-most-once 交付语义——nonce claim 提交（SQLite）先于 mailbox.append + _save_state（JSON），二者非单一原子事务；崩溃于 claim 提交后、outbox 落盘前 ⇒ nonce 已录（重放被拒）但消息未入箱 ⇒ 消息丢失（at-most-once 非 exactly-once）",
+      "verdict": null,
+      "status": "CONFIRMED_STATIC_REASONING",
+      "evidence": [
+        "a2a_node.py:317-319 M.verify_envelope(..., replay) 内部 claim 于 a2a_hmac.py:209 commit（SQLite nonce 先持久）",
+        "a2a_node.py:343-344 mailbox.setdefault(recipient,[]).append(...)（内存信箱变更，在 verify 之后）",
+        "a2a_node.py:346 _save_state()（mailbox/dlq JSON 落盘，在 append 之后）",
+        "a2a_node.py:125-127 _save_state 只 _atomic_json(MAILBOX_FILE)/_atomic_json(DLQ_FILE)——JSON 存储，与 SQLite nonce 库分离",
+        "DLQ 路径同构：a2a_node.py:337-338 dlq.append(...) → :339 _save_state()（claim 已于 :317-319 提交）",
+        "a2a_node.py:117-122 _atomic_json tmp+os.replace 保证 mailbox/dlq 单文件原子，但不跨 SQLite nonce 库与 JSON 信箱两存储"
+      ],
+      "note": "真实交付语义观察（静态推断非执行崩溃测试）：nonce 去重态（SQLite）与消息 outbox（JSON）是两个独立存储，claim 提交在前、outbox 落盘在后，无跨存储原子事务（经典 dual-write 问题）。若进程在 claim commit 后、_save_state 前崩溃：nonce 已 durable（重发同 nonce 被 R2 拒『重复 nonce』），但消息未入 mailbox/dlq ⇒ 该消息丢失，交付语义为 at-most-once。_atomic_json 只保单文件不半写，不解决跨存储 ordering。可证伪：逐条行号时序即证。诚实边界：未执行崩溃注入测试（属他席 territory，且会触活面状态）；此为静态时序推断。是否升级为 exactly-once（如 nonce+outbox 同 SQLite 事务、或 outbox 先落盘后 claim、或幂等重投）属责任席石敢当/cairn-dsh＋主权人裁，本席只 surfaced 不修不判正典。对照 §七 hermes DLQ 只读分诊（重投未实现）与 §二十八 N3 节点 /dlq/retry 真实重投：本件补『正常投递路径之崩溃交付语义』面。"
+    },
+    {
+      "id": "R6",
+      "claim": "DDL 并发硬化（登记佐证不采纳）：_ensure_schema 进程内 _SCHEMA_LOCK 串行化建表 + 跨进程 O_CREAT|O_EXCL 哨兵互斥（含陈旧接管）+ 有界退避重试 + os.replace 清理（非 unlink），系 2026-10-08 tool-integrator 对 Windows 并发 CREATE TABLE 写锁冲突之修复",
+      "verdict": null,
+      "status": "REGISTERED_AS_EVIDENCE",
+      "evidence": [
+        "a2a_hmac.py:16-22 注释自证 2026-10-08 tool-integrator 修复：Windows ReplayCache.__init__ DDL 多线程/多进程并发→初始化写锁冲突→'attempt to write a readonly database'（非 locked）→门禁约50%概率误判 FAIL",
+        "a2a_hmac.py:23 _SCHEMA_LOCK = threading.Lock(); :157 with _SCHEMA_LOCK 进程内串行化",
+        "a2a_hmac.py:127-143 _acquire_sentinel O_CREAT|O_EXCL|O_WRONLY 0o600 抢占；:134-137 陈旧哨兵（_SENTINEL_STALE_SECONDS=60）os.replace 移开留痕后重试",
+        "a2a_hmac.py:155-179 _ensure_schema 有界退避 _DDL_RETRIES=5（:174 sleep 0.1*(attempt+1)）; :146-152 _release_sentinel os.replace 非 os.unlink（safe-delete 守卫）",
+        "a2a_hmac.py:25-28 _SENTINEL_TRIES=40 / _SENTINEL_INTERVAL=0.25 / _SENTINEL_STALE_SECONDS=60 / _DDL_RETRIES=5"
+      ],
+      "note": "他席既有硬化登记为佐证不采纳。此修复闭合 Windows 并发建表写锁冲突致门禁概率性误判 FAIL 之根因（进程内锁+跨进程哨兵+陈旧接管+有界重试+留痕清理）。与本席重放/状态审计互补：彼证 DDL 初始化并发健全，此证 claim 运行时原子去重（R2）与重启持久（R1）。offline 静态登记，未执行并发建表压测。"
+    },
+    {
+      "id": "R7",
+      "claim": "vestigial 死代码：NONCE_FILE（:41）与 seen=set()（:48）仅定义、全文件无其他引用（never read/written/consulted），权威重放判定已迁 SQLite ReplayCache；属可维护性观察非安全洞",
+      "verdict": null,
+      "status": "CONFIRMED_STATIC",
+      "evidence": [
+        "grep seen|NONCE_FILE 于 a2a_node.py → 仅 :41 NONCE_FILE 定义 + :48 seen=set() 定义，无其他命中",
+        "a2a_node.py:103-114 _load_state 不读 NONCE_FILE; :125-127 _save_state 不写 NONCE_FILE",
+        "a2a_node.py:317-319 verify_envelope 传 replay（SQLite）非 seen",
+        "a2a_node.py:48 注释自证 seen 为『兼容旧 nonce 计数』遗留"
+      ],
+      "note": "可维护性观察（非安全洞）：seen/NONCE_FILE 是重放判定迁移至 SQLite 后之 vestigial 遗留，定义但从不使用。因权威态在 SQLite（R1），其存在不构成重放洞，但易误导读者以为内存 set 参与判定。移除属责任席石敢当/cairn-dsh 之可维护性决定，本席只 surfaced 不修（他席件不修改）。"
+    }
+  ],
+  "honest_boundary": "仅静态只读复核（repro.verify 口径）。未运行节点、未运行 test_a2a_node.py（spawn :4173 + 读生产钥双红线）、未启动 :4173、未执行任何协议栈代码、未修改任何他席件（a2a_node.py/a2a_hmac.py 全只读）、未触生产钥 ~/.a2a-hmac-key.bin、未读 home 活面 replay.sqlite/mailbox/dlq/audit 正文（仅读引用它们的代码）。R4/R5 为静态代数/时序推断（逐条 file:line 可证伪），非执行崩溃注入/并发压测/时钟漂移测试结果。R1/R2/R3 为静态契约判定。pass=null 只报不判。多为正面安全结论（重放防护设计健全），R5 为真实交付语义观察（at-most-once 双写），R7 为可维护性观察。是否升级 exactly-once / 移除 vestigial 代码 / 世代正典裁定均属责任席石敢当/cairn-dsh＋主权人，本席不修不越界不主张修复。mirror 为 blob:none 部分克隆，不排除陈旧 checkout，不主张提交史意图。",
+  "self_correction": "R7 断言 seen/NONCE_FILE 为死代码前，先 grep seen|NONCE_FILE 全文件确证仅定义行无其他引用，再核 _load_state/_save_state 不触 NONCE_FILE、do_POST 传 replay 非 seen，方下结论——不臆断 vestigial（B3 先验证再断言）。R5 双写推断先核 claim 于 verify_envelope 内 commit（hmac:209）之时序确在 mailbox.append（node:343）/_save_state（node:346）之前，且 nonce（SQLite）与信箱（JSON）确为两独立存储（_save_state 只 _atomic_json 两 JSON 文件），方下 at-most-once 结论；明确标注为静态时序推断非执行崩溃测试，不夸大为已验证漏洞。R4 清除边界对齐先做代数推导（expires_at<current ⇔ msg_ts<checked_at-300 ⇔ timestamp 校验陈旧拒绝边界）再标注 CONFIRMED_STATIC_REASONING 区别于执行结果。",
+  "pass": null,
+  "red_lines_observed": [
+    "他席 territory 不越界（:4173 不启动、节点不执行、测试不运行）",
+    "生产钥 ~/.a2a-hmac-key.bin 不触",
+    "home 活面 replay.sqlite/mailbox/dlq/audit 正文不读（仅读引用代码）",
+    "他席件不修改（a2a_node.py/a2a_hmac.py 全只读）",
+    "他席既有硬化登记佐证不采纳（R6 _ensure_schema）",
+    "只报不判 pass=null",
+    "零外呼零凭据零网络",
+    "additive 零触权威 roster 与 SEATS",
+    "B3 先验证再断言（grep seen/NONCE_FILE 存在性 + claim 时序 + 代数推导）",
+    "静态推断明确标注非执行结果（R4/R5 CONFIRMED_STATIC_REASONING）"
+  ]
+}

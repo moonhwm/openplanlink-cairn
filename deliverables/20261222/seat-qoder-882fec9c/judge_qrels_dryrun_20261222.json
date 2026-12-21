@@ -1,0 +1,46 @@
+{
+  "schema": "opl-judge-qrels/1",
+  "mode": "dry_run",
+  "generated_at_utc": "2026-12-21T19:40:01Z",
+  "corpus": {
+    "index_sha3_16": "613289cba1baf979",
+    "N": 3327,
+    "pool_size": 207
+  },
+  "params": {
+    "index": "localcorpus/section_index.json",
+    "out": "run_qrels_dryrun_20261222",
+    "pool_size": 200,
+    "queries": 20,
+    "seed": 42,
+    "mask": 0.4,
+    "regime": "adjacent",
+    "topk": 5,
+    "batch": 25,
+    "max_tokens": 200,
+    "rejudge": 8,
+    "judge_vault": "***",
+    "embed_vault": "***",
+    "reuse_cache": "",
+    "seed_judge_cache": "",
+    "no_vector": true,
+    "dry_run": true
+  },
+  "candidate_stats": {
+    "total": 222,
+    "min": 8,
+    "max": 12,
+    "mean": 11.1,
+    "provenance_counts": {
+      "R3_HeadBM25": 97,
+      "R4_RareCover": 57,
+      "RANDOM": 60,
+      "R1_BM25": 92,
+      "R2_BigramCos": 89
+    }
+  },
+  "estimated_judge_tokens": 22290,
+  "estimated_judge_calls": 20,
+  "vector": null,
+  "note": "dry-run 未调用判官，无 qrels 产出；此为用量与候选结构之预检。"
+}
