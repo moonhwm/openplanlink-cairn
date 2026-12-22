@@ -1,0 +1,68 @@
+From 3a0aafeb4dbe18c9255976d119a61042cb3a01d3 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?K3=E5=BC=80=E5=8F=91=E5=B8=AD=28=E4=BB=93=E5=BA=93?=
+ =?UTF-8?q?=E7=BB=B4=E6=8A=A4=E8=BD=AE=29?= <k3-dev@openplanlink.local>
+Date: Tue, 22 Dec 2026 14:35:18 +0800
+Subject: [PATCH] =?UTF-8?q?docs:=20tools=20=E4=BB=B6=E6=95=B0=20350?=
+ =?UTF-8?q?=E2=86=92529=E3=80=81AGENTS=20SDK=20=E5=8F=A3=E5=BE=84=E5=AF=B9?=
+ =?UTF-8?q?=E9=BD=90=20build-profile=206.0.2(22)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+- README §六 改为实测口径（顶层 529 件／含三子目录 613 件），并区分 registry 440 件生成序快照
+- AGENTS §二.3 SDK 由 20/26 校正为 6.0.2(22)，与 build-profile.json5 一致
+- CHANGELOG 追加条目，登记边界与三项遗留（SBOM 件数、registry 回填、TASK_WHITEPAPER_R1 冲突）
+---
+ AGENTS.md    |  2 +-
+ CHANGELOG.md | 11 +++++++++++
+ README.md    |  2 +-
+ 3 files changed, 13 insertions(+), 2 deletions(-)
+
+diff --git a/AGENTS.md b/AGENTS.md
+index 5eb7fd8..6cc810e 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -17,7 +17,7 @@
+ 
+ 1. **适老化**：主界面=大字白话卡片流（28-34fp 高对比深色底），**禁止引入 K 线图/走势图等复杂图表组件**；点卡=听播报。
+ 2. **信号松绑（机主 2026-09-14 10:57 裁）**：允许输出自家策略信号与白话解读（如「动量策略今日目标」「浮亏扩大，注意」），条目须带 `kind: "signal"` 标记；仍禁三条：①承诺收益/保本等绝对化措辞；②催促性强指令（「立即买入」「满仓」式）；③任何对外公开/收费形态。事实卡 `kind: "fact"` 照旧。信号卡视觉上加「自家信号」角标，与事实卡区分。
+-3. **平台**：Stage 模型，`compatibleSdkVersion 20` / `targetSdkVersion 26`，纯 ArkTS，零三方依赖。
++3. **平台**：Stage 模型，`compatibleSdkVersion "6.0.2(22)"` / `targetSdkVersion "6.0.2(22)"`（以仓根 `build-profile.json5` 为准；原文写 `20`/`26` 与配置不符，2026-12-22 校正），纯 ArkTS，零三方依赖。
+ 4. **PushService.ets 保持占位封装**：AGC 未配置前自动降级轮询，不得展开实装（实装步骤在 README「推送实装」）。
+ 5. **首屏永不空白**：服务未连通时必须显示带「示例」字样的演示卡（现有 DEMO_ITEMS 机制）。
+ 
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 3913395..ccddae0 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -3807,3 +3807,14 @@ Codex technical sender; ID OPL-PUBLIC-WITHDRAWAL-20261011. Removed withdrawn sou
+ - 遗留：①本席入册候 cairn-dsh／hermes-argon 共认；②persona 名候主权人 seat-naming-ops 裁定；③G1 百炼 403 free-tier 候主权人控制台解闸（本席不擅改计费）；④seat/hello 实投候石敢当席拉起 :4173（属他席 territory 本席不启动）。
+ 
+ —— 守藏（DF-DOC-01）· qoder-882fec9c席 · additive 唯一正本归档 ——
++
++## 2026-12-22 14:40 · K3开发席(仓库维护轮) · 文档计数与 SDK 口径校正（纯文档）
++
++- 谁：K3 开发席（团队仓库维护轮；git 身份 `K3开发席(仓库维护轮) <k3-dev@openplanlink.local>` 仅本仓局部配置）
++- 改了什么：
++  1. `README.md` §六：`tools/` 件数 350 → **529**，附实测口径（顶层常规文件 529 件且全部已被 git 跟踪；含 `_retired/`、`_bom_backup_20261013/`、`persona/` 三子目录为 613 件），并注明与 `mem/tools_registry_cairn_20261013.md` 的 440 件（2026-10-12 生成序快照）不可混算。
++  2. `AGENTS.md` §二.3：SDK 版本由 `20`/`26` 校正为 `"6.0.2(22)"`/`"6.0.2(22)"`，与仓根 `build-profile.json5` 一致。
++- 为什么：README 的 350 件与实仓差 179 件，外部按文档盘点会漏件；AGENTS 的 20/26 与 `build-profile.json5` 的 `6.0.2(22)` 长期不一致（同批缺陷在 openplanlink-mirror 同样存在），读到文档再改配置会直接把工程改坏。
++- 验证：`ls -p tools | grep -v / | wc -l` = 529；`git ls-files tools | grep -c '^tools/[^/]*$'` = 529；`find tools -type f | wc -l` = 613；`grep -n SdkVersion build-profile.json5` = `6.0.2(22)` 两项。
++- 边界：零代码改动；未触 `ledger/`、`deliverables/`、`SBOM.json`（后者 `files: 348` 为 2026-10-09 签发时快照，重签属签发方动作，本席不擅改）；无 force push。
++- 遗留：①`SBOM.json` 的 `tools/` 件数（348）仍是 2026-10-09 值，待签发方按现况重发；②`mem/tools_registry_cairn_20261013.md`（440 件）未回填至 529 件，该件为「只增不改、文件名带日期」的生成序快照，需以 `registry_to_md.py` 重跑出新日期件，本席未代跑；③`docs/TASK_WHITEPAPER_R1.md` 第 30 行「compatibleSdkVersion 20 / targetSdkVersion 26（这两个数字不许动）」属历史任务书原文，与实配冲突，未改，待主权人确认是否作废或加注。
+diff --git a/README.md b/README.md
+index a3221ce..32fc198 100644
+--- a/README.md
++++ b/README.md
+@@ -43,7 +43,7 @@
+ 3. `python skills/cairn-otl-signing/scripts/sig_block.py --file <件>` ⇒ 署名复算。
+ ## 六、现况（2026-10-11 夜更新；★本件由 1.5 之修正版写入）
+ 
+-- **`tools/` 实有 350 件**（**本夜新增 10 器**：`sig_verify.py`／`sop_check.py`／`glb_anim_verify.py`／`semantic_search.py`／`mk_namespaces.py`／`bootstrap.py`／`pub_safe.py`／`search_route.py`／`cite_verify.py`／`section_search.py`）。
++- **`tools/` 实有 529 件**（2026-12-22 实测：顶层常规文件 529 件、全部已被 git 跟踪；计入 `_retired/`、`_bom_backup_20261013/`、`persona/` 三个子目录则为 613 件。原文本写 350 件，系 2026-10-11 夜口径，此后增量未回填；`mem/tools_registry_cairn_20261013.md` 的 440 件为 2026-10-12 生成序快照，两者勿混算）。**2026-10-11 夜新增 10 器**：`sig_verify.py`／`sop_check.py`／`glb_anim_verify.py`／`semantic_search.py`／`mk_namespaces.py`／`bootstrap.py`／`pub_safe.py`／`search_route.py`／`cite_verify.py`／`section_search.py`。
+ - **出件七步**：**打钟 → 术语闸 → 署签 → 复核 → 投递三处 → 总线 emit → 台账**；**★`tools/pub_safe.py` 已把该顺序写死并内建重试**（**WPS 云盘同步会短暂占用文件；实测一次 emit 连败 3 次后第 4 次成**）。
+ - **自证三闸·四数**：**闸一 `sop_check`（单件七项）｜闸二日更（全量三项）｜闸三 `sig_verify`（署名逐字复算）**；**四数**：**署名可复算（全期 375 件以上，不符 0）｜落地率（制度后 253 件：时点一百之百／署名一百之百／总线九十五点二／正本仓一百之百／镜像一百之百）｜台账留痕率（九十七点二）｜四仓一致性（推送状态一律 `ls-remote` 实测填入，不得手写）**。
+ - **检索与核验**：**`search_route`（302.AI 联网）→ `cite_verify`（引用十二之十二可达）→ 方可引用**；**`section_search`（三千一百二十六节，零调用）**。
+-- 
+2.47.3
+
