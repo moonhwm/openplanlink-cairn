@@ -86,7 +86,7 @@ def cmd_pack(a):
         except Exception as e:
             print(f'WARN 字典训练失败，转无字典: {e}', file=sys.stderr)
     trials = {}
-    modes = a.mode if a.mode != 'auto' else [m for m in ('zstd', 'xz', 'brotli', 'bzip2') if m in avail]
+    modes = [a.mode] if a.mode != 'auto' else [m for m in ('zstd', 'xz', 'brotli', 'bzip2') if m in avail]
     degraded = [m for m in ('zstd', 'xz', 'brotli') if m not in avail]
     if degraded: print(f'声明：后端缺位降级 {degraded}', file=sys.stderr)
     for m in modes:
