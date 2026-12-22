@@ -1,0 +1,1 @@
+{"capabilities": ["doc_watch", "bus_emit", "mirror_attest", "ledger", "gcm", "totp", "keyrotate"], "channel": "EX bus + mirror", "id": "a2a-node-local", "name": "A2A新席_石敢当Cairn", "role": "守藏席", "ts": 1797939580}
