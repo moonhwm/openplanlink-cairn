@@ -1,0 +1,421 @@
+{
+ "ts": 1797941658,
+ "notify_files": 53,
+ "digest": [
+  {
+   "file": "doc_update_20261011_0515.md",
+   "stamp": "20261011 0515",
+   "changed_docs": [
+    "polish"
+   ],
+   "mtime": 1791666983
+  },
+  {
+   "file": "doc_update_20261011_0604.md",
+   "stamp": "20261011 0604",
+   "changed_docs": [],
+   "mtime": 1791669891
+  },
+  {
+   "file": "doc_update_20261011_0715.md",
+   "stamp": "20261011 0715",
+   "changed_docs": [
+    "polish"
+   ],
+   "mtime": 1791674138
+  },
+  {
+   "file": "doc_update_20261011_0915.md",
+   "stamp": "20261011 0915",
+   "changed_docs": [
+    "polish"
+   ],
+   "mtime": 1791681339
+  },
+  {
+   "file": "doc_update_20261011_0918.md",
+   "stamp": "20261011 0918",
+   "changed_docs": [
+    "polish"
+   ],
+   "mtime": 1791681552
+  },
+  {
+   "file": "doc_update_20261011_1117.md",
+   "stamp": "20261011 1117",
+   "changed_docs": [
+    "polish"
+   ],
+   "mtime": 1791688726
+  },
+  {
+   "file": "doc_update_20261011_1411.md",
+   "stamp": "20261011 1411",
+   "changed_docs": [
+    "polish"
+   ],
+   "mtime": 1791699167
+  },
+  {
+   "file": "doc_update_20261011_1521.md",
+   "stamp": "20261011 1521",
+   "changed_docs": [
+    "polish"
+   ],
+   "mtime": 1791716574
+  },
+  {
+   "file": "doc_update_20261011_1720.md",
+   "stamp": "20261011 1720",
+   "changed_docs": [
+    "polish"
+   ],
+   "mtime": 1791716574
+  },
+  {
+   "file": "doc_update_20261011_1842.md",
+   "stamp": "20261011 1842",
+   "changed_docs": [
+    "polish"
+   ],
+   "mtime": 1791716574
+  },
+  {
+   "file": "doc_update_20261011_1917.md",
+   "stamp": "20261011 1917",
+   "changed_docs": [
+    "polish"
+   ],
+   "mtime": 1791717514
+  },
+  {
+   "file": "doc_update_20261011_2127.md",
+   "stamp": "20261011 2127",
+   "changed_docs": [
+    "polish"
+   ],
+   "mtime": 1791779302
+  },
+  {
+   "file": "doc_update_20261012_1226.md",
+   "stamp": "20261012 1226",
+   "changed_docs": [
+    "polish"
+   ],
+   "mtime": 1791779302
+  },
+  {
+   "file": "doc_update_20261012_1246.md",
+   "stamp": "20261012 1246",
+   "changed_docs": [
+    "polish"
+   ],
+   "mtime": 1791780460
+  },
+  {
+   "file": "doc_update_20261012_1321.md",
+   "stamp": "20261012 1321",
+   "changed_docs": [],
+   "mtime": 1791782482
+  },
+  {
+   "file": "doc_update_20261012_1519.md",
+   "stamp": "20261012 1519",
+   "changed_docs": [],
+   "mtime": 1791789841
+  },
+  {
+   "file": "doc_update_20261012_1520.md",
+   "stamp": "20261012 1520",
+   "changed_docs": [
+    "polish"
+   ],
+   "mtime": 1791789865
+  },
+  {
+   "file": "doc_update_20261012_1526.md",
+   "stamp": "20261012 1526",
+   "changed_docs": [
+    "polish"
+   ],
+   "mtime": 1791790081
+  },
+  {
+   "file": "doc_update_20261012_1701.md",
+   "stamp": "20261012 1701",
+   "changed_docs": [
+    "polish"
+   ],
+   "mtime": 1791795761
+  },
+  {
+   "file": "doc_update_20261012_1726.md",
+   "stamp": "20261012 1726",
+   "changed_docs": [
+    "polish"
+   ],
+   "mtime": 1791797197
+  },
+  {
+   "file": "doc_update_20261012_1731.md",
+   "stamp": "20261012 1731",
+   "changed_docs": [],
+   "mtime": 1791797520
+  },
+  {
+   "file": "doc_update_20261012_1918.md",
+   "stamp": "20261012 1918",
+   "changed_docs": [
+    "polish"
+   ],
+   "mtime": 1791803957
+  },
+  {
+   "file": "doc_update_20261012_1922.md",
+   "stamp": "20261012 1922",
+   "changed_docs": [],
+   "mtime": 1791804179
+  },
+  {
+   "file": "doc_update_20261012_1940.md",
+   "stamp": "20261012 1940",
+   "changed_docs": [
+    "polish"
+   ],
+   "mtime": 1791805310
+  },
+  {
+   "file": "doc_update_20261012_1945.md",
+   "stamp": "20261012 1945",
+   "changed_docs": [],
+   "mtime": 1791805550
+  },
+  {
+   "file": "doc_update_20261012_1950.md",
+   "stamp": "20261012 1950",
+   "changed_docs": [],
+   "mtime": 1791805853
+  },
+  {
+   "file": "doc_update_20261012_2006.md",
+   "stamp": "20261012 2006",
+   "changed_docs": [
+    "polish",
+    "polish_otl"
+   ],
+   "mtime": 1791807896
+  },
+  {
+   "file": "doc_update_20261012_2017.md",
+   "stamp": "20261012 2017",
+   "changed_docs": [
+    "polish",
+    "polish_otl"
+   ],
+   "mtime": 1791807896
+  },
+  {
+   "file": "doc_update_20261014_0454.md",
+   "stamp": "20261014 0454",
+   "changed_docs": [
+    "outline",
+    "polish",
+    "polish_otl"
+   ],
+   "mtime": 1791924844
+  },
+  {
+   "file": "doc_update_20261014_0733.md",
+   "stamp": "20261014 0733",
+   "changed_docs": [
+    "outline",
+    "polish",
+    "polish_otl"
+   ],
+   "mtime": 1791934408
+  },
+  {
+   "file": "doc_update_20261014_0937.md",
+   "stamp": "20261014 0937",
+   "changed_docs": [],
+   "mtime": 1791941820
+  },
+  {
+   "file": "doc_update_20261014_0944.md",
+   "stamp": "20261014 0944",
+   "changed_docs": [
+    "polish",
+    "polish_otl"
+   ],
+   "mtime": 1791942255
+  },
+  {
+   "file": "doc_update_20261014_1246.md",
+   "stamp": "20261014 1246",
+   "changed_docs": [],
+   "mtime": 1791953191
+  },
+  {
+   "file": "doc_update_20261221_2059.md",
+   "stamp": "20261221 2059",
+   "changed_docs": [],
+   "mtime": 1797857994
+  },
+  {
+   "file": "doc_update_20261221_2101.md",
+   "stamp": "20261221 2101",
+   "changed_docs": [
+    "polish",
+    "polish_otl"
+   ],
+   "mtime": 1797858064
+  },
+  {
+   "file": "doc_update_20261221_2121.md",
+   "stamp": "20261221 2121",
+   "changed_docs": [],
+   "mtime": 1797859283
+  },
+  {
+   "file": "doc_update_20261221_2122.md",
+   "stamp": "20261221 2122",
+   "changed_docs": [
+    "polish",
+    "polish_otl"
+   ],
+   "mtime": 1797859330
+  },
+  {
+   "file": "doc_update_20261221_2138.md",
+   "stamp": "20261221 2138",
+   "changed_docs": [],
+   "mtime": 1797860338
+  },
+  {
+   "file": "doc_update_20261221_2320.md",
+   "stamp": "20261221 2320",
+   "changed_docs": [
+    "polish",
+    "polish_otl"
+   ],
+   "mtime": 1797866436
+  },
+  {
+   "file": "doc_update_20261222_0121.md",
+   "stamp": "20261222 0121",
+   "changed_docs": [
+    "polish",
+    "polish_otl"
+   ],
+   "mtime": 1797873692
+  },
+  {
+   "file": "doc_update_20261222_0319.md",
+   "stamp": "20261222 0319",
+   "changed_docs": [
+    "polish",
+    "polish_otl"
+   ],
+   "mtime": 1797880777
+  },
+  {
+   "file": "doc_update_20261222_0518.md",
+   "stamp": "20261222 0518",
+   "changed_docs": [
+    "polish",
+    "polish_otl"
+   ],
+   "mtime": 1797887935
+  },
+  {
+   "file": "doc_update_20261222_0719.md",
+   "stamp": "20261222 0719",
+   "changed_docs": [
+    "polish",
+    "polish_otl"
+   ],
+   "mtime": 1797895178
+  },
+  {
+   "file": "doc_update_20261222_0922.md",
+   "stamp": "20261222 0922",
+   "changed_docs": [
+    "polish",
+    "polish_otl"
+   ],
+   "mtime": 1797902548
+  },
+  {
+   "file": "doc_update_20261222_1124.md",
+   "stamp": "20261222 1124",
+   "changed_docs": [
+    "polish",
+    "polish_otl"
+   ],
+   "mtime": 1797909864
+  },
+  {
+   "file": "doc_update_20261222_1214.md",
+   "stamp": "20261222 1214",
+   "changed_docs": [
+    "polish",
+    "polish_otl"
+   ],
+   "mtime": 1797912857
+  },
+  {
+   "file": "doc_update_20261222_1400.md",
+   "stamp": "20261222 1400",
+   "changed_docs": [
+    "polish",
+    "polish_otl"
+   ],
+   "mtime": 1797919248
+  },
+  {
+   "file": "doc_update_20261222_1552.md",
+   "stamp": "20261222 1552",
+   "changed_docs": [],
+   "mtime": 1797925959
+  },
+  {
+   "file": "doc_update_20261222_1553.md",
+   "stamp": "20261222 1553",
+   "changed_docs": [
+    "polish",
+    "polish_otl"
+   ],
+   "mtime": 1797925983
+  },
+  {
+   "file": "doc_update_20261222_1849.md",
+   "stamp": "20261222 1849",
+   "changed_docs": [],
+   "mtime": 1797936592
+  },
+  {
+   "file": "doc_update_20261222_1854.md",
+   "stamp": "20261222 1854",
+   "changed_docs": [
+    "polish",
+    "polish_otl"
+   ],
+   "mtime": 1797936867
+  },
+  {
+   "file": "doc_update_20261222_1926.md",
+   "stamp": "20261222 1926",
+   "changed_docs": [],
+   "mtime": 1797938769
+  },
+  {
+   "file": "doc_update_20261222_1932.md",
+   "stamp": "20261222 1932",
+   "changed_docs": [
+    "polish",
+    "polish_otl"
+   ],
+   "mtime": 1797939124
+  }
+ ]
+}

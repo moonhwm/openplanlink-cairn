@@ -1,0 +1,10 @@
+{
+  "sources": [
+    {"id": "demo",       "kind": "mock",   "cred_env": "",           "enabled": true,  "note": "本机演示源（无凭据）"},
+    {"id": "wps_docs",   "kind": "kdocs",  "cred_env": "KDOCS_CRED","enabled": false, "note": "kdocs-cli 本机已具，凭据不入配置"},
+    {"id": "neon",       "kind": "pg",     "cred_env": "NEON_DSN",  "enabled": false, "note": "凭据候主权人"},
+    {"id": "supabase",   "kind": "pg",     "cred_env": "SUPABASE_KEY","enabled": false,"note": "凭据候主权人"},
+    {"id": "baidu_pan",  "kind": "xpan",   "cred_env": "BAIDU_APP_KEY","enabled": false,"note": "凭据候主权人"},
+    {"id": "ima",        "kind": "ima",    "cred_env": "IMA_CRED",  "enabled": false, "note": "候裁定"}
+  ]
+}

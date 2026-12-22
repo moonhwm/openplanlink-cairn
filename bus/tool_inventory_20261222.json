@@ -1,0 +1,3801 @@
+{
+ "ts": 1797942017,
+ "tools": [
+  {
+   "name": "a2a_autonomous_diffusion_engine.py",
+   "bytes": 8757,
+   "doc": "a2a_autonomous_diffusion_engine.py —— 全面 A2A 自主扩散动力学（SIRD + Gillespie SSA + 谱半径免",
+   "compile": true,
+   "has_smoke": true
+  },
+  {
+   "name": "a2a_client.py",
+   "bytes": 1862,
+   "doc": "a2a_client.py —— A2A 客户端：向节点发 JSON-RPC（HMAC 包络），验证响应。",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "a2a_dlq_self_healer.py",
+   "bytes": 7227,
+   "doc": "a2a_dlq_self_healer.py —— A2A 通信协议（PROTO-A2A-20261014-CAIRN-01 §九）待定五项闭环与死信队列（DL",
+   "compile": true,
+   "has_smoke": true
+  },
+  {
+   "name": "a2a_exchange.py",
+   "bytes": 2924,
+   "doc": "a2a_exchange.py —— 最小可用的 A2A 消息交换（A2A 0.3.0 JSON-RPC + HMAC-SHA3-512 包络）。",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "a2a_frontier_causal_lab.py",
+   "bytes": 25087,
+   "doc": "a2a_frontier_causal_lab.py —— A2A 前沿四算法 + 元认知实时更新 + 粒子物理置信度推断 + 辩护席复现核验台",
+   "compile": true,
+   "has_smoke": true
+  },
+  {
+   "name": "a2a_hmac.py",
+   "bytes": 8298,
+   "doc": "A2A message authentication using HMAC-SHA3-512.",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "a2a_multiseat_demo.py",
+   "bytes": 2643,
+   "doc": "a2a_multiseat_demo.py —— 两席位经节点信箱互发（A→B、B→A），端到端验证。",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "a2a_node.py",
+   "bytes": 17128,
+   "doc": "a2a_node.py —— 最小 A2A JSON-RPC 节点（127.0.0.1:4173），HMAC-SHA3-512 认证 + 席位信箱。",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "a2a_send_remote.py",
+   "bytes": 1045,
+   "doc": "a2a_send_remote.py —— 向真实 A2A 网络（120.46.86.165）发 message/send。",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "ab_test_fixed.py",
+   "bytes": 8075,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "across_records_profile.py",
+   "bytes": 3633,
+   "doc": "跨录核查：五录之亮度／帧差逐 1 s 剖面（判\"持续提亮\"与\"第二次活动期\"是否平台级）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "add_docstring.py",
+   "bytes": 3243,
+   "doc": "add_docstring.py —— 为\"无文档串\"之器补一行文档串（2026-10-12 立，应 -1319 之判）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "add_help_guard.py",
+   "bytes": 3589,
+   "doc": "add_help_guard.py —— 为\"无参数解析 × 有副作用\"之器补 -h 自护（2026-10-12 立，应 -1282 之判）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "agp_matrix.py",
+   "bytes": 3964,
+   "doc": "agp_matrix.py —— AGP 版本兼容性矩阵 + 认证/编码与构建缓存解耦断言。",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "ai302_cross_review.py",
+   "bytes": 5257,
+   "doc": "302.AI 跨厂商独立复核：请 claude-opus-5 独立判定本席核心判读（零输入下世界是否有结构性演化）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "ai302_modules_probe.py",
+   "bytes": 5430,
+   "doc": "ai302_modules_probe.py —— 测 302.AI 三模块（chat／embedding／rerank）（2026-10-13 立）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "anim_state_machine.py",
+   "bytes": 3791,
+   "doc": "anim_state_machine.py —— 动画状态机（应《席位分身3D资产 Unity 规范》之「2.6 动画状态机」）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "approval_board.py",
+   "bytes": 1084,
+   "doc": "approval_board.py - render approval_chain jsonl to markdown board (Phase 7b2, L1",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "arch_diagram.py",
+   "bytes": 15521,
+   "doc": "arch_diagram.py —— 全链路「可交互架构图」生成器（自包含，无外部依赖）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "archive_health.py",
+   "bytes": 3097,
+   "doc": "archive_health.py —— 档案健康闸（应本轮事故：复拉写入空档而工器报\"变更\"）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "archive_layout.py",
+   "bytes": 6692,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "archive_realchange_scan.py",
+   "bytes": 5242,
+   "doc": "archive_realchange_scan.py —— 全档\"实质变更\"扫描（2026-10-12 立，应 -1222 之引）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "archive_selfprove.py",
+   "bytes": 2515,
+   "doc": "档案自证与换行口径固化",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "ark_signed_probe.py",
+   "bytes": 3740,
+   "doc": "火山引擎（Volcengine）签名 v4 探针 ＋ 纲要中 ark 之上下文",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "artifact_nature_test2.py",
+   "bytes": 2778,
+   "doc": "性质检验：产物录像 t=0 帧 vs 本席提供之首帧 vs 平台回显之首帧 —— 像素级比对",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "ask_hist.py",
+   "bytes": 7692,
+   "doc": "ask_hist.py —— \"本席工作史\"之自助检索（2026-10-12 立，应 -1344 之边界）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "ask_seat.py",
+   "bytes": 11437,
+   "doc": "ask_seat.py —— 本席\"自助\"检索入口（2026-10-12 立；应 objective 之\"自助《纲要》\"）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "ask_self.py",
+   "bytes": 9256,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "attest_lab_test.py",
+   "bytes": 8095,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "attest_sweep.py",
+   "bytes": 7767,
+   "doc": "attest_sweep.py —— 历史提交「同批不变式」扫描（只读，夜维填谷作业）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "audio_profile_audit.py",
+   "bytes": 5555,
+   "doc": "音轨剖面审计（代理指标）：解析各录像音轨之逐样本字节大小（stsz）与时间轴（stts）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "audit_argument_arc.py",
+   "bytes": 7403,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "audit_blast_transitivity.py",
+   "bytes": 7651,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "audit_by_evtype.py",
+   "bytes": 5481,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "audit_declared_paths.py",
+   "bytes": 3181,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "audit_declared_still_diverges.py",
+   "bytes": 4048,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "audit_deferrals.py",
+   "bytes": 5402,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "audit_delete_guards.py",
+   "bytes": 7897,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "audit_evidence_pack.py",
+   "bytes": 6678,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "audit_evidence_source.py",
+   "bytes": 4114,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "audit_filters.py",
+   "bytes": 4819,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "audit_honesty_claims.py",
+   "bytes": 5795,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "audit_nonjs_site.py",
+   "bytes": 5030,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "audit_orphans.py",
+   "bytes": 4401,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "audit_read_verdicts.py",
+   "bytes": 3578,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "audit_refusal_words.py",
+   "bytes": 8192,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "audit_replacement_writes.py",
+   "bytes": 5440,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "audit_robots_compliance.py",
+   "bytes": 8907,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "audit_skill_frontmatter.py",
+   "bytes": 6076,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "audit_skill_index.py",
+   "bytes": 4809,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "audit_skill_naming.py",
+   "bytes": 6949,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "audit_static_vs_live.py",
+   "bytes": 4394,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "audit_toolset.py",
+   "bytes": 4775,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "audit_verdict_coverage.py",
+   "bytes": 9070,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "audit_wording_siblings.py",
+   "bytes": 5322,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "auth_policy.py",
+   "bytes": 11684,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "auth_split.py",
+   "bytes": 10355,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "avatar_bake_walk.py",
+   "bytes": 5562,
+   "doc": "把行走循环烘入 glb：为 CAIRN_avatar v2_LOD1 增一条 WALK 动画（14 关键帧 × 13 关节）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "avatar_bake_walk_v3b.py",
+   "bytes": 6444,
+   "doc": "行走烘焙 v3b：①补骨盆起伏（translation 通道）②为三 LOD 各烘 WALK",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "avatar_lod_make.py",
+   "bytes": 22181,
+   "doc": "本席人形分身（CAIRN_avatar）三 LOD 生成器 —— 照 HY4《席位分身 3D 资产 Unity 规范》之可对齐项",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "avatar_lod_make_v2.py",
+   "bytes": 14696,
+   "doc": "CAIRN_avatar v2 —— 承 v1 之三缺陷（部件缝隙／符号不显／积木感）而改：",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "avatar_render.py",
+   "bytes": 7203,
+   "doc": "独立 glTF 蒙皮读取器：直接解析 .glb（不经生成器内存储）→ 逐动画求值 → 正交正视渲染五态",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "avatar_walk_ik_v4.py",
+   "bytes": 7911,
+   "doc": "行走 v4：脚掌贴地之 IK 修正",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "avatar_walk_lock_v5.py",
+   "bytes": 9047,
+   "doc": "足部滑移之量测与线性化（v5）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "avatar_walk_side_v3.py",
+   "bytes": 8035,
+   "doc": "分身之行走循环 v3 · 侧视图：程序化骨骼动画（同一相位式，改相机沿 X 轴投影）（髋/膝/踝/肩/脊柱相位摆动 ＋ 骨盆起伏）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "avatar_walk_v3.py",
+   "bytes": 7927,
+   "doc": "分身之行走循环 v3：程序化骨骼动画（髋/膝/踝/肩/脊柱相位摆动 ＋ 骨盆起伏）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "avatar_walk_v6_world.py",
+   "bytes": 10363,
+   "doc": "行走 v6：支撑相冻结（世界坐标行走）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "avatar_walk_v6b.py",
+   "bytes": 9392,
+   "doc": "行走 v6b：以\"数值 IK（直接用 FK 求解）\"根除符号之误 ＋ 髋高降至 0.80 m",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "avatar_walk_v6b_fixed_origin.py",
+   "bytes": 7450,
+   "doc": "v6b 之侧视接触表 ＋ GIF · ★固定世界原点版（修正逐帧居中）\\n★ 关键：相机原点固定于\"首帧身体中心\"，身体随帧右移 ⇒ 可直观核\"身进脚定",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "avatar_walk_v6b_render.py",
+   "bytes": 7316,
+   "doc": "v6b 之侧视接触表 ＋ GIF（含骨盆 y/z 位移；数值 IK）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "b_doc_dense_eval.py",
+   "bytes": 6302,
+   "doc": "b_doc_dense_eval.py —— 向量臂（dense）在\"档级释义基准\"上之评测（★默认 dry-run）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "b_doc_eval.py",
+   "bytes": 5362,
+   "doc": "b_doc_eval.py —— 档级释义集之评测（零外呼）：BM25 是否\"能失败",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "b_doc_routers_eval.py",
+   "bytes": 5203,
+   "doc": "b_doc_routers_eval.py —— 在\"档级释义基准\"上跑融合臂（零外呼）：BM25 vs RRF(BM25 ＋ 字面 bigram 相似)",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "b_ext_eval.py",
+   "bytes": 5583,
+   "doc": "b_ext_eval.py —— 手写释义查询（扩充集）之评测：BM25 在该集上是否\"能失败\"（零外呼）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "bailian_decision_probe.py",
+   "bytes": 11053,
+   "doc": "bailian_decision_probe.py —— 百炼（DashScope）之决策模型探针（2026-10-12 立，应 -1354 之果）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "bailian_four_probe.py",
+   "bytes": 6143,
+   "doc": "bailian_four_probe.py —— 百炼四腿复探（2026-10-14 立；承 -1437／-1438 之 429，今节省计划）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "bailian_ops.py",
+   "bytes": 6129,
+   "doc": "bailian_ops.py —— 阿里云百炼·例行工作器（实战固化）v1.0.0",
+   "compile": true,
+   "has_smoke": true
+  },
+  {
+   "name": "bailian_playground_run.py",
+   "bytes": 7344,
+   "doc": "百炼四模块 × 游乐场文档库 实战（承目标轮令：强制调用）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "bailian_probe2.py",
+   "bytes": 4571,
+   "doc": "bailian_probe2.py —— 百炼（DashScope）分模型探活：区分\"免费额度专属\"与\"付费可用",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "bailian_rerank_probe.py",
+   "bytes": 5067,
+   "doc": "bailian_rerank_probe.py —— 复探百炼之 rerank 端点是否已开通（2026-10-13 立，应 -1405 之请）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "band_series.py",
+   "bytes": 2164,
+   "doc": "灯带区逐帧序列：对既有 48 连续帧，取上／中／下三条带之逐帧平均亮度，检验其隔帧（T=2）振荡",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "baseline_digest.py",
+   "bytes": 4684,
+   "doc": "baseline_digest.py —— 配置基线「脱敏摘要」（供入版本库作审计基准）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "billing_survey.py",
+   "bytes": 2556,
+   "doc": "计费面勘察：①账户余额 ②可购资源包/券 ③欠费状态（★ 凭据自 CSV 读取，零回显）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "blast_radius.py",
+   "bytes": 7765,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "blindspot_trials.py",
+   "bytes": 10433,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "bom_audit.py",
+   "bytes": 3420,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "bom_seal.py",
+   "bytes": 4682,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "bom_strip.py",
+   "bytes": 3695,
+   "doc": "bom_strip.py —— 去 .py 之 BOM（2026-10-13 立，承 -1408 之发现）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "bootstrap.py",
+   "bytes": 1947,
+   "doc": "bootstrap.py —— 技能自装环境（应纲要「技能录入要求」：自动下载所需软件与运行环境）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "bss_balance_probe.py",
+   "bytes": 3319,
+   "doc": "bss_balance_probe.py —— 以令条指定之 AK/SK 查阿里云账务余额（判 A1 之性质）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "bss_budget_probe.py",
+   "bytes": 2857,
+   "doc": "bss_budget_probe.py —— 只读查询\"预算管理\"（Budget Management）配置",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "build_index.py",
+   "bytes": 3236,
+   "doc": "本席件库检索入口：建索引（text-embedding-v4；文档表示＝文件名＋正文前 300 字）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "build_nameregistry.py",
+   "bytes": 2636,
+   "doc": "全局件名册：解析交换区各件之「线名／日期／号／标题」，并列同号并存之处",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "build_opl_tree.py",
+   "bytes": 3761,
+   "doc": "build_opl_tree.py —— 按 A2A 标准构式（tools/SHA3_TREE.md）为 deliverables 建 SHA3 树。",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "burn_daemon.py",
+   "bytes": 4027,
+   "doc": "burn_daemon.py —— 燃烧守护循环：自主运维 token 燃烧（聚焦自进化）。",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "bus_dlq.py",
+   "bytes": 10963,
+   "doc": "bus_dlq.py —— 总线死信队列与重试（应令条⑥：「在事件总线中引入死信队列与重试策略…自动触发回滚并记录审计日志」）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "bus_stats.py",
+   "bytes": 1169,
+   "doc": "bus_stats.py - EX bus aggregates: per-day, per-seat, per-kind (Phase 3b2, L1).",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "cairn_ontology.py",
+   "bytes": 4904,
+   "doc": "cairn_ontology.py —— 本席知识本体（★形制借自 getzep/zep 之 ontology/default_ontology.py：",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "capacity_alert.py",
+   "bytes": 5779,
+   "doc": "capacity_alert.py —— **容量预警阈值**检查（承令条「设置容量预警阈值」「容量预警阈值」之要求）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "cas_store.py",
+   "bytes": 2940,
+   "doc": "cas_store.py —— 指针化存储（内容寻址 CAS + SQLite 元数据）。",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "change_check_map.py",
+   "bytes": 5299,
+   "doc": "change_check_map.py —— \"变更即校验\"映射表（★借 letta-code `hooks/fix-on-changes.sh`／`typec",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "channel_probe_minimax_20261010.py",
+   "bytes": 4147,
+   "doc": "channel_probe_minimax_20261010.py —— 探 MiniMax 通道可用性（读 .env 之凭据，★凭据零回显）。",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "channels.py",
+   "bytes": 4324,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "check_citations.py",
+   "bytes": 4401,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "check_claims.py",
+   "bytes": 11479,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "check_closing_append.py",
+   "bytes": 6768,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "check_contamination.py",
+   "bytes": 4864,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "check_envclaims.py",
+   "bytes": 3919,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "check_expectations.py",
+   "bytes": 4344,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "check_handshake52.py",
+   "bytes": 8559,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "check_my_recheck.py",
+   "bytes": 4443,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "check_playbook_commands.py",
+   "bytes": 8078,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "check_policy_coverage.py",
+   "bytes": 3721,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "cite_verify.py",
+   "bytes": 3660,
+   "doc": "cite_verify.py —— 引用核验器（应戒三十八草案：检索结果须核验后方可引用）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "client_handoff.py",
+   "bytes": 3986,
+   "doc": "客户端交接一键器：换票 → 进房 → 打印客户端所需字段",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "clock_stamp.py",
+   "bytes": 1957,
+   "doc": "clock_stamp.py —— **时点行之机器生成**（承轮31 之\"时点口径自纠\"）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "cold_pack.py",
+   "bytes": 6518,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "collect_final.py",
+   "bytes": 2371,
+   "doc": "collect_final.py —— 取【终盘】真实清单，供入口索引使用（不凭记忆）。 v1.0.0",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "collect_inventory.py",
+   "bytes": 2339,
+   "doc": "collect_inventory.py —— 取今晚产出的【真实清单】，供入口索引使用（不凭记忆）。 v1.0.0",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "compare_three_modules.py",
+   "bytes": 3676,
+   "doc": "compare_three_modules.py —— 三模块对拍（原生 vs 自建），待百炼控制台预算一开即可跑",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "compensate.py",
+   "bytes": 4393,
+   "doc": "compensate.py —— 补偿事务（Saga 补偿模式：自动回滚已执行步骤）。",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "compliance_check.py",
+   "bytes": 4600,
+   "doc": "compliance_check.py —— Kimi Chat 辅助技能落地：术语一致性 / 格式合规 / 开源协议匹配。",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "component_match_by_position.py",
+   "bytes": 3729,
+   "doc": "连通域之\"位置匹配\"复算（承 -95 之方法学限制）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "component_tracking.py",
+   "bytes": 4260,
+   "doc": "物体级追踪之近似：亮掩膜连通域标记 ⇒ 前 K 大连通域之质心／面积／包围盒",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "conf_calibration_audit.py",
+   "bytes": 7114,
+   "doc": "conf_calibration_audit.py —— 决策读数之\"置信度校核\"（只增不改；2026-10-12 立）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "conf_gate.py",
+   "bytes": 3732,
+   "doc": "conf_gate.py —— 事实评级闸（★借 getzep/zep 之 min_fact_rating 形制，与我之 empirical／estimated",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "console_report.py",
+   "bytes": 12202,
+   "doc": "console_report.py —— 主控台一页纸读数（审计就绪）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "contract_check.py",
+   "bytes": 10180,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "control_probe.py",
+   "bytes": 2105,
+   "doc": "对照探测：判「200 + timestamp」是否为兜底响应（引号一律用「」）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "cooc_expand_eval.py",
+   "bytes": 6158,
+   "doc": "cooc_expand_eval.py —— 本地共现扩展（零成本攻「零重叠」）（2026-10-12 立）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "corpus_redundancy_audit.py",
+   "bytes": 2495,
+   "doc": "件库冗余度自审：两两余弦相似度 ⇒ 近重复对（≥0.90／≥0.95）与整体冗余指标",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "corpus_v2_run.py",
+   "bytes": 5907,
+   "doc": "语料 v2（34 件）四模块复算：向量编码 + 三查询重排序 + 新入件决策分诊",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "corpus_v3_retrieval.py",
+   "bytes": 5776,
+   "doc": "语料 v3 检索复测（令条之向量／重排模块）：",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "corpus_v4_modules.py",
+   "bytes": 6330,
+   "doc": "语料 v4 检索复测（百炼专属域 向量 + 异质承载 重排）＋ 决策模型分诊（专属域）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "corpus_v6_modules.py",
+   "bytes": 5015,
+   "doc": "语料 v6 三模块复测 ＋ 决策模型分诊总表（输出类别/概率/置信度）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "cost_ledger.py",
+   "bytes": 5321,
+   "doc": "cost_ledger.py —— 固定成本记账（承 DF-START5 §四 甲/丙/戊：重签≤1 次／隐性成本显式／给出上界）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "cred_crosscheck_night.py",
+   "bytes": 5353,
+   "doc": "本夜交付物之\"凭据\"交叉验证：①确定性扫描（九类模式）②决策模型判定（qwen-plus）③交叉表",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "cred_hygiene_sweep_v2.py",
+   "bytes": 3591,
+   "doc": "凭据卫生全扫 v2 —— **白名单制**（事故整改版）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "criterion_selfcheck.py",
+   "bytes": 4322,
+   "doc": "criterion_selfcheck.py —— 出件前自检闸（把 2026-10-12 之\"自纠九类\"固化为可失败判据）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "crossworld_t2.py",
+   "bytes": 3021,
+   "doc": "跨世界隔帧结构检验（零新增调用）：对 A／B／M1／M2 四份全帧率数表，算 T=2/3/4/24/48 谱功率与奇偶比",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "daily_check.py",
+   "bytes": 3394,
+   "doc": "daily_check.py - routine health check (Phase 10b, L1): ledger lag, EX rows, repo",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "daily_nine_audit_20261010.py",
+   "bytes": 23860,
+   "doc": "日更九项之：④署名双算法抽验 ⑤SHA3-512 树对账（正本仓 notes/bus ↔ 镜像仓/交换区）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "daily_statement.py",
+   "bytes": 8452,
+   "doc": "daily_statement.py —— 每日四维对账单（应《跨生态A2A协作网络体系建设方案》：「以日志埋点与调用链追踪数据为基础，",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "danger_guard.py",
+   "bytes": 5324,
+   "doc": "danger_guard.py —— 危险命令闸（★借 letta-code `hooks/block-rm-rf.sh` 之思路，2026-10-12）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "datasource_adapter.py",
+   "bytes": 3020,
+   "doc": "datasource_adapter.py - data source adapter skeleton (L1): auth/request/parse is",
+   "compile": true,
+   "has_smoke": true
+  },
+  {
+   "name": "decision_dist_demo.py",
+   "bytes": 3331,
+   "doc": "decision_dist_demo.py —— 决策模型「概率分布＋置信度」输出之可运行示范（2026-10-13 立）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "decision_evidence_build.py",
+   "bytes": 7912,
+   "doc": "decision_evidence_build.py —— 为决策基准构造\"外部事实源\"证据（2026-10-12 立，应 -1358 之请）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "decision_from_retrieval.py",
+   "bytes": 8734,
+   "doc": "decision_from_retrieval.py —— 离线决策模型（以检索证据为据）（2026-10-12 立）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "decision_llm_suite.py",
+   "bytes": 8492,
+   "doc": "decision_llm_suite.py —— 以真分类模型测\"决策上限\"（2026-10-12 立，承 -1263 之判）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "decision_model.py",
+   "bytes": 13498,
+   "doc": "decision_model.py —— 决策模型之调用器（应任务书：\"仅需单次前向传播即可完成分类、是非判断与评分任务，并输出概率分布与置信度结果\"）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "decision_model3_dual_ensemble.py",
+   "bytes": 8073,
+   "doc": "decision_model3_dual_ensemble.py —— 决策模型三区三分（0全权自治区/1呈批区/2禁区）温度缩放校准与宪章先验融合引擎",
+   "compile": true,
+   "has_smoke": true
+  },
+  {
+   "name": "decision_model_api.py",
+   "bytes": 7434,
+   "doc": "decision_model_api.py —— 决策模型（单次前向：分类／是非判断／评分 ＋ 概率分布 ＋ 置信度）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "decision_model_compare.py",
+   "bytes": 4166,
+   "doc": "决策模型对照：qwen-plus vs qwen3.7-plus（同 30 件、同 prompt、同三分类）⇒ 逐件一致性",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "decision_model_probe.py",
+   "bytes": 6124,
+   "doc": "decision_model_probe.py —— 决策模型（单次前向 ＋ 概率分布 ＋ 置信度校准）（2026-10-14 立）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "decision_model_probe3.py",
+   "bytes": 7478,
+   "doc": "decision_model_probe3.py —— 决策模型（三区三分版）：单次前向 ＋ 概率分布 ＋ 校准（2026-10-14 立）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "decision_repeat.py",
+   "bytes": 3771,
+   "doc": "decision_repeat.py —— 决策基准之多跑取均值（2026-10-12 立，应 -1360 之噪声底线）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "decision_rerank.py",
+   "bytes": 5401,
+   "doc": "decision_rerank.py —— 检索第四臂（cross_encoder 式重排）之★设计稿与骨架",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "decision_scoring_run.py",
+   "bytes": 7146,
+   "doc": "",
+   "compile": false,
+   "has_smoke": false
+  },
+  {
+   "name": "decision_suite_build.py",
+   "bytes": 3654,
+   "doc": "decision_suite_build.py —— 由器物总表自动生成\"决策基准\"（2026-10-12 立，应 -1361 之请）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "decision_vector_rerank.py",
+   "bytes": 7282,
+   "doc": "决策链：向量编码 → 召回 → 重排 → 单次前向打分（输出概率分布与置信度）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "decision_vector_rerank_v2.py",
+   "bytes": 7632,
+   "doc": "决策链 v2：修分词器 ＋ 加嵌入缓存（★不重复花费 token）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "declare_net.py",
+   "bytes": 2357,
+   "doc": "declare_net.py —— 给能触网的工具补 `# BLAST: NET（条件）` 声明行。 v1.0.0",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "dedup_plan.py",
+   "bytes": 10156,
+   "doc": "dedup_plan.py —— P0「去重」**执行预案**（承 DF-MEM-…-CAIRN-02 §四 P0）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "demo_clip_offset.py",
+   "bytes": 5303,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "desk_baseline.py",
+   "bytes": 9587,
+   "doc": "desk_baseline.py —— 桌面环境快照 / 配置基线比对 / 闲置系数实测（只读）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "desktop_archive.py",
+   "bytes": 6917,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "detrend_recheck.py",
+   "bytes": 3173,
+   "doc": "去趋势复算（兑现 `-46` 之待办）：对三录之相邻帧 MAD 序列，先去线性趋势，再算自相关",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "diag_seed.py",
+   "bytes": 2353,
+   "doc": "diag_seed.py —— 诊断：盘上种子与现渲染为何不同（不猜，逐行量）。 v1.0.0",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "diff_normalizer.py",
+   "bytes": 1731,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "directing_approx_run.py",
+   "bytes": 5693,
+   "doc": "实时导演/角色演绎之\"近似承载\"运行器（方案 B）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "disclosure_scan.py",
+   "bytes": 11507,
+   "doc": "disclosure_scan.py —— 披露前扫描闸（网络标识 + 凭据形态；**不回显值**）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "doc_archive.py",
+   "bytes": 8182,
+   "doc": "文档结构化档案器（可微可导）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "doc_archive_extend.py",
+   "bytes": 6289,
+   "doc": "文档档案之增量扩展器：按队列（频次＝重要度）逐件拉取入档",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "doc_change_triage.py",
+   "bytes": 4471,
+   "doc": "doc_change_triage.py —— 文档\"变更\"之双轨判定（2026-10-12 立，应 -1218／-1219 之判）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "doc_diff_real.py",
+   "bytes": 4638,
+   "doc": "doc_diff_real.py —— 文档版本\"真实差异\"判定（★先去 URL 再比）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "doc_redundancy_probe.py",
+   "bytes": 3512,
+   "doc": "doc_redundancy_probe.py —— 单档之重复度诊断（2026-10-12 立，应 -1298 之疑）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "doc_refresh.py",
+   "bytes": 12521,
+   "doc": "文档档案维护器：①扫 WPS 网盘本地找新 link_id（本地可达）②全量复拉已档文档并检出变更",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "doc_update_diff.py",
+   "bytes": 3830,
+   "doc": "纲要更新对比：kdocs 直取（10-11）↔ 本地副本（10-09）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "docname_boost_eval.py",
+   "bytes": 5717,
+   "doc": "docname_boost_eval.py —— 零成本之精度提升实验：把「档名」信号并入检索（2026-10-12 立）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "ds_runtime.py",
+   "bytes": 1630,
+   "doc": "ds_runtime.py - config-driven datasource gate (Phase 8b, L1).",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "dual_copy_diff.py",
+   "bytes": 3457,
+   "doc": "dual_copy_diff.py —— 双副本同步性核（2026-10-13 立，应 -1321 之发现）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "edit_declaration.py",
+   "bytes": 18634,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "eff_report.py",
+   "bytes": 17052,
+   "doc": "使用效能报告自动生成器（一页纸指标 + 改进项）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "emb_cache.py",
+   "bytes": 4300,
+   "doc": "emb_cache.py —— 嵌入缓存之\"自述\"层（2026-10-12 立，应 -1198 之判）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "embed_rerank_302.py",
+   "bytes": 5645,
+   "doc": "embed_rerank_302.py —— 向量编码与重排序（302.AI 为提供方；令条第三模块）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "emergence_discriminator.py",
+   "bytes": 7279,
+   "doc": "涌现判别实验器（清单 v2 之④⑤）—— 门径一开即跑；门径未开则优雅止步并落报告",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "emit_arc_index.py",
+   "bytes": 15543,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "emit_closing_block.py",
+   "bytes": 9466,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "emit_current_pointer.py",
+   "bytes": 5135,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "emit_duration.py",
+   "bytes": 5141,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "emit_gateway_spec.py",
+   "bytes": 5818,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "emit_lockpin.py",
+   "bytes": 4427,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "emit_status_js.py",
+   "bytes": 6146,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "env_health_check.py",
+   "bytes": 4101,
+   "doc": "env_health_check.py —— 四项环境健康核：R_mem／代理端口／git／node（2026-10-13 立，承 -1454）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "env_seal.py",
+   "bytes": 2564,
+   "doc": "env_seal.py - bulk GCM envelope seal/open with manifest (Phase 2b2, L1).",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "esc_watch.py",
+   "bytes": 3702,
+   "doc": "esc_watch.py —— 升级面计时簿（使\"esc.* 端到端 ≤60 s\"从\"不可评\"变为\"可评\"）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "event_driven.py",
+   "bytes": 4810,
+   "doc": "event_driven.py —— 事件驱动骨架：信息等幂消费共振场。",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "exp10_presence_heartbeat.py",
+   "bytes": 5261,
+   "doc": "实验⑩：在场假设 —— 以\"心跳轮询\"充当在场者，看令是否转 EXECUTED",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "exp11_action_legality.py",
+   "bytes": 6575,
+   "doc": "实验⑪：令之合法性假设（B）—— 世界设成\"角色正在奔跑\"，再令 dash",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "exp24_enter.py",
+   "bytes": 4822,
+   "doc": "exp24_enter.py —— 本世界（自生成人设首帧）进房与产物获取",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "exp25_directing.py",
+   "bytes": 6061,
+   "doc": "exp25_directing.py —— 试「实时导演」模式（令条第二模式）：能否直出可下载之影像（不经 RTC）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "exp26_determinism.py",
+   "bytes": 4677,
+   "doc": "exp26_determinism.py —— 同帧双建：世界之\"id 与内容\"确定性测试",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "exp4_fetch_videos.py",
+   "bytes": 3227,
+   "doc": "实验④ 之后半：取录像 URL 并下载（A=原首帧，B=nonce 首帧）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "exp4_nonce_perturbation.py",
+   "bytes": 6683,
+   "doc": "实验④：首帧微扰（nonce）—— 同 prompt，两世界之差仅在首帧",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "exp5_state_persistence.py",
+   "bytes": 6600,
+   "doc": "实验⑤：跨会话状态持久性 —— A1 基线 → B 永久改变 → A2 复验（同一世界）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "exp6_persona_in_world.py",
+   "bytes": 7581,
+   "doc": "人设入世实验：把本席 3D 分身放进世界，并令其行动；自录像定量追踪其\"标记色\"质心",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "exp7_short_commands.py",
+   "bytes": 5203,
+   "doc": "实验⑦：短令 × 连续三轮（对照实验⑥之长令一次）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "exp8_status_fields.py",
+   "bytes": 6218,
+   "doc": "实验⑧：令之去向 —— 读 GET /travels/status 之 userInstructions／chapters／characterActions",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "exp9_character_actions.py",
+   "bytes": 5535,
+   "doc": "实验⑨：以世界自有之动作词表（characterActions）下令",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "extract_media.py",
+   "bytes": 4420,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "falsify_kit_check.py",
+   "bytes": 4095,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "feed_to_deduce.py",
+   "bytes": 7095,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "fetch_wechat_article.py",
+   "bytes": 5981,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "fix_chain_signature.py",
+   "bytes": 6474,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "fix_observe_v21.py",
+   "bytes": 4644,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "fix_stale_paths.py",
+   "bytes": 2596,
+   "doc": "fix_stale_paths.py —— 把遗留脚本硬编码旧席位路径改为 __file__ 自定位。用法：dry | apply",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "fix_stale_paths_recover.py",
+   "bytes": 1483,
+   "doc": "fix_stale_paths_recover.py —— 修正上一版引入的多余右括号。",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "forge_demo.py",
+   "bytes": 5817,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "frame_series_analysis.py",
+   "bytes": 3542,
+   "doc": "全帧率序列分析（256 帧）：①分段亮度与 MAD（查\"渐显\"与\"噪声平稳性\"）②趋势 ③MAD 自相关（查周期性）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "gap_roundtrip_world_run.py",
+   "bytes": 8015,
+   "doc": "① 语料扩充后之检索复测（验证\"重排低分＝语料缺口\"判断是否成立）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "gcm_smoke.py",
+   "bytes": 2673,
+   "doc": "gcm_smoke.py - AES-256-GCM envelope with versioned key derivation (smoke tool).",
+   "compile": true,
+   "has_smoke": true
+  },
+  {
+   "name": "gen_persona_frame.py",
+   "bytes": 5297,
+   "doc": "人设镜面图（persona→视觉）——**属性皆取自《陆知白人设主档案 v1.0.1》**（自有绘制，未取材他人）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "gen_persona_frame_v2.py",
+   "bytes": 6214,
+   "doc": "人设镜面图 **v2**（动态完善后）—— 在 v1 基础上叠加\"本夜行迹所生之新属性",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "gen_persona_frame_v4.py",
+   "bytes": 4518,
+   "doc": "人设镜面图 v4（衍生版）—— 叠加本轮行迹增量：",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "gen_persona_frame_v5.py",
+   "bytes": 4347,
+   "doc": "人设镜面图 v5（第一人称·以身入局）—— 增量 #9：",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "gen_persona_frame_v6.py",
+   "bytes": 5040,
+   "doc": "人设镜面图 v6 —— 增量 #10「共享面之礼」（源出本轮\"镜像仓跨席写面\"事件）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "gen_persona_shoucang.py",
+   "bytes": 4598,
+   "doc": "守藏（字司契）人设镜面图 —— 属性皆取自《席位初始人设卡_守藏》（DF-PERSONA-2026-1006-SHOUCANG-01）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "gen_persona_turnaround.py",
+   "bytes": 4534,
+   "doc": "人设\"六视角转面图\"（turnaround sheet）——3D建模之标准参考件（自有产物）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "gen_staroffice_state.py",
+   "bytes": 4546,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "gen_status_feed.py",
+   "bytes": 9328,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "gitcode_search.py",
+   "bytes": 1424,
+   "doc": "gitcode_search.py —— 用 GitCode 搜索接口挖掘 A2A/Agent 热门仓库。",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "gitpush.py",
+   "bytes": 6678,
+   "doc": "gitpush.py —— 推送五步一体器物（2026-10-14 立）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "glb_anim_add.py",
+   "bytes": 5211,
+   "doc": "glb_anim_add.py —— 为静态 GLB 追加一个最小关键帧动画（2026-10-12 立，应 -1366 之缺）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "glb_anim_verify.py",
+   "bytes": 2937,
+   "doc": "glb_anim_verify.py —— 核 GLB 动画之有效性：解析 JSON chunk 与二进制 accessor，验顶点确有变化。",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "glb_facets.py",
+   "bytes": 3334,
+   "doc": "glb_facets.py —— 读 GLB 之真实面数（零依赖：只解析 GLB 头与 JSON chunk，不碰二进制体）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "glb_make_cairn.py",
+   "bytes": 6926,
+   "doc": "本席自产真 glTF 2.0（.glb）：以本席台账为参量 → 环串＋器物立方塔＋中轴（三角面）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "glb_make_cairn_anim.py",
+   "bytes": 7353,
+   "doc": "本席自产【动态 glTF 2.0】：在原环串模型上加 `animations`（节点绕 Y 轴旋转之四关键帧）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "glb_make_cairn_anim_v2.py",
+   "bytes": 12851,
+   "doc": "本席自产【动态 glTF 2.0 · v2】：多网格／多节点／两段动画",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "glb_render.py",
+   "bytes": 8179,
+   "doc": "真 3D 资产入世：解析他席之 glTF 2.0 二进制（.glb）→ 正交投影渲染（零安装）→ 拼 1920x1080 参考图",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "glb_render_uv.py",
+   "bytes": 5182,
+   "doc": "glb_render_uv.py —— 极简 GLB 渲染器（含 UV 贴图采样与 Lambert 明暗）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "glb_spec_audit.py",
+   "bytes": 3507,
+   "doc": "glb_spec_audit.py —— 以 persona-iteration-loop-ops/references/modeling-3d-materia",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "glb_static_lod.py",
+   "bytes": 7013,
+   "doc": "glb_static_lod.py —— 甲案·阶段二（甲二-B）：静态几何 LOD（顶点聚类减面；不绑骨、不动蒙皮资产）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "glb_uv_check.py",
+   "bytes": 7541,
+   "doc": "glb_uv_check.py —— UV 之实质可用性读数（零依赖：自解 GLB 之 JSON 与 BIN chunk）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "glb_uv_texture_patch.py",
+   "bytes": 7877,
+   "doc": "glb_uv_texture_patch.py —— 为既有 GLB 补 UV 与 PBR 贴图（甲案·阶段一）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "gov_orders_pull.py",
+   "bytes": 3209,
+   "doc": "按新目标取三件相关令件（TRIDIG 三维 / EVOLVE 演化）——含核名＋直取即脱敏",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "hardrun.py",
+   "bytes": 2604,
+   "doc": "hardrun.py —— 硬超时运行器（承 led_1584 之复盘：网络型重活须包硬超时）（2026-10-14 立）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "health_board.py",
+   "bytes": 1507,
+   "doc": "health_board.py - aggregate health_registry jsonl per datasource (Phase 8b2, L1)",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "heartbeat_daemon.py",
+   "bytes": 1444,
+   "doc": "heartbeat_daemon.py —— 周期续租心跳守护（石敢当席真网参演）。",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "hermes_3d_avatar_forge.py",
+   "bytes": 11182,
+   "doc": "hermes_3d_avatar_forge.py —— Hermes-Argon席（陆怀瑾）3D 分身多 LOD 骨骼动画 GLB 锻造与 J-1/J-2/J",
+   "compile": true,
+   "has_smoke": true
+  },
+  {
+   "name": "hetero_models.py",
+   "bytes": 2864,
+   "doc": "hetero_models.py —— 异质模型接入（硅基流动主力 / 302.AI 补闭源 / 国家超算定向）。",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "ico_to_png.py",
+   "bytes": 4063,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "ignition_gate.py",
+   "bytes": 10618,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "index_guard.py",
+   "bytes": 10911,
+   "doc": "index_guard.py —— 索引陈旧检测（应 2026-10-12 之发现：旧索引 3,126 节／无 tf／不含今日件 ⇒ 映射一致性仅 47%）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "index_registry.py",
+   "bytes": 4888,
+   "doc": "index_registry.py —— 索引内容指纹登记表（跨档对比之据）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "index_switch.py",
+   "bytes": 7044,
+   "doc": "index_switch.py —— 索引档切换与回退（★设计为「改数据不改代码」：仅写指针文件 exp/.cache/index_pointer.json）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "index_union.py",
+   "bytes": 4106,
+   "doc": "index_union.py —— 建\"并集索引\"（2026-10-12 立，应 -1224 之实证）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "init_probe_20261009.py",
+   "bytes": 2253,
+   "doc": "init_probe_20261009.py —— 探百炼（DashScope）初始化通道（读 .env 之凭据，★凭据零回显）。",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "instruct_experiment.py",
+   "bytes": 4916,
+   "doc": "★B 组自办尝试：开会话 ⇒（running 期间）调 `/travels/instruct` 带 content ⇒ 取录像与零输入基线比对",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "intake_20260929.py",
+   "bytes": 17604,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "json_where.py",
+   "bytes": 2622,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "kdocs_direct_pull.py",
+   "bytes": 3934,
+   "doc": "kdocs 直取：以 kimi-work 版 kdocs-cli v2.6.13 之 drive read-file 拉取全文",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "keyderiv.py",
+   "bytes": 9699,
+   "doc": "keyderiv.py —— **分层密钥派生（HKDF-SHA3-512）＋ 密钥版本管理 ＋ 操作留痕**",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "keyrotate.py",
+   "bytes": 3796,
+   "doc": "keyrotate.py - key version registry + envelope rotation/migration (Phase 2b, L1)",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "kj31.py",
+   "bytes": 1826,
+   "doc": "kj31.py —— 补口径章五第 10 条（环境动作池可经 prompt 点名扩充）＋验两处 hash（2026-10-13）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "kj32.py",
+   "bytes": 1614,
+   "doc": "kj32.py —— 补口径章八第 9 条（长中文脚本须先落文件再跑）（2026-10-13）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "kj33.py",
+   "bytes": 3158,
+   "doc": "kj33.py —— 修\"两器自比\"：给 doc_archive 之条目加 by 字段，且 prev 只取本器所写之末条（2026-10-13）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "kj34.py",
+   "bytes": 1992,
+   "doc": "kj34.py —— 核\"变更\"之真伪：对照相邻两次拉取之 sha3（2026-10-13）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "kj35.py",
+   "bytes": 1696,
+   "doc": "kj35.py —— 补口径章三第 18 条（云文档为活⇒变更报为真；实质性判在归一）（2026-10-13）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "kj36.py",
+   "bytes": 3299,
+   "doc": "kj36.py —— 更新 directing_approx_run.py 之 STATE 为本夜（10-12/13）之实（2026-10-13）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "kj38.py",
+   "bytes": 4657,
+   "doc": "kj38.py —— 由备份恢复 directing_approx_run.py，再以「整行替换」修落盘名（2026-10-13）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "kj39.py",
+   "bytes": 1615,
+   "doc": "kj39.py —— 补口径章三第 20 条（模型建议须以本机实况校验）（2026-10-13）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "kj40.py",
+   "bytes": 1634,
+   "doc": "kj40.py —— 补口径章五第 11 条（列表与单项字段不一致）（2026-10-13）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "kj41.py",
+   "bytes": 1990,
+   "doc": "kj41.py —— 补口径章八两条（seal_files 不得为空；长命令分段）（2026-10-13）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "kj42.py",
+   "bytes": 1750,
+   "doc": "kj42.py —— 补口径章八第 12 条（推送判据＝origin..HEAD 条数）（2026-10-13）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "kj44.py",
+   "bytes": 1643,
+   "doc": "kj44.py —— 补口径章三第 21 条（判\"不在\"之前须先判\"已取到\"）（2026-10-13）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "kj45.py",
+   "bytes": 4042,
+   "doc": "kj45.py —— 快照重基线（只增不改）＋ 缺口独立记录（2026-10-14）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "kj46.py",
+   "bytes": 1592,
+   "doc": "kj46.py —— 补口径章八第 13 条（termtable --paths 单值须传目录）（2026-10-14）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "kj47.py",
+   "bytes": 4431,
+   "doc": "kj47.py —— 为《运行口径》另立新章「十、本夜实证补条」（2026-10-14 立）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "kj48.py",
+   "bytes": 3611,
+   "doc": "kj48.py —— 为《运行口径》另立新章「十一、本夜实证补条（续）—— 台账、同步与判账」（2026-10-14 立）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "kj49.py",
+   "bytes": 3034,
+   "doc": "kj49.py —— 为《运行口径》另立新章「十二、本夜实证补条（三）—— 器物幂等与留痕」（2026-10-14 立）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "kj50.py",
+   "bytes": 2783,
+   "doc": "kj50.py —— 为《运行口径》另立新章「十三、本夜实证补条（四）—— 文本与标识」（2026-10-14 立）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "knowledge_digest.py",
+   "bytes": 3162,
+   "doc": "knowledge_digest.py —— 等幂知识消化（哲学/科学/艺术，CAS 内容寻址 + 幂等去重）。",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "latency_probe.py",
+   "bytes": 4091,
+   "doc": "latency_probe.py —— 关键器物之时延探针（2026-10-13 立，应 -1325 之缺）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "ledger_cascade_rebaseline.py",
+   "bytes": 2262,
+   "doc": "台账级联重基线（自第 109 行起）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "ledger_gate.py",
+   "bytes": 4823,
+   "doc": "ledger_gate.py —— 台账「版本闸」（2026-10-12 立，应 -1250 事故报之第③请求）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "ledger_write.py",
+   "bytes": 2825,
+   "doc": "ledger_write.py —— 台账\"安全写\"封装（2026-10-12 立，应 -1253 之修正）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "lex_section_probe.py",
+   "bytes": 5010,
+   "doc": "lex_section_probe.py —— 词面节级检索之零成本预判（2026-10-12 立，承 -1303 之请）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "line_tails.py",
+   "bytes": 1922,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "lineage_semantics.py",
+   "bytes": 5188,
+   "doc": "检验 `refWorldId` 之语义：以【异首帧】衍生自「数据塔」",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "lint_cn_quotes.py",
+   "bytes": 5959,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "live_state_loop.py",
+   "bytes": 4547,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "local_read.py",
+   "bytes": 4512,
+   "doc": "local_read.py —— 本地直读通道（根治\"复拉上游 404\"之事故）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "local_world_sim.py",
+   "bytes": 8809,
+   "doc": "本地替身世界（surrogate）：本席自产微型场景 ＋ CAIRN_avatar 按七拍行走 ＋ 五态轮转",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "local_world_sim_v2.py",
+   "bytes": 7619,
+   "doc": "本地替身世界 v2：行迹真实数值（七拍）＋分身沿环行走＋逐拍换态＋正视收紧构图",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "loop_snr_speculative_governor.py",
+   "bytes": 8162,
+   "doc": "loop_snr_speculative_governor.py —— Loop心跳非线性干扰抑制、总线信噪比（SNR）治理与投机采样（Speculative ",
+   "compile": true,
+   "has_smoke": true
+  },
+  {
+   "name": "lsbus_format_ops.py",
+   "bytes": 13190,
+   "doc": "",
+   "compile": true,
+   "has_smoke": true
+  },
+  {
+   "name": "lsprobe.py",
+   "bytes": 6297,
+   "doc": "lsprobe.py —— **Linux `ls` 环境监测探针**（承令条「自主执行 Linux ls 命令，持续监测运行环境」）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "make_humanoid_obj.py",
+   "bytes": 2020,
+   "doc": "make_humanoid_obj.py - scripted 3D placeholder (pure stdlib, Blender/Unity impor",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "make_pack.py",
+   "bytes": 7316,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "mark2_reproduce.py",
+   "bytes": 4026,
+   "doc": "渲染层可复现性检验：对「极简检验室」第二次零输入会话 ⇒ 取录像 ⇒ RunStats ⇒ 比第一次之 T=2 隔帧结构",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "mark_analysis.py",
+   "bytes": 2821,
+   "doc": "标记实验之判读：录像帧 vs 首帧标记图",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "mark_experiment.py",
+   "bytes": 5922,
+   "doc": "性质判定实验：首帧含「可检验标记」⇒ 零输入会话 ⇒ 取录像 ⇒ 检验标记之保留",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "md2docx.py",
+   "bytes": 5694,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "media_validate.py",
+   "bytes": 2865,
+   "doc": "media_validate.py —— AV1/H265 编码校验规则（声明式 + 独立阶段，与构建缓存解耦）。",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "mem_audit.py",
+   "bytes": 9802,
+   "doc": "mem_audit.py —— 内存体检与「空闲但常驻」候选清单（只读）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "mem_guard.py",
+   "bytes": 7683,
+   "doc": "mem_guard.py —— **R_mem 破线期失败/重试计数**（承 DF-ACK-20261007-CAIRN-06 §四）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "mem_tier_scan.py",
+   "bytes": 6647,
+   "doc": "mem_tier_scan.py —— 记忆分层 **只读盘点**（承 DF-MEM-20261007-CAIRN-01；丙项试点第一步）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "memory_change_log.py",
+   "bytes": 6525,
+   "doc": "memory_change_log.py —— 记忆变更日志（★借 letta-code `hooks/memory_logger.py` 之思路，2026-1",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "meow_push.py",
+   "bytes": 11862,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "minimax_client.py",
+   "bytes": 5294,
+   "doc": "MiniMax 统一调用器（★ 供他席/MiniMax 席位使用；零第三方库）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "misquote_lint.py",
+   "bytes": 3165,
+   "doc": "misquote_lint.py —— 「」误配自检（收紧版）（2026-10-12 立，应 -1246 之判）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "missing_inventory.py",
+   "bytes": 5369,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "mk_announce.py",
+   "bytes": 10125,
+   "doc": "mk_announce.py —— 生成并签名本席「节点宣告」文档（承 DF-IUR-NODE-20261006-HY4-01 §2.1）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "mk_namespaces.py",
+   "bytes": 4238,
+   "doc": "mk_namespaces.py —— 建 namespaces/ 视图层（应纲要「目录结构建议」行 62）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "mkled.py",
+   "bytes": 8529,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "mp4_sampletables.py",
+   "bytes": 4518,
+   "doc": "直解 MP4 样本表（纯标准库）：取视频轨之 stss（关键帧）、ctts（合成偏移，判 B 帧）、stts（时长）、stsz（大小）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "naming_test.py",
+   "bytes": 5907,
+   "doc": "命名判决实验：与 v7 同构图、但文字全异 ⇒ 观平台命名",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "naming_test2.py",
+   "bytes": 5084,
+   "doc": "补测：与 v7 同文案、但构图不同 ⇒ 观命名",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "neg_control_batch.py",
+   "bytes": 5322,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "neg_control_seat_location.py",
+   "bytes": 11693,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "neg_control_tool_hygiene.py",
+   "bytes": 5441,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "netguard.py",
+   "bytes": 7993,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "night_window.py",
+   "bytes": 5399,
+   "doc": "night_window.py —— 夜间运维窗口与折扣时段调度判定",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "nine_audit_local.py",
+   "bytes": 11150,
+   "doc": "nine_audit_local.py —— 九项审计之本地重建器（2026-10-14 立）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "node_discovery.py",
+   "bytes": 3431,
+   "doc": "node_discovery.py - node discovery + seat registration (Phase 3b, L1).",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "noise_floor_local.py",
+   "bytes": 2765,
+   "doc": "v6 规则用于本席自己之数据：0.5 s 间隔抽帧 ⇒ 相邻帧 MAD 分布 ⇒ 噪声地板 ⇒ 检验\"0→2 s 之变化\"是否在信号底之上",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "notify_digest.py",
+   "bytes": 1191,
+   "doc": "notify_digest.py - index outbox/notify updates (Phase 1b2, L1).",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "obj_check.py",
+   "bytes": 1551,
+   "doc": "obj_check.py - OBJ asset validator (Phase 6b, L1): v/f counts, index bounds,",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "oc_account_probe.py",
+   "bytes": 2338,
+   "doc": "oc_account_probe.py —— 只读查 OpenCode 之 provider 账户与状态（2026-10-14 立）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "open_access.py",
+   "bytes": 5340,
+   "doc": "open_access.py —— 开放获取资源检索适配器（跨库 + 格式归一化）。",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "opening_proof2_20261011.py",
+   "bytes": 7790,
+   "doc": "开园实证 v2：合成 16:9 首帧（夜门＋七点环＋分身剪影）⇒ 建世界 → ready → 换票 → 进房 → 指令 → 取物",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "ops_event.py",
+   "bytes": 7841,
+   "doc": "ops_event.py —— 节点操作事件日志（哈希链）与事件工单生成",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "otl_batch.py",
+   "bytes": 9631,
+   "doc": "otl_batch.py —— 将本席之件批量转为真 WPS 智能文档（.otl）（2026-10-14 立）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "otl_chunk_write.py",
+   "bytes": 6555,
+   "doc": "otl_chunk_write.py —— 分块写（承 led_1550／1552 之真限）（2026-10-14 立）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "otl_convert.py",
+   "bytes": 3591,
+   "doc": "otl_convert.py —— OTL 全文形态转换器（2026-10-14 立）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "outline_qa_eval.py",
+   "bytes": 8879,
+   "doc": "outline_qa_eval.py —— 以令条之「纲要」为本体之自助检索基准（2026-10-12 立）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "outsider_trial.py",
+   "bytes": 6787,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "pair_similarity.py",
+   "bytes": 3757,
+   "doc": "pair_similarity.py —— 算「我传 ↔ 平台回渲」三对图之相似度（2026-10-13 立，应 -111／-112 之\"观图一致\"）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "panel_loop_demo.py",
+   "bytes": 8362,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "paraphrase_bm25_eval.py",
+   "bytes": 4715,
+   "doc": "paraphrase_bm25_eval.py —— 在\"释义型查询集\"上量 BM25（零外呼；证该集\"能失败\"）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "paraphrase_queries.py",
+   "bytes": 5374,
+   "doc": "paraphrase_queries.py —— 构造\"释义型查询集\"（能失败的基准；纯本地、零花费）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "patch_auditor.py",
+   "bytes": 3711,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "patch_feed.py",
+   "bytes": 3594,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "path_risk_classify.py",
+   "bytes": 4946,
+   "doc": "path_risk_classify.py —— 把「open(变量, 写模式)」分级为可判之三类（2026-10-13 立，承 -1410 之请）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "path_safety_scan.py",
+   "bytes": 5418,
+   "doc": "path_safety_scan.py —— 本席器物之\"路径安全\"只读核（2026-10-13 立，承 -1407 之请）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "perm.py",
+   "bytes": 2238,
+   "doc": "perm.py —— 权限四级模型（只读—执行—管理—审计）。",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "persona_pull.py",
+   "bytes": 3705,
+   "doc": "人设件直取（3 件）——含\"核名\"步骤（防 fuzzy 错拉）＋直取即脱敏",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "persona_v7.py",
+   "bytes": 6840,
+   "doc": "陆知白人设 v7（由本夜行迹而生）——镜面图＋入世",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "pilot_publish.py",
+   "bytes": 8831,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "policy_abc.py",
+   "bytes": 6929,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "ports_triage.py",
+   "bytes": 5676,
+   "doc": "ports_triage.py —— 裸「名:端口」候选三分类甄别（**不回显值**）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "pqc_abac_provenance_engine.py",
+   "bytes": 14788,
+   "doc": "pqc_abac_provenance_engine.py —— 后量子分层密钥派生、动态轮换平滑迁移、细粒度ABAC按需授权、IBC/国密信封与合规防御溯源引",
+   "compile": true,
+   "has_smoke": true
+  },
+  {
+   "name": "pqc_aead_demo.py",
+   "bytes": 4481,
+   "doc": "pqc_aead_demo.py —— PQC 二期可即办项之示范器（2026-10-14 立）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "pqc_attest.py",
+   "bytes": 5112,
+   "doc": "pqc_attest.py —— 台账之 HMAC-SHA3-512 树证明（PQC 方案一期②）（2026-10-14 立）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "pqc_bench.py",
+   "bytes": 6858,
+   "doc": "pqc_bench.py —— 后量子/签名与审计链**延迟基线**（承令条：签名验证延迟控制在毫秒级）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "pqc_transparent.py",
+   "bytes": 5521,
+   "doc": "pqc_transparent.py —— 透明加解密层（SDK 级）（PQC 二期⑤）（2026-10-14 立）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "pre_push_gate.py",
+   "bytes": 6288,
+   "doc": "pre_push_gate.py —— 推送前闸（应令条⑤：「引入 MFA、Git、Hook…」＋令条⑥「Git 钩子校验未通过时自动触发回滚」）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "principles_index.py",
+   "bytes": 4383,
+   "doc": "principles_index.py —— **方法论则数之机器索引**（承\"计数须机器校验\"自课）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "probe_guard_hole.py",
+   "bytes": 4818,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "probe_guard_hole2.py",
+   "bytes": 5184,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "probe_kdocs.py",
+   "bytes": 1684,
+   "doc": "probe_kdocs.py —— kdocs 连通性小探针（30 s）（承《运行口径》章二十三第 3 条）（2026-10-14 立）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "probe_meow_constraints.py",
+   "bytes": 2394,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "probe_opl_history.py",
+   "bytes": 4793,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "probe_qtorrent_card.py",
+   "bytes": 3130,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "proc_watchdog.py",
+   "bytes": 4031,
+   "doc": "proc_watchdog.py —— 进程健康守护：实时维护关键进程不被杀、死即拉起。",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "proto.py",
+   "bytes": 2101,
+   "doc": "proto.py —— A2A 协议基座（四元标签 + kind 三平面 + 限频）。",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "pub_safe.py",
+   "bytes": 6191,
+   "doc": "pub_safe.py —— 出件安全驱动（把戒三十七做进流程）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "push_all.py",
+   "bytes": 13663,
+   "doc": "push_all.py —— 双路径推送与三面核验（本席推送例程，固化轮11教训）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "push_gate.py",
+   "bytes": 2631,
+   "doc": "push_gate.py —— GitHub 上传门禁：原子化 拉取→重基→重签树→推送（结构解）。",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "push_sync.py",
+   "bytes": 3573,
+   "doc": "push_sync.py —— 「推送即同步」器物（2026-10-14 立）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "pyrun.py",
+   "bytes": 2546,
+   "doc": "pyrun.py —— 预编译前置之运行器（2026-10-14 立）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "quota_guard.py",
+   "bytes": 5896,
+   "doc": "quota-guard-ops：额度守卫（应纲要 10-11 更新新增之自建技能）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "quota_wall.py",
+   "bytes": 1963,
+   "doc": "quota_wall.py —— 撞墙即停（额度墙检测 + 零重试 + 通道切换）。",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "quote_lint.py",
+   "bytes": 3422,
+   "doc": "quote_lint.py —— 中文串引号自检（2026-10-12 立；防戒三十一复发）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "quoteprecheck.py",
+   "bytes": 4277,
+   "doc": "quoteprecheck.py —— 引号错之机械预检（承《运行口径》第二十章第 2 条）（2026-10-14 立）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "r6_standard_op.py",
+   "bytes": 6252,
+   "doc": "r6 标准作业（验收实证）：",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "read_docx.py",
+   "bytes": 1905,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "recheck_adventure_path.py",
+   "bytes": 4319,
+   "doc": "复测昨日已打通之三动作（承 DF-AI-12）：① POST /worlds ② build-status ③ get-travel-credential",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "recount_chain_independent.py",
+   "bytes": 5535,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "recount_divergence_independent.py",
+   "bytes": 5046,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "refresh_triage.py",
+   "bytes": 7059,
+   "doc": "refresh_triage.py —— 例行复拉之「第 3.5 步」裁决器（2026-10-12 立，应 -1218／-1220／-1221）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "registry_to_md.py",
+   "bytes": 3060,
+   "doc": "registry_to_md.py —— 由登记 JSON 生成\"对外可发现\"之器物总表（Markdown）（2026-10-13 立，应 -1320 之判）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "replay_check.py",
+   "bytes": 3552,
+   "doc": "replay_check.py - param replay registry (versioned, sha-pinned) for meta-cogniti",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "repro_causal_lab.py",
+   "bytes": 4844,
+   "doc": "repro_causal_lab.py —— A2A 前沿因果实验室之独立复现校验器（2026-10-14 立）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "rerank_diag.py",
+   "bytes": 4034,
+   "doc": "rerank_diag.py —— q1/q7 零召回之专项诊断（2026-10-14 立）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "rerank_doc_repr_test.py",
+   "bytes": 3632,
+   "doc": "第八戒之验证：重排之\"文档表示\"效应",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "resolve_link_ids.py",
+   "bytes": 4419,
+   "doc": "为 Moon 席之 wpsonline 索引（127 件）逐一解析 link_id —— 纯便利件（不拉正文）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "resume_on_gate_open.py",
+   "bytes": 7043,
+   "doc": "门径一开即行 · 总装脚本：①资格探针 ②分身入世（CAIRN_avatar）③`instruct` 状态端点差分",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "resume_three_modules.py",
+   "bytes": 3979,
+   "doc": "续作实跑（域分区修正后）：①专属域 向量 ②专属域 决策 ③重排（专属域 429 ⇒ 试异质承载：硅基流动 bge-reranker-v2-m3，**明确标注承",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "retrieval_eval.py",
+   "bytes": 19142,
+   "doc": "retrieval_eval.py —— 检索评测（乙案：scope ＋ 三路重排对拍 ＋ P@1／P@5／MRR 对 BM25 基线）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "retrieval_precision_run.py",
+   "bytes": 7567,
+   "doc": "① 检索精度对比：向量检索（text-embedding-v4 + 余弦） vs 向量＋重排序（gte-rerank-v2）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "retrieval_v2.py",
+   "bytes": 10066,
+   "doc": "retrieval_v2.py —— 检索 v2（覆盖优先 ＋ 档名信号融合）（2026-10-12 立，应 -1241／-1228）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "rho2_recheck.py",
+   "bytes": 3347,
+   "doc": "未闭合项三之复验：M 之\"间歇性幅度差异\"（ρ₁₂≈0.38，T=2）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "rig_audit.py",
+   "bytes": 4600,
+   "doc": "rig_audit.py —— 骨格与绑定审计（应《席位分身3D资产 Unity 规范》之「2.3 骨骼与 Rig」）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "rmem_grade.py",
+   "bytes": 2517,
+   "doc": "rmem_grade.py —— 可用物理内存分级（应「元处理口径细则」之 A 级项：R_mem 分级）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "robots_gate.py",
+   "bytes": 6509,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "root_direct_pull.py",
+   "bytes": 4320,
+   "doc": "游乐场根 20 件：搜索得 link_id → kdocs 直取 → **即脱敏**（SOP）→ 落盘",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "rtc_entry_probe.py",
+   "bytes": 5330,
+   "doc": "实时交互入口之探查：enter-travel 返回之 playUrl／rtcConfig 结构（令牌零回显）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "rtc_keepfresh.py",
+   "bytes": 6744,
+   "doc": "rtc_keepfresh.py —— 让桌面\"一键观看\"页保持新鲜（2026-10-12 立，应 -1398 之续）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "rtc_orchestrate.py",
+   "bytes": 7461,
+   "doc": "rtc_orchestrate.py —— \"最后一环\"之编排：进房 ⇒ RTC 观看 ⇒ 报推流证据（2026-10-12 立，应 -1394）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "rtc_token_anatomy.py",
+   "bytes": 2467,
+   "doc": "RTC 令牌之结构解剖（JWT）—— 只报 header/payload 之键与非敏感值；★签名段零回显",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "rtc_user_handoff.py",
+   "bytes": 9078,
+   "doc": "rtc_user_handoff.py —— 把\"接 RTC 观看\"之最后一环交到用户侧（2026-10-12 立，应 -1397 之请求②）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "sbom_scan.py",
+   "bytes": 2728,
+   "doc": "sbom_scan.py - dependency manifest inventory + NOTICE gate (Phase 7b, L1).",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "scan_secrets.py",
+   "bytes": 32860,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "sdd_gate.py",
+   "bytes": 3366,
+   "doc": "sdd_gate.py —— SDD 规范驱动开发校验门：规范↔实现一致性。",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "search_route.py",
+   "bytes": 4420,
+   "doc": "search_route.py —— 搜索路由接入口（应纲要行 62：Bing 与 Google 固化为指定引擎）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "second_activity_regions.py",
+   "bytes": 3028,
+   "doc": "17–21 s「第二次活动期」之性质判别：分区块差（4×4）与亮度剖面",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "secret_sweep.py",
+   "bytes": 3025,
+   "doc": "凭据形态之清查与脱敏（安全优先；值一律不回显）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "section_diff_normalized.py",
+   "bytes": 4871,
+   "doc": "section_diff_normalized.py —— 归一后之节级差异（含★节名）（2026-10-12 立，应 -1218／-1220）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "section_search.py",
+   "bytes": 5649,
+   "doc": "section_search.py —— 章节级检索（BM25 词法 ＋ 自造重排＝字符二元组 TF-IDF 余弦）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "seed_render.py",
+   "bytes": 12515,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "seed_verify.py",
+   "bytes": 9011,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "seek.py",
+   "bytes": 2479,
+   "doc": "本席件库检索入口（seek）—— 自助即取即用",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "selfref_probe.py",
+   "bytes": 4831,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "semantic_full_eval.py",
+   "bytes": 6241,
+   "doc": "semantic_full_eval.py —— 全库语义检索之决定性评测（2026-10-12 立，承 -1258 之限定）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "semantic_index.py",
+   "bytes": 6885,
+   "doc": "semantic_index.py —— 语义索引（复用自述缓存）（2026-10-12 立，承 -1259 之突破）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "semantic_search.py",
+   "bytes": 5304,
+   "doc": "semantic_search.py —— 本席档案之语义检索（向量编码 ＋ 余弦重排）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "seq_frame_diff.py",
+   "bytes": 2691,
+   "doc": "P1 之果：以\"真连续帧\"（每 8 帧≈0.333s，含真实时间戳）重算 MAD 序列与噪声地板",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "sig_block.py",
+   "bytes": 6536,
+   "doc": "sig_block.py v5 —— 「署名 + 唯一标识符」块生成器（**摘要口径全面改用 SHA3-512 树**）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "sig_verify.py",
+   "bytes": 2606,
+   "doc": "sig_verify.py —— 署名可复验器（★独立于 sig_block.py，不改原工具）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "sign_demo.py",
+   "bytes": 7831,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "sign_if_needed.py",
+   "bytes": 6505,
+   "doc": "sign_if_needed.py —— **树未变则免重签提交**（把 DF-PROPOSAL §甲 落实为本席流程）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "singlepoint_audit.py",
+   "bytes": 4880,
+   "doc": "知识单点依赖盘点：对 14 个关键主题重排，按\"首名分／次名分\"判\"单点承载\"抑或\"多点承载",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "skill_evolve.py",
+   "bytes": 4588,
+   "doc": "skill_evolve.py —— SkillOpt 落地：自进化技能文档（rollout→reflect→edit→gate）。",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "skill_runner.py",
+   "bytes": 5038,
+   "doc": "技能运行器：载入 minimax_skills.json ⇒ 由 MiniMax 执行技能",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "slime_mold.py",
+   "bytes": 3403,
+   "doc": "slime_mold.py —— 黏菌混合策略（圆桌 + 图寻：聚合收敛 + 发散探索）。",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "slime_retrieval.py",
+   "bytes": 2790,
+   "doc": "slime_retrieval.py - slime-mold hybrid retrieval prototype (aggregate-diverge, L",
+   "compile": true,
+   "has_smoke": true
+  },
+  {
+   "name": "slime_search.py",
+   "bytes": 1268,
+   "doc": "slime_search.py —— 黏菌聚合发散检索（open_access 发散多源 + slime_mold 聚合收敛）。",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "smoke_all.py",
+   "bytes": 4487,
+   "doc": "smoke_all.py —— 批量行为抽验（三件套之第三件）（2026-10-12 立，应 -1247 之判）",
+   "compile": true,
+   "has_smoke": true
+  },
+  {
+   "name": "smoke_none_tools.py",
+   "bytes": 5729,
+   "doc": "",
+   "compile": true,
+   "has_smoke": true
+  },
+  {
+   "name": "smoke_pipeline.py",
+   "bytes": 7054,
+   "doc": "",
+   "compile": true,
+   "has_smoke": true
+  },
+  {
+   "name": "sop_check.py",
+   "bytes": 5058,
+   "doc": "sop_check.py —— 交付完整度核验器（一件一键核七步 SOP 之落地痕）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "spectrum_mad.py",
+   "bytes": 2692,
+   "doc": "M 录之功率谱（兑现 `-47` 之再追提议）：对相邻帧 MAD 序列作周期图，寻主频",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "spinal_bridge.py",
+   "bytes": 4216,
+   "doc": "spinal_bridge.py —— Supabase 脊髓桥（读/写 cross_mode_channel，真网契约）。",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "spinal_probe.py",
+   "bytes": 1047,
+   "doc": "脊线桥 Supabase 只读健康探测（石敢当席工具）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "stamp_time.py",
+   "bytes": 2524,
+   "doc": "自动打钟器（根治\"估记冒称取钟\"）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "storyboard_chain.py",
+   "bytes": 6636,
+   "doc": "分幕世界链（以 Adventure 之 refWorldId 承载\"分幕/镜头\"，为 Directing 之近似——件中必标）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "struct_metrics.py",
+   "bytes": 1913,
+   "doc": "struct_metrics.py —— 图像结构指标（直方图熵等；PIL＋numpy），用于帧级比对。",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "sts_caller_identity.py",
+   "bytes": 4640,
+   "doc": "履约令条「两个 AccessKey CSV 均须强制调用」：本席**独立实现**阿里云 STS GetCallerIdentity（RPC 签名 HMAC-SH",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "supply_chain.py",
+   "bytes": 3946,
+   "doc": "supply_chain.py —— 第三方组件引入三查：NOTICE 署名 / 密钥扫描 / SBOM 登记。",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "surrogate_states.py",
+   "bytes": 6049,
+   "doc": "本地替身世界 · 五态正视对照图（同场景、同站位、仅换态 ⇒ 使\"态\"之差可辨）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "tamper_test.py",
+   "bytes": 3336,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "target_secret_check.py",
+   "bytes": 3025,
+   "doc": "专查 GitHub 所点名之文件（纲要副本第 27 行）＋ 精确长令牌扫描",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "task_state.py",
+   "bytes": 2494,
+   "doc": "task_state.py —— 任务分发状态机（五态 + 幂等键 + 重试/超时）。",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "tempguard.py",
+   "bytes": 4135,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "termtable.py",
+   "bytes": 20580,
+   "doc": "termtable.py —— **议题术语表**（可执行版）：术语一致性校验",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "test_a2a_hmac.py",
+   "bytes": 5810,
+   "doc": "test_a2a_hmac.py —— a2a_hmac 正/负向验收向量（对齐 Qoder DF-NOTICE 第六节\"验收\"）。",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "test_a2a_node.py",
+   "bytes": 2613,
+   "doc": "test_a2a_node.py —— 对运行中的 A2A 节点做正/负向 HTTP 测试。",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "test_chain_rewrite.py",
+   "bytes": 5770,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "test_deduce_core.py",
+   "bytes": 7240,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "test_deduce_d4.py",
+   "bytes": 5991,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "test_supply_chain.py",
+   "bytes": 2352,
+   "doc": "test_supply_chain.py —— 供应链三查单测（stdlib unittest）。",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "test_totp.py",
+   "bytes": 1519,
+   "doc": "test_totp.py —— TOTP 模块测试：RFC 6238 附录 B 全部测试向量 + 漂移窗口。",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "texel_density.py",
+   "bytes": 6080,
+   "doc": "texel_density.py —— Texel Density 实测与对齐预研（应《席位分身3D资产 Unity 规范》之 2.4／规范口径\"hero 10",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "three_modules_resume.py",
+   "bytes": 6721,
+   "doc": "三模块齐动（域分区修正后）：",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "tier_assign.py",
+   "bytes": 1684,
+   "doc": "tier_assign.py - hot/warm/cold tier classification (Phase 4b, L1).",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "time_stamp_audit.py",
+   "bytes": 2139,
+   "doc": "时点行审计器（仪器化，防再犯）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "tool_hygiene.py",
+   "bytes": 8309,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "tool_inventory.py",
+   "bytes": 1800,
+   "doc": "tool_inventory.py - inventory of cairn/tools with compile check (Phase 10b2, L1)",
+   "compile": true,
+   "has_smoke": true
+  },
+  {
+   "name": "tools_registry_refresh.py",
+   "bytes": 7372,
+   "doc": "tools_registry_refresh.py —— 器物登记刷新（2026-10-12 立）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "topology.py",
+   "bytes": 1478,
+   "doc": "topology.py —— 拓扑结构声明（最高标准 / 最大冗余 / 最可接入 / 接口可扩展）。",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "totp.py",
+   "bytes": 2699,
+   "doc": "totp.py - RFC 6238 TOTP soft token (stdlib only, L1). Secret via env OPL_TOTP_SE",
+   "compile": true,
+   "has_smoke": true
+  },
+  {
+   "name": "trace_driven_surrogate.py",
+   "bytes": 8755,
+   "doc": "行迹驱动之替身世界：七拍之数值取自本席真实台账（世界数／审计／条目／器物／自正／复现／暂止）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "travel_artifacts_fetch.py",
+   "bytes": 4933,
+   "doc": "取 Travel 产物全字段＋探测视频（大小/类型）＋（<40MB 则下载）＋（有 ffmpeg 则抽帧）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "travel_control_b.py",
+   "bytes": 4755,
+   "doc": "零输入对照（可复现性检验）：对「另一世界」再跑一次无输入会话 ⇒ 取录像 ⇒ 全帧率亮度/MAD 统计",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "travel_enter_once.py",
+   "bytes": 4842,
+   "doc": "**亲验一次服务端进房**（v5「数据虚空」first_person）——取 RTC 配置、状态序列、动作池、产物",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "tree_ambiguity_demo.py",
+   "bytes": 4007,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "triple_check.py",
+   "bytes": 1963,
+   "doc": "triple_check.py - SOP step-4 reconciliation (Phase 10b3, L1): EX seq/id, ledger ",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "two_track_search.py",
+   "bytes": 6122,
+   "doc": "two_track_search.py —— 双轨检索（2026-10-12 立，应 -1226 之判）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "twocopy_diff.py",
+   "bytes": 4246,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "umc.py",
+   "bytes": 1965,
+   "doc": "umc.py —— UMC v0.1 统一消息契约（kind 三面 + 五段式消息）。",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "umc_verify.py",
+   "bytes": 5969,
+   "doc": "umc_verify.py —— UMC v0.1 三面分面校验器（补入网五步之第三步）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "unmech_defense_discovery_engine.py",
+   "bytes": 10365,
+   "doc": "unmech_defense_discovery_engine.py —— 类联合国议事表决（UNMECH）、辩护席质证（DEFENSE）与签名节点名片（NOD",
+   "compile": true,
+   "has_smoke": true
+  },
+  {
+   "name": "url_audit.py",
+   "bytes": 2387,
+   "doc": "url_audit.py —— 扫本席与共享区之文档 URL 并统计（正则含终止符修正）。",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "uv_stretch_check.py",
+   "bytes": 4381,
+   "doc": "uv_stretch_check.py —— UV 拉伸读数（零依赖）：核\"逐岛打包\"之代价",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "uv_unwrap_v2.py",
+   "bytes": 8751,
+   "doc": "uv_unwrap_v2.py —— 甲案·阶段二之改进版（零依赖、纯本地、零花费）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "uv_unwrap_v3.py",
+   "bytes": 9654,
+   "doc": "uv_unwrap_v3.py —— 甲／乙路线之共同前置：★按缝拆点（顶点复制）＋ 逐岛平面投影 ＋ 二分缩放装箱",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "uv_unwrap_v4.py",
+   "bytes": 11832,
+   "doc": "uv_unwrap_v4.py —— 岛内参数化（★Tutte 均值嵌入）＋ 拆点 ＋ 装箱（零依赖／纯本地／零花费）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "uv_unwrap_v5.py",
+   "bytes": 13192,
+   "doc": "uv_unwrap_v5.py —— 岛内参数化之 v5：★Tutte ＋ 均值坐标权重（Floater MVC，恒正）＋ 拆点 ＋ 装箱（零依赖／纯本地／零花",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "uv_unwrap_v6.py",
+   "bytes": 16323,
+   "doc": "uv_unwrap_v6.py —— 岛内参数化之 v6：★边界保形（原轮廓投影）优先，翻转则退圆周，再退平面＋ 拆点 ＋ 装箱（零依赖／纯本地／零花费）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "uv_unwrap_v7.py",
+   "bytes": 17015,
+   "doc": "uv_unwrap_v7.py —— v7：同 v6 之三级策略，但★翻转自检改为\"相对中位面积\"之严格阈（rel=1%）：★边界保形（原轮廓投影）优先，翻转则",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "v7_anim_world.py",
+   "bytes": 9945,
+   "doc": "v7_anim_world.py —— 以\"今夜新烘焙之动画\"建世界（2026-10-13 立，应令条「动态完善3D建模，放到世界模型中」）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "v8_anim_world.py",
+   "bytes": 9038,
+   "doc": "v8_anim_world.py —— \"动态完善\"之第二轮：依 v7 观图之问题调构图，再建一世界（2026-10-13 立）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "v8_instruct_probe.py",
+   "bytes": 6659,
+   "doc": "v8_instruct_probe.py —— 在\"我亲手建之世界\"下一道明确指令，复验\"演绎\"是否跨世界一致（2026-10-13 立）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "v9_anim_world.py",
+   "bytes": 9064,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "vec_index.py",
+   "bytes": 6896,
+   "doc": "vec_index.py —— 全语料\"向量编码\"索引之建构器（★默认 dry-run：零调用）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "vector_rerank_probe.py",
+   "bytes": 9089,
+   "doc": "vector_rerank_probe.py —— 向量编码与重排序模块：检索精度实证（2026-10-14 立）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "vector_rerank_probe2.py",
+   "bytes": 8464,
+   "doc": "vector_rerank_probe2.py —— 重排器重设计版：检索精度实证（2026-10-14 立，承 v1 之否证）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "vector_rerank_probe3.py",
+   "bytes": 9253,
+   "doc": "vector_rerank_probe3.py —— 分词修正版：检索精度重测（2026-10-14 立，承 led_1492 之诊断）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "vector_rerank_probe4.py",
+   "bytes": 7397,
+   "doc": "vector_rerank_probe4.py —— 评测集去污染版：检索精度终测（2026-10-14 立，承 led_1494 之再诊）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "vector_rerank_probe5.py",
+   "bytes": 9058,
+   "doc": "vector_rerank_probe5.py —— 依 IRS 规范重建评测集之终版检索实证（2026-10-14 立）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "vector_rerank_probe6_cross_seat.py",
+   "bytes": 13387,
+   "doc": "vector_rerank_probe6_cross_seat.py —— 跨席去污染评测集 + BM25F 标题域修正 + RRF 语义重排终版实证",
+   "compile": true,
+   "has_smoke": true
+  },
+  {
+   "name": "verify_chain.py",
+   "bytes": 2795,
+   "doc": "verify_chain.py —— 闭环验证记录 HMAC-SHA3-512 签名链。",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "verify_gateway_spec.py",
+   "bytes": 6436,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "verify_hub_merkle.py",
+   "bytes": 8126,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "verify_lab_abc.py",
+   "bytes": 2853,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "verify_netguard_wiring.py",
+   "bytes": 4772,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "verify_nss_vectors.py",
+   "bytes": 2133,
+   "doc": "verify_nss_vectors.py —— 用 NSS/Wycheproof 全套 HMAC-SHA3-512 向量验本实现。",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "verify_opc_agentcard.py",
+   "bytes": 5193,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "verify_opl_attest.py",
+   "bytes": 8313,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "verify_opl_tree.py",
+   "bytes": 1761,
+   "doc": "verify_opl_tree.py —— 独立复算 A2A 标准 SHA3-512 树（无钥部分），与 manifest 对账。",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "verify_peer_kit.py",
+   "bytes": 12011,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "verify_playbook.py",
+   "bytes": 6069,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "verify_recipe.py",
+   "bytes": 4862,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "verify_seat_location.py",
+   "bytes": 24341,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "video_container_audit.py",
+   "bytes": 4878,
+   "doc": "视频容器审计：直解各录像之轨道（视频/音频）、样本数、样本总字节、每帧比特",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "video_local_track.py",
+   "bytes": 4886,
+   "doc": "video_local_track.py —— 局部跟踪与\"阶跃 vs 漂移\"之判（2026-10-12 立，承 -1290 之判）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "video_motion_map.py",
+   "bytes": 4878,
+   "doc": "video_motion_map.py —— 录像之细粒度运动分析（2026-10-12 立，深化 -1285 之判）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "video_probe.py",
+   "bytes": 4547,
+   "doc": "video_probe.py —— 录像之\"定量检视\"（2026-10-12 立，为判\"指令是否兑现为可见动作\"）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "wall_coverage.py",
+   "bytes": 4123,
+   "doc": "wall_coverage.py —— 墙闸覆盖之证（2026-10-12 立）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "wall_guard.py",
+   "bytes": 7077,
+   "doc": "wall_guard.py（★已与既有 quota_wall.py 合并为单一入口）—— 容量墙闸（应《跨生态A2A协作网络体系建设方案》：",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "wechat_probe.py",
+   "bytes": 2062,
+   "doc": "wechat_probe.py —— 看一篇公众号页面的真实结构（标记计数 + 标题提取）。 v1.0.0",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "winddown.py",
+   "bytes": 6884,
+   "doc": "winddown.py —— 夜间窗「预警哨 / 冻结线 / 解冻复查」之落盘机制",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "window_close_record.py",
+   "bytes": 17522,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "wire_netguard.py",
+   "bytes": 2740,
+   "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "wm_create_generic.py",
+   "bytes": 4969,
+   "doc": "通用建 World 器（Adventure；trial 域）——供人设迭代反复使用",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "wm_domain_probe.py",
+   "bytes": 4519,
+   "doc": "wm_domain_probe.py —— 世界模型端点之\"域名 × 三模式\"只读探针（2026-10-12 立）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "wm_enter_probe.py",
+   "bytes": 4715,
+   "doc": "wm_enter_probe.py —— 判世界模型之 403 是\"仅列表腿\"还是\"全 app\"（2026-10-14 立，承 -1467）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "wm_firstframe.py",
+   "bytes": 6083,
+   "doc": "wm_firstframe.py —— 取世界之首帧图（2026-10-12 立，应 -1382 之请）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "wm_garden_check.py",
+   "bytes": 3796,
+   "doc": "wm_garden_check.py —— 核「夜间游乐场」之开园状态（2026-10-13 立，承 -1457）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "wm_get_ticket.py",
+   "bytes": 2697,
+   "doc": "世界探索之服务端末步：换取体验凭证（ticket）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "wm_instruct_walk.py",
+   "bytes": 9259,
+   "doc": "wm_instruct_walk.py —— 以\"具名动作\"之明确指令再进房一次（2026-10-12 立）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "wm_min_instruct.py",
+   "bytes": 6555,
+   "doc": "wm_min_instruct.py —— 在★既有世界（夜间游乐场）上做一次★最小生成（2026-10-12 立）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "wm_persona_world.py",
+   "bytes": 4594,
+   "doc": "人设 → 世界模型（Adventure v1）：以\"陆知白人设镜面图\"为首帧建 World，并轮询至 ready",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "wm_persona_world_v2.py",
+   "bytes": 5065,
+   "doc": "人设 v2 → 世界模型（Adventure v2）：以 v2 镜面图为首帧建 World 并轮询至 ready，取首帧供对比",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "wm_persona_world_v5.py",
+   "bytes": 5035,
+   "doc": "v5：refWorldId(v4) + perspective=first_person —— 测衍生链与视角维；随后查详情核谱系",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "wm_persona_world_v6.py",
+   "bytes": 5053,
+   "doc": "v6：refWorldId(v5) + 人设增量 #10「共享面之礼」——建世界 → 轮询 ready → 详情核谱系",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "wm_quick_check.py",
+   "bytes": 3493,
+   "doc": "wm_quick_check.py —— 世界模型免费通道之快速核（2026-10-13 立，承 -1444）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "wm_ticket_probe_ws.py",
+   "bytes": 4797,
+   "doc": "wm_ticket_probe_ws.py —— 两域各取一次 ticket 以核\"既有世界是否仍 ready\"（2026-10-12 立）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "wm_travels_dump.py",
+   "bytes": 5124,
+   "doc": "wm_travels_dump.py —— 只读列出全部会话（travel）并按其状态统计（2026-10-12 立）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "wm_travels_probe.py",
+   "bytes": 3992,
+   "doc": "wm_travels_probe.py —— 只读探\"会话（travel）\"之列举／状态端点（2026-10-12 立）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "wm_world_inspect.py",
+   "bytes": 4476,
+   "doc": "wm_world_inspect.py —— 只读检视指定世界之全字段（含首帧／封面 URL 之可达性）（2026-10-12 立）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "wm_worlds_dump.py",
+   "bytes": 5046,
+   "doc": "wm_worlds_dump.py —— 逐页列举本账户之世界并摘要（只读 GET；2026-10-12 立）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "wm_worlds_list.py",
+   "bytes": 4483,
+   "doc": "wm_worlds_list.py —— 只读列举本账户之世界（核\"取票成功之世界\"与\"今日方块虚空世界\"是否同一）（2026-10-12 立）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "wording_gate.py",
+   "bytes": 5029,
+   "doc": "wording_gate.py —— 「未测」表述纪律之禁词检查（承 DF-CCM §四·本席合规矩阵 #6）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "world_model_runner.py",
+   "bytes": 6770,
+   "doc": "世界模型（HappyOyster）运行器 —— **待 WorkspaceId 即可执行**",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "world_video_diff.py",
+   "bytes": 1879,
+   "doc": "世界演进之定量判读：逐帧差分（以数值核实\"是否静止\"，不凭肉眼印象）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "worlds_explore.py",
+   "bytes": 4815,
+   "doc": "worlds_explore.py —— 「世界探索」之实作：析 50 世界之属性分布（2026-10-13 立）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "worlds_lineage.py",
+   "bytes": 3968,
+   "doc": "核验本席诸世界之谱系（worlds/detail 回显 refWorldId）——**只查本席所建，不查他席**",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "ws_domain_probe.py",
+   "bytes": 4748,
+   "doc": "以\"业务空间专属域\"（自 .env 之 DASHSCOPE_WS_BASE 解出）测三事：",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "zeroov_gen_eval.py",
+   "bytes": 5847,
+   "doc": "zeroov_gen_eval.py —— 自动生成\"真零重叠\"查询集并评测（2026-10-12 立，应 -1274 之判）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "zone_alternation.py",
+   "bytes": 2931,
+   "doc": "M 录\"强隔帧\"之空间分布：对连续 48 帧（2 s），算相邻帧差之逐区域（4×4）MAD",
+   "compile": true,
+   "has_smoke": false
+  }
+ ],
+ "total": 542,
+ "compile_ok": 541
+}

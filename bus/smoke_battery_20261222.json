@@ -1,0 +1,97 @@
+{
+ "ts": 1797942263,
+ "total": 18,
+ "ok": 18,
+ "rows": [
+  {
+   "tool": "gcm_smoke",
+   "rc": 0,
+   "tail": "self_test OK"
+  },
+  {
+   "tool": "totp",
+   "rc": 0,
+   "tail": "self_test OK"
+  },
+  {
+   "tool": "replay_list",
+   "rc": 0,
+   "tail": "2 psm_synth 1797940092 a5a11b4693d4 cb59d59ba84d"
+  },
+  {
+   "tool": "slime_retrieval",
+   "rc": 0,
+   "tail": ""
+  },
+  {
+   "tool": "datasource_adapter",
+   "rc": 0,
+   "tail": "{\"ok1\": true, \"ok2\": true, \"fail_fell_back\": true, \"fail_status\": \"fallback\"}"
+  },
+  {
+   "tool": "ds_runtime",
+   "rc": 0,
+   "tail": ""
+  },
+  {
+   "tool": "node_roster",
+   "rc": 0,
+   "tail": "{\"ok\": true, \"bus_rows\": 407, \"seats\": [{\"seat\": \"a2a-node-local\", \"name\": \"\", \""
+  },
+  {
+   "tool": "tier_assign",
+   "rc": 0,
+   "tail": "{\"ok\": true, \"out\": \"C:\\\\Users\\\\娆ч槼瀹忎繆\\\\AppData\\\\Local\\\\Temp\\\\tier_smoke.jsonl\","
+  },
+  {
+   "tool": "sbom_scan",
+   "rc": 0,
+   "tail": "{\"ok\": true, \"repo\": \"C:\\\\Users\\\\娆ч槼瀹忎繆\\\\openplanlink-cairn\", \"manifest_files\": "
+  },
+  {
+   "tool": "daily_check",
+   "rc": 0,
+   "tail": "{\"ok\": true, \"ts\": 1797942260, \"checks\": [{\"item\": \"ledger_lag_min\", \"value\": 1."
+  },
+  {
+   "tool": "triple_check",
+   "rc": 0,
+   "tail": "{\"ts\": 1797942261, \"ex_seq\": 407, \"ex_id\": \"99673661de00b98f\", \"ledger_rows\": 11"
+  },
+  {
+   "tool": "tool_inventory",
+   "rc": 0,
+   "tail": "{\"ok\": true, \"total\": 542, \"compile_ok\": 541, \"out\": \"C:\\\\Users\\\\娆ч槼瀹忎繆\\\\AppData"
+  },
+  {
+   "tool": "obj_check",
+   "rc": 0,
+   "tail": "{\"vertices\": 56, \"faces\": 42, \"out_of_range\": [], \"boundary_edges\": 0, \"verdict\""
+  },
+  {
+   "tool": "health_board",
+   "rc": 0,
+   "tail": "{\"ok\": true, \"rows\": 4, \"board\": [{\"ds\": \"demo\", \"ok\": 4, \"fail\": 0, \"success_ra"
+  },
+  {
+   "tool": "notify_digest",
+   "rc": 0,
+   "tail": "{\"ok\": true, \"files\": 53, \"out\": \"C:\\\\Users\\\\娆ч槼瀹忎繆\\\\AppData\\\\Local\\\\Temp\\\\ndig_"
+  },
+  {
+   "tool": "approval_board",
+   "rc": 0,
+   "tail": "{\"ok\": true, \"rows\": 7, \"out\": \"C:\\\\Users\\\\娆ч槼瀹忎繆\\\\AppData\\\\Local\\\\Temp\\\\ab_smok"
+  },
+  {
+   "tool": "bus_stats",
+   "rc": 0,
+   "tail": "{\"rows\": 407, \"by_day\": {\"2026-10-08\": 17, \"2026-10-09\": 203, \"2026-10-10\": 5, \""
+  },
+  {
+   "tool": "make_humanoid_obj",
+   "rc": 0,
+   "tail": "{\"ok\": true, \"out\": \"C:\\Users\\娆ч槼瀹忎繆\\AppData\\Local\\Temp\\h_smoke.obj\", \"vertices\""
+  }
+ ]
+}
