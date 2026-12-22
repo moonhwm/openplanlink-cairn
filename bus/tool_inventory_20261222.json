@@ -1,5 +1,5 @@
 {
- "ts": 1797940886,
+ "ts": 1797942017,
  "tools": [
   {
    "name": "a2a_autonomous_diffusion_engine.py",
@@ -117,6 +117,13 @@
    "name": "anim_state_machine.py",
    "bytes": 3791,
    "doc": "anim_state_machine.py —— 动画状态机（应《席位分身3D资产 Unity 规范》之「2.6 动画状态机」）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "approval_board.py",
+   "bytes": 1084,
+   "doc": "approval_board.py - render approval_chain jsonl to markdown board (Phase 7b2, L1",
    "compile": true,
    "has_smoke": false
   },
@@ -663,6 +670,13 @@
    "name": "bus_dlq.py",
    "bytes": 10963,
    "doc": "bus_dlq.py —— 总线死信队列与重试（应令条⑥：「在事件总线中引入死信队列与重试策略…自动触发回滚并记录审计日志」）",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "bus_stats.py",
+   "bytes": 1169,
+   "doc": "bus_stats.py - EX bus aggregates: per-day, per-seat, per-kind (Phase 3b2, L1).",
    "compile": true,
    "has_smoke": false
   },
@@ -1710,6 +1724,13 @@
    "has_smoke": false
   },
   {
+   "name": "health_board.py",
+   "bytes": 1507,
+   "doc": "health_board.py - aggregate health_registry jsonl per datasource (Phase 8b2, L1)",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
    "name": "heartbeat_daemon.py",
    "bytes": 1444,
    "doc": "heartbeat_daemon.py —— 周期续租心跳守护（石敢当席真网参演）。",
@@ -2259,6 +2280,13 @@
    "name": "noise_floor_local.py",
    "bytes": 2765,
    "doc": "v6 规则用于本席自己之数据：0.5 s 间隔抽帧 ⇒ 相邻帧 MAD 分布 ⇒ 噪声地板 ⇒ 检验\"0→2 s 之变化\"是否在信号底之上",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "notify_digest.py",
+   "bytes": 1191,
+   "doc": "notify_digest.py - index outbox/notify updates (Phase 1b2, L1).",
    "compile": true,
    "has_smoke": false
   },
@@ -3180,6 +3208,13 @@
    "has_smoke": false
   },
   {
+   "name": "tool_inventory.py",
+   "bytes": 1800,
+   "doc": "tool_inventory.py - inventory of cairn/tools with compile check (Phase 10b2, L1)",
+   "compile": true,
+   "has_smoke": true
+  },
+  {
    "name": "tools_registry_refresh.py",
    "bytes": 7372,
    "doc": "tools_registry_refresh.py —— 器物登记刷新（2026-10-12 立）",
@@ -3232,6 +3267,13 @@
    "name": "tree_ambiguity_demo.py",
    "bytes": 4007,
    "doc": "",
+   "compile": true,
+   "has_smoke": false
+  },
+  {
+   "name": "triple_check.py",
+   "bytes": 1963,
+   "doc": "triple_check.py - SOP step-4 reconciliation (Phase 10b3, L1): EX seq/id, ledger ",
    "compile": true,
    "has_smoke": false
   },
@@ -3754,6 +3796,6 @@
    "has_smoke": false
   }
  ],
- "total": 536,
- "compile_ok": 535
+ "total": 542,
+ "compile_ok": 541
 }
