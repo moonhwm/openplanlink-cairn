@@ -3,7 +3,7 @@
 用法：python doc_refresh.py [--scan-only] [--budget 300]
 （引号一律用「」）
 """
-import argparse, hashlib, json, pathlib, re, subprocess, sys, time
+import argparse, concurrent.futures, hashlib, json, pathlib, re, subprocess, sys, time
 
 sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
 HOME = pathlib.Path.home()
@@ -15,7 +15,18 @@ ARCH = SEAT/"archive"/"docs"
 CLI = HOME/".kimi-work"/"bin"/"kdocs-cli.exe"
 IDX = ARCH/"index.json"; QUEUE = ARCH/"docs_list.json"
 TEXTISH = {".md", ".otl", ".txt", ".json", ".jsonl", ".py", ".cs", ".mjs", ".html", ".csv", ".wpsonline", ".yml", ".yaml"}
-SKIPDIR = {".git", "node_modules", "__pycache__", ".venv", "venv"}
+SKIPDIR = {".git", "node_modules", "__pycache__", ".venv", "venv", "_Download_待清理"}
+
+def _bounded_read(p, timeout=1.0):
+    ex = concurrent.futures.ThreadPoolExecutor(max_workers=1)
+    fut = ex.submit(p.read_text, encoding="utf-8", errors="ignore")
+    try:
+        return fut.result(timeout=timeout)
+    except Exception:
+        return None
+    finally:
+        ex.shutdown(wait=False)
+
 
 def sha(t, n=24): return hashlib.sha3_512(t.encode("utf-8")).hexdigest()[:n]
 def sections(md):
@@ -32,6 +43,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--scan-only", action="store_true")
 ap.add_argument("--no-scan", action="store_true", help="跳过①段全盘扫描（云提供程序劣化时用；②段只用 manifest 之已知 id）")
 ap.add_argument("--budget", type=float, default=300.0)
+ap.add_argument("--budget-scan", type=float, default=0.0, help="①段扫树预算秒数；0=不截断")
 a = ap.parse_args()
 
 if a.no_scan:
@@ -45,16 +57,27 @@ if a.no_scan:
 else:
     known = {v.get("link_id") for k, v in manifest.items() if not k.startswith("_")}
     known |= set(json.loads(QUEUE.read_text(encoding="utf-8-sig"))["ids"]) if QUEUE.exists() else set()
-    found, files, skipped = {}, 0, 0
+    found, files, skipped, hung = {}, 0, 0, 0
     pat = re.compile(r"kdocs\.cn/l/([A-Za-z0-9]{8,24})")
+    scan_budget = float(a.budget_scan if getattr(a, 'budget_scan', None) else 240)
+    scan_deadline = time.time() + scan_budget
+    scan_cut = False
     for p in WPS.rglob("*"):
+        if time.time() > scan_deadline:
+            scan_cut = True
+            break
         try:
             if any(d in SKIPDIR for d in p.parts): continue
             if not p.is_file(): continue
             if p.suffix.lower() not in TEXTISH: continue
             if p.stat().st_size > 3_000_000: skipped += 1; continue
             files += 1
-            t = p.read_text(encoding="utf-8", errors="ignore")
+            if files % 3000 == 0:
+                print("    进度 files=%d s=%.1f" % (files, time.time() - t0), flush=True)
+            t = _bounded_read(p)
+            if t is None:
+                hung += 1
+                continue
             for m in pat.finditer(t):
                 i = m.group(1)
                 if i not in found: found[i] = p.name
@@ -62,8 +85,10 @@ else:
             continue
     newids = {k: v for k, v in found.items() if k not in known}
     print("  ═══ ① 扫 WPS 网盘本地（%s）═══" % WPS.name)
-    print("   扫描 %.1f s ｜ 文本文件 %d（跳过大文件 %d）｜ 命中 link_id %d ｜ ★新发现 %d" % (
-        time.time()-t0, files, skipped, len(found), len(newids)))
+    if scan_cut:
+        print("    ★扫树段超预算截断（%ds）⇒ 部分扫描，如实" % scan_budget)
+    print("   扫描 %.1f s ｜ 文本文件 %d（跳过大文件 %d）｜ ★读取超时跳过 %d ｜ 命中 link_id %d ｜ ★新发现 %d" % (
+        time.time()-t0, files, skipped, hung, len(found), len(newids)))
     for k, v in list(newids.items())[:20]:
         print("     ＋ %-14s ← %s" % (k, v[:52]))
 
