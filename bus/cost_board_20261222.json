@@ -1,0 +1,16 @@
+﻿{
+  "board": "cost_board_20261222",
+  "date": "2026-12-22",
+  "rounds_goal": 256,
+  "rounds_done": 24,
+  "notes_out": 17,
+  "ledger_entries": 1110,
+  "ex_seq": 406,
+  "pack_bytes": 2115672,
+  "r_mem_min_mb": 447.1,
+  "r_mem_max_mb": 3617.9,
+  "cairn_head": "cba9cbf",
+  "mirror_head": "89360344",
+  "audit_2000": "PASS 8",
+  "note": "夜检回填；R_mem 波动仍列治理信号（447↔3618）"
+}
