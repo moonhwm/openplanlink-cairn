@@ -27,6 +27,14 @@ def totp(key, t=None, step=STEP, digits=DIGITS):
     return hotp(key, t // step, digits)
 
 
+def verify(key, code, t=None, step=STEP, digits=DIGITS, window=1):
+    t = int(time.time()) if t is None else int(t)
+    for dt in range(-window, window + 1):
+        if totp(key, t + dt * step, step, digits) == str(code):
+            return True
+    return False
+
+
 def self_test():
     seed = b'12345678901234567890'
     vecs = [(59, '94287082'), (1111111109, '07081804'), (1111111111, '14050471'),
