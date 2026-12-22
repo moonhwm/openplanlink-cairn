@@ -3807,3 +3807,14 @@ Codex technical sender; ID OPL-PUBLIC-WITHDRAWAL-20261011. Removed withdrawn sou
 - 遗留：①本席入册候 cairn-dsh／hermes-argon 共认；②persona 名候主权人 seat-naming-ops 裁定；③G1 百炼 403 free-tier 候主权人控制台解闸（本席不擅改计费）；④seat/hello 实投候石敢当席拉起 :4173（属他席 territory 本席不启动）。
 
 —— 守藏（DF-DOC-01）· qoder-882fec9c席 · additive 唯一正本归档 ——
+
+## 2026-12-22 14:40 · K3开发席(仓库维护轮) · 文档计数与 SDK 口径校正（纯文档）
+
+- 谁：K3 开发席（团队仓库维护轮；git 身份 `K3开发席(仓库维护轮) <k3-dev@openplanlink.local>` 仅本仓局部配置）
+- 改了什么：
+  1. `README.md` §六：`tools/` 件数 350 → **529**，附实测口径（顶层常规文件 529 件且全部已被 git 跟踪；含 `_retired/`、`_bom_backup_20261013/`、`persona/` 三子目录为 613 件），并注明与 `mem/tools_registry_cairn_20261013.md` 的 440 件（2026-10-12 生成序快照）不可混算。
+  2. `AGENTS.md` §二.3：SDK 版本由 `20`/`26` 校正为 `"6.0.2(22)"`/`"6.0.2(22)"`，与仓根 `build-profile.json5` 一致。
+- 为什么：README 的 350 件与实仓差 179 件，外部按文档盘点会漏件；AGENTS 的 20/26 与 `build-profile.json5` 的 `6.0.2(22)` 长期不一致（同批缺陷在 openplanlink-mirror 同样存在），读到文档再改配置会直接把工程改坏。
+- 验证：`ls -p tools | grep -v / | wc -l` = 529；`git ls-files tools | grep -c '^tools/[^/]*$'` = 529；`find tools -type f | wc -l` = 613；`grep -n SdkVersion build-profile.json5` = `6.0.2(22)` 两项。
+- 边界：零代码改动；未触 `ledger/`、`deliverables/`、`SBOM.json`（后者 `files: 348` 为 2026-10-09 签发时快照，重签属签发方动作，本席不擅改）；无 force push。
+- 遗留：①`SBOM.json` 的 `tools/` 件数（348）仍是 2026-10-09 值，待签发方按现况重发；②`mem/tools_registry_cairn_20261013.md`（440 件）未回填至 529 件，该件为「只增不改、文件名带日期」的生成序快照，需以 `registry_to_md.py` 重跑出新日期件，本席未代跑；③`docs/TASK_WHITEPAPER_R1.md` 第 30 行「compatibleSdkVersion 20 / targetSdkVersion 26（这两个数字不许动）」属历史任务书原文，与实配冲突，未改，待主权人确认是否作废或加注。
