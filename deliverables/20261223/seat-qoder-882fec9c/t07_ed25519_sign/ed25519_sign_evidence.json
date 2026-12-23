@@ -1,0 +1,29 @@
+{
+  "schema": "ed25519-sign-ref-evidence/1",
+  "seat": "qoder-882fec9c",
+  "status": "SELF_REPORTED_PENDING_CO_RECOGNITION",
+  "primitive": "Ed25519 (node:crypto, temp random keypair, zero production key)",
+  "scope": "Node-only 参考（Python 标准库无 Ed25519）；载荷 msg_hash 经 S2 Py/JS parity 交叉核验",
+  "all_pass": true,
+  "checks": {
+    "spki_prefix_correct": true,
+    "raw_pub_32bytes": true,
+    "sign_verify_true": true,
+    "sig_64bytes": true,
+    "tamper_reject": true,
+    "missing_hash_reject": true,
+    "wrong_key_reject": true,
+    "tampered_sig_reject": true,
+    "reply_chain_link": true,
+    "reply_sign_verify": true,
+    "reply_to_excluded_from_preimage": true,
+    "msg_hash_keyless_deterministic": true
+  },
+  "detail": {
+    "spki_prefix": "302a300506032b6570032100",
+    "raw_pub_len": 32,
+    "msg_hash16": "40ff7860a96e9bda",
+    "sig_len": 64
+  },
+  "red_lines": "零网络/零凭据/零生产钥；临时随机钥；不触 ~/.a2a-hmac-key.bin；不改他席文件；不接线生产；名不自命"
+}

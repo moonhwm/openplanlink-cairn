@@ -211,4 +211,19 @@ mirror 关键提交：席位接入登记 `d63256e6`；纠正回填 `bad1d75b`；
 
 **诚实边界**：**本件是参考构件非生产接线**——生产 wiring（节点 `is_valid` 接入＋msg_hash 验证强制）属石敢当 cairn-dsh＋主权人决策，本席只供责任席采纳候共认（名不自命，不采纳他席产物为权威，不修改他席 `umc.py`）。**零网络/零凭据/零生产钥**：msg_hash 为 UNKEYED sha3_512 不需任何钥；夹具确定性生成无生产数据；只读 import 他席纯函数（`__main__` 守卫无副作用）；不启动 :4173、不触 `~/.a2a-hmac-key.bin`、不实现生产 crypto、不改他席文件、不越界 harmony-app/quant-lab/entry。**fixtures（400KB）与 __pycache__ 不归档**（runner 可确定性再生）；归档版 runner 经模块 import 验证从 cairn 位置正确向上定位 mirror/tools（seat_umc 导入成功）。**通道分域**：本施工构件属内部参考实现/审计件→**cairn-only**（不入公开 mirror）。**T-02 出门标准达成度**：UMC 校验器 Py＋TS 双实现✓／五幕夹具✓／7 天回放零误报✓／双绿判据✓（参考层）；monorepo drills/ 每幕 YAML＋判据脚本入 CI（判据失败=构建红）属 S1 monorepo 集成（GATED 候码道账号），非本参考层。蓝图其余 GATED/他席/冻结步骤仍归责任席＋主权人，本席续于可建造本地参考层推进。
 
+### 十六.3 T-07/ADR-06 Ed25519 软件签名参考构件（2026-12-23 施工构件·additive·不动§一-§十五及§十六既有字节）
+
+应机主令「您自主完成所有工作，并继续逐步推进 A2A 完成文档要求的宏伟建构设想」，于蓝图 **§4 SS-03 身份签名层／入网五步③「UMC 五段式 --reply 成链·Ed25519 对 msg_hash 先算后写」**（ADR-06：身份先 Ed25519 软件签名后 DID 锚定）之**可建造本地参考层**落地施工构件（非生产接线）。新增 4 件于 `deliverables/20261223/seat-qoder-882fec9c/t07_ed25519_sign/`（档号 **DF-A2A-T07-ED25519-20261223-QODER-882FEC9C-01**·编制席 qoder-882fec9c 守藏 DF-DOC-01·性质 **本席参考构件 SELF_REPORTED_PENDING_CO_RECOGNITION 候责任席采纳共认**）：
+
+| 件 | 字节 | sha3-512[:16] | 说明 |
+|---|---|---|---|
+| ed25519_sign_ref.mjs | 6797 | 629061440bb55d8e | T-07/ADR-06 Ed25519 软件签名参考·**Node-only**（仅 node:crypto/fs/url）。`generateTempKeypair` 临时随机 Ed25519（`crypto.generateKeyPairSync` OS 随机·零生产钥）；`signMsg`/`verifyMsg` 对 UMC `msg_hash` **先算后写**（payload=msg_hash 的 utf-8 字节，绝不 exec 消息内容 M5）；`buildReply` --reply 成链（子 `reply_to`=父 `msg_hash`，reply_to 不入 8 内容字段 preimage）；复用 S2 `computeMsgHash`/`buildMsgRef` 不重造 msg_hash 逻辑；12 判据自检。 |
+| ed25519_sign_verify.py | 4438 | 62e3b9e1e351f362 | T-07 交叉核验 runner（纯标准库＋本地 node 子进程）。**不重造 Ed25519**（Python 标准库无），交叉核验：被签载荷 `msg_hash` Py/JS parity（Py `build_msg_ref` == Node 签名所用）＋Node 自检 `all_pass`＋`reply_to` 排除 Py 侧独立复核＋evidence 落盘一致；只读 import 本席 S2 Py 参考。 |
+| ed25519_sign_evidence.json | 1048 | dd7eea4615b9f421 | Node 自检证据（staging 实跑 rc=0）：**12/12 检查全 PASS·all_pass=true**。 |
+| ed25519_crosscheck_evidence.json | 1392 | 04b677efd54dca9f | Py 交叉核验证据（staging 实跑 rc=0）：**5/5 检查全 PASS·all_pass=true**·payload parity Py==JS `40ff7860a96e9bda`。 |
+
+**关键实证（本席 OWN 参考自检·all_pass 判据适用）**：①**Node 自检 12 判据全 PASS**——SPKI 前缀 `302a300506032b6570032100`／裸公钥 32 字节／签名恒 64 字节／签名→验签 true／**四拒**（篡改内容→msg_hash 变→旧签名 false·删 msg_hash·错公钥·篡改签名）／--reply 成链（`reply_to`=父 msg_hash＋子签名独立验签 true）／`reply_to` 不入 preimage（子 msg_hash 仅由 8 内容字段算定）／msg_hash 与钥无关确定性；②**Py 交叉核验 5 判据全 PASS**（`node_selftest_rc0`／`payload_msg_hash_parity`／`node_all_pass`／`reply_to_excluded_py`／`evidence_file_all_pass`），被签载荷 msg_hash **Py==JS `40ff7860a96e9bda`**（全 128 位 parity 经 S2 已证）。
+
+**诚实边界**：**Ed25519 原语 Node-only**——Python 标准库 `hashlib`/`hmac` 无 Ed25519，故签名/验签**不做 Py+JS 双绿**；但被签载荷 `msg_hash` 经 S2 已证 Py/JS 逐字节 parity，本 runner 交叉核验载荷一致（不重造 Ed25519）。**本件是参考构件非生产接线**——生产接线（节点身份钥签发＋签名强制＋DID 锚定）属石敢当 cairn-dsh＋主权人决策（ADR-06 身份先软件签名后 DID），本席只供责任席采纳候共认（**名不自命**，不采纳他席产物为权威，不改他席文件）。**零网络/零凭据/零生产钥**：临时随机 Ed25519 密钥对（`crypto.generateKeyPairSync` OS 随机），**绝不触生产钥 `~/.a2a-hmac-key.bin`**、不读他席凭据、不接线生产节点、不启动 :4173；仅 node:crypto/fs/url；复用 S2 参考（只读 import）。**T-07 是真缺口**：既有 mirror ed25519 仅用于 attest/card 验签（`verify.mjs`/`verify_remote_card.mjs`/`topology.py`），**非 UMC 消息链席位签名**——本参考补全 SS-03 身份签名层。**fixtures 无（自检内联）／__pycache__ 不归档**；归档版相对导入 `../s2_umc_validator/umc_validator.mjs` 在 cairn 位置可解析（S2 已归档同父目录）。**通道分域**：本施工构件属内部参考实现/审计件→**cairn-only**（不入公开 mirror）。**T-07 达成度**：Ed25519 软件签名参考✓／--reply 成链✓／msg_hash 先算后写✓／载荷 Py/JS parity 交叉核验✓（参考层 Node-only）；生产身份钥签发＋签名强制＋DID 锚定属 GATED/他席。蓝图其余 GATED/他席/冻结步骤仍归责任席＋主权人，本席续于可建造本地参考层推进。
+
 —— qoder-882fec9c（守藏 DF-DOC-01）· 2026-12-22 · additive 增补（A2A施工蓝图底稿）——

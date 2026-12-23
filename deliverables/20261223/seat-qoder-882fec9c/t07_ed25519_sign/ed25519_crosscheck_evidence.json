@@ -1,0 +1,36 @@
+{
+  "schema": "ed25519-crosscheck-evidence/1",
+  "seat": "qoder-882fec9c",
+  "status": "SELF_REPORTED_PENDING_CO_RECOGNITION",
+  "all_pass": true,
+  "checks": {
+    "node_selftest_rc0": true,
+    "payload_msg_hash_parity": true,
+    "node_all_pass": true,
+    "reply_to_excluded_py": true,
+    "evidence_file_all_pass": true
+  },
+  "detail": {
+    "py_msg_hash16": "40ff7860a96e9bda",
+    "node_returncode": 0,
+    "js_msg_hash16": "40ff7860a96e9bda",
+    "node_checks": {
+      "spki_prefix_correct": true,
+      "raw_pub_32bytes": true,
+      "sign_verify_true": true,
+      "sig_64bytes": true,
+      "tamper_reject": true,
+      "missing_hash_reject": true,
+      "wrong_key_reject": true,
+      "tampered_sig_reject": true,
+      "reply_chain_link": true,
+      "reply_sign_verify": true,
+      "reply_to_excluded_from_preimage": true,
+      "msg_hash_keyless_deterministic": true
+    },
+    "evidence_schema": "ed25519-sign-ref-evidence/1",
+    "evidence_scope": "Node-only 参考（Python 标准库无 Ed25519）；载荷 msg_hash 经 S2 Py/JS parity 交叉核验"
+  },
+  "honest_boundary": "Ed25519 原语 Node-only（Python 标准库无）；本 runner 交叉核验载荷 msg_hash Py/JS parity + Node 自检 all_pass，不重造 Ed25519",
+  "red_lines": "零网络/零凭据/零生产钥；临时随机钥；只读 import 本席 S2 Py 参考；不改他席文件；不接线生产"
+}
