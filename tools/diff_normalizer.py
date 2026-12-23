@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """diff_normalizer.py - normalize volatile signed-URL params before diffing doc snapshots.
 Usage: python diff_normalizer.py --old <v_a.md> --new <v_b.md>
 Normalizes Expires/Signature/KSSAccessKeyId; verdict SIGNATURE_CHURN if normalized diff empty."""
@@ -10,6 +10,8 @@ SIG = [
     (re.compile(r'KSSAccessKeyId=[^&)\s]+'), 'KSSAccessKeyId=X'),
     (re.compile(r'AWSAccessKeyId=[^&)\s]+'), 'AWSAccessKeyId=X'),
     (re.compile(r'[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}'), 'UUID'),
+    # ★第六类（v1.1.0）：KSYUN 临时桶图链日期段（2026-12-22→23 类轮换）
+    (re.compile(r'(ks3-[a-z0-9-]+\.ksyun\.com/tmp/layout/tmp/)\d{4}-\d{2}-\d{2}'), r'\1KSYUN_TMP_DATE'),
 ]
 
 def norm(s):
