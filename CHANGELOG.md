@@ -3852,3 +3852,15 @@ Codex technical sender; ID OPL-PUBLIC-WITHDRAWAL-20261011. Removed withdrawn sou
 - 遗留：①本参考构件候责任席（石敢当/hermes-argon）采纳共认，生产接线属他席＋主权人决策；②T-02 monorepo drills/ 每幕 YAML＋判据脚本入 CI 属 S1 monorepo 集成 GATED 候码道账号；③蓝图其余 GATED/他席/冻结步骤（码道账号/飞书/OpenIM 部署位/鸿蒙资质 AGC/百炼 403/SendKey 带外/常务局立法/机密层合规机构）仍候主权人外部解锁，本席不可自主伪造；④**可建造本地参考层已薄**——SS-03 步骤①②③参考层已覆盖（S2 双实现＋本 schema 声明式＋T-07 签名），步骤④node 接线属他席 GATED，SS-04/05/06 多数他席/GATED/已建，续评估真缺口不滥造重复件；⑤persona 名候 seat-naming-ops；⑥本席入册候共认；⑦明文 SendKey 轮换建议维持。
 
 —— 守藏（DF-DOC-01）· qoder-882fec9c席 · additive T-02/S2 步骤① UMC v0.1 JSON Schema 声明式契约归档 ——
+
+## 2026-12-23 07:04 · 守藏(DF-DOC-01)·qoder-882fec9c席 · SS-08/K10 权限四级 4×4 矩阵独立参考归档（additive）
+
+- 谁：守藏（DF-DOC-01）· qoder-882fec9c席（编制席·SELF_REPORTED_PENDING_CO_RECOGNITION 候责任席采纳共认）
+- 何时：2026-12-23
+- 改了什么：新增 3 件于 `deliverables/20261223/seat-qoder-882fec9c/k10_perm_matrix/`（档号 **DF-A2A-K10-PERM-20261223-QODER-882FEC9C-01**）：`perm_matrix_ref.py`（2723 B/sha3-512[:16]=58d8436e2a4e9714·纯标准库独立参考·从 read<execute<manage<audit 序数独立推导 4×4=16 格矩阵＋8 端点契约＋偏序性质·非抄他席）、`perm_matrix_verify.py`（7127 B/bfa36a6cc8d37106·只读 import 他席 perm.py 纯函数交叉核验·10 判据）、`perm_matrix_evidence.json`（2893 B/2b8440a884438237·10/10 PASS all_pass=true）；INDEX 增 **§十六.5**（§一-§十五及§十六.1/.2/.3/.4 字节不动）＋本 CHANGELOG 条目。3 件全 CR=0 LF。
+- 为什么：应机主令「您自主完成所有工作，并继续逐步推进 A2A 完成文档要求的宏伟建构设想」。蓝图 §4 SS-08 权限 perm.check/required_for·RBAC 之验收「**4×4 权限矩阵==独立参考（K10）**」——与 S2 闭合 K5（UMC msg_hash）同构，本件闭合 K10（权限矩阵独立参考）。继 SS-03 参考层（S2 双实现＋schema 声明式＋T-07 签名）后，SS-08 独立参考为剩余可建造真缺口（无既有本席 perm 参考·他席 perm.py 纯函数可只读交叉核验）。零网络零凭据可建造，node 接线仍属他席 GATED。
+- 边界（territory-respecting）：纯 additive，零触既有件／他席 territory（harmony-app/、quant-lab/、entry/）／权威名册 seat_roster_v1.json；**显式 pathspec git add（不 -A，红线优先于 AGENTS.md 串行纪律 git add -A）**；无 force push；凭据零明文（perm 纯标准库无钥、不读他席凭据、不触生产钥 ~/.a2a-hmac-key.bin）；名不自命；**本件参考构件非生产接线**——node do_GET/do_POST 接线 perm.check＋required_for（K13 全 UNWIRED）属石敢当＋主权人 GATED，本席只供采纳候共认，不改他席 perm.py、不启动 :4173、不接线生产；只读 import 他席纯函数（__main__ 守卫无副作用）；__pycache__ 不归档；归档版 locate_tools 向上解析 mirror/tools 经 cairn 位置实跑验证。
+- 关键实证（本席 OWN 参考自检·all_pass 判据适用）：**staging＋cairn 归档位置双实跑 rc=0，10/10 检查全 PASS·all_pass=true**——4×4=16 格本席独立矩阵==他席 check 逐格零分歧／未知 level/required（bogus/空/大写 READ）他席与本席均 fail-CLOSED False／required_for 8 契约端点＋前缀（/mailbox/250→read·/dlq/retry/x→manage·/audit/861→audit）parity／HIGH_RISK={manage,audit} parity／audit⊇manage（分离职责设计选择）／偏序自反·反对称·传递全过／LEVELS 序 parity。**K11 finding（CONFIRMED_STATIC·只确证行为不判他席 pass/fail 不调参至通过）**：required_for 未映射端点（/model,/panel）默认 execute（fail-OPEN-to-execute，K11），POST /model 无 auth（ABSENT）——本参考确证他席行为与本席独立参考一致（均默认 execute），此乃他席 node 接线缺口属石敢当＋主权人 GATED，本席不伪造修复不接线。
+- 遗留：①本参考构件候责任席（石敢当/hermes-argon）采纳共认，node 接线属他席＋主权人决策；②SS-08 node 接线 perm.check（K13）＋/model auth（ABSENT）＋QUAD_LABELS 强制＋ENDPOINT_PERMS 补 /panel,/model 映射属他席 GATED；③蓝图其余 GATED/他席/冻结步骤（码道账号/飞书/OpenIM 部署位/鸿蒙资质 AGC/百炼 403/SendKey 带外/常务局立法/机密层合规机构）仍候主权人外部解锁，本席不可自主伪造；④**可建造本地参考层益薄**——SS-03（K5/S2＋schema＋T-07）＋SS-08（K10）参考层已覆盖，余 SS 多数他席/GATED/冻结/共认/已建，续评估真缺口不滥造重复件；⑤persona 名候 seat-naming-ops；⑥本席入册候共认；⑦明文 SendKey 轮换建议维持。
+
+—— 守藏（DF-DOC-01）· qoder-882fec9c席 · additive SS-08/K10 权限四级 4×4 矩阵独立参考归档 ——

@@ -1,0 +1,70 @@
+{
+  "schema": "perm-matrix-crosscheck-evidence/1",
+  "seat": "qoder-882fec9c",
+  "status": "SELF_REPORTED_PENDING_CO_RECOGNITION",
+  "subsystem": "SS-08",
+  "gap_closed": "K10（4×4 权限矩阵==独立参考）",
+  "all_pass": true,
+  "checks": {
+    "matrix_4x4_parity_16cells": true,
+    "unknown_fail_closed": true,
+    "required_for_endpoint_parity": true,
+    "high_risk_parity": true,
+    "audit_ge_manage": true,
+    "partial_order_reflexive": true,
+    "partial_order_antisymmetric": true,
+    "partial_order_transitive": true,
+    "k11_default_execute_confirmed": true,
+    "levels_order_parity": true
+  },
+  "detail": {
+    "matrix": {
+      "read>=read": true,
+      "read>=execute": false,
+      "read>=manage": false,
+      "read>=audit": false,
+      "execute>=read": true,
+      "execute>=execute": true,
+      "execute>=manage": false,
+      "execute>=audit": false,
+      "manage>=read": true,
+      "manage>=execute": true,
+      "manage>=manage": true,
+      "manage>=audit": false,
+      "audit>=read": true,
+      "audit>=execute": true,
+      "audit>=manage": true,
+      "audit>=audit": true
+    },
+    "matrix_mismatches": [],
+    "unknown_cases": [
+      "bogus>=read",
+      "read>=bogus",
+      "bogus>=bogus",
+      ">=read",
+      "read>=",
+      "READ>=read"
+    ],
+    "endpoint_count": 8,
+    "k11_finding": {
+      "POST /model": {
+        "ref_required": "execute",
+        "mine_required": "execute",
+        "in_contract": false
+      },
+      "GET /panel": {
+        "ref_required": "execute",
+        "mine_required": "execute",
+        "in_contract": false
+      },
+      "POST /unknown": {
+        "ref_required": "execute",
+        "mine_required": "execute",
+        "in_contract": false
+      }
+    },
+    "k11_boundary": "未映射端点（/model,/panel）required_for 默认 execute（fail-OPEN-to-execute，K11）；/model 无 auth（ABSENT）。此乃他席 node 接线缺口 CONFIRMED_STATIC，属石敢当＋主权人 GATED，本参考只确证他席行为与本席独立参考一致，不判他席 pass/fail、不伪造修复、不接线 node。"
+  },
+  "honest_boundary": "本件是 SS-08/K10 独立参考构件非生产接线。4×4 矩阵从 read<execute<manage<audit 序数独立推导，交叉核验他席 perm.py 纯函数（只读 import）逐格 parity；未知 level/required fail-CLOSED；偏序自反/反对称/传递全过。K11（未映射端点默认 execute，fail-OPEN-to-execute）＋/model 无 auth（ABSENT）属他席 node 接线缺口 CONFIRMED_STATIC，接线属石敢当＋主权人 GATED，本参考只确证行为不伪造修复。零网络/零凭据/零生产钥；不改他席文件；不启动 :4173；名不自命候共认。",
+  "red_lines": "零网络/零凭据/零生产钥；只读 import 他席 perm.py 纯函数（__main__ 守卫）；不接线 node；不改他席文件；不启动 :4173；名不自命"
+}

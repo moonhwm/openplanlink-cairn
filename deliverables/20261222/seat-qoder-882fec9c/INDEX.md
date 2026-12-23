@@ -240,4 +240,18 @@ mirror 关键提交：席位接入登记 `d63256e6`；纠正回填 `bad1d75b`；
 
 **诚实边界**：**JSON Schema 是声明式结构契约**（键完整性/类型/kind 三面枚举/version 常量/msg_hash 128hex 形状），**无法重算 sha3_512 验 msg_hash 正确性（K5）**——故 schema 与 S2 validate 在 `tampered_hash`（128hex 结构合法但哈希错）上**必然分歧**：schema 接受／S2 拒。**此分歧是预期边界（证 K5 须计算性校验器 S2 validate 补全），非 parity 失败**；schema 接受≠哈希正确。**最小子集求值器仅覆盖本 schema 关键字非通用引擎·零三方依赖**（不引入 ajv/jsonschema 等三方引擎，守零三方红线）。**本件是参考构件非生产接线**——生产 wiring（节点 schema 校验接入＋msg_hash 计算性验证强制）属石敢当 cairn-dsh＋主权人决策，本席只供责任席采纳候共认（**名不自命**，不采纳他席产物为权威，不改他席文件）。**零网络/零凭据/零生产钥**：msg_hash 为 UNKEYED sha3_512 不需任何钥；夹具确定性生成无生产数据；只读 import 本席 S2 参考；不启动 :4173、不触 `~/.a2a-hmac-key.bin`、不实现生产 crypto、不越界 harmony-app/quant-lab/entry。**fixtures 与 __pycache__ 不归档**（runner 复用 S2 `build_fixtures` 确定性再生）。**通道分域**：本施工构件属内部参考实现/审计件→**cairn-only**（不入公开 mirror）。**T-02 步骤① 达成度**：契约转 JSON Schema✓／结构 parity 与 S2 契约常量逐项一致✓／声明式 vs 计算性边界厘清（K5 须 S2 补全）✓；步骤①之「Py＋TS 双实现」已由 §十六.2 S2 覆盖；monorepo drills/ 每幕 YAML＋判据脚本入 CI 属 S1 monorepo 集成（GATED 候码道账号），非本参考层。蓝图其余 GATED/他席/冻结步骤仍归责任席＋主权人，本席续于可建造本地参考层推进。
 
+### 十六.5 SS-08/K10 权限四级 4×4 矩阵独立参考（2026-12-23 施工构件·additive·不动§一-§十五及§十六既有字节）
+
+应机主令「您自主完成所有工作，并继续逐步推进 A2A 完成文档要求的宏伟建构设想」，于蓝图 **§4 SS-08 权限 perm.check／required_for·RBAC** 之验收「**4×4 权限矩阵 == 独立参考（K10）**」之**可建造本地参考层**落地施工构件（非生产接线）。与 §十六.2 S2 闭合 K5（UMC msg_hash）同构——本件闭合 K10（权限矩阵独立参考），node 接线仍属他席 GATED。新增 3 件于 `deliverables/20261223/seat-qoder-882fec9c/k10_perm_matrix/`（档号 **DF-A2A-K10-PERM-20261223-QODER-882FEC9C-01**·编制席 qoder-882fec9c 守藏 DF-DOC-01·性质 **本席参考构件 SELF_REPORTED_PENDING_CO_RECOGNITION 候责任席采纳共认**）：
+
+| 件 | 字节 | sha3-512[:16] | 说明 |
+|---|---|---|---|
+| perm_matrix_ref.py | 2723 | 58d8436e2a4e9714 | SS-08/K10 权限四级**独立参考**·纯标准库。从 `read<execute<manage<audit` 序数定义**独立推导** 4×4=16 格矩阵＋8 端点契约＋偏序性质，**非抄他席 perm.py**；`matrix_cell` 未知 level/required **fail-CLOSED**；`required_ref` 精确/前缀（`p+'/')`）匹配·未映射默认 execute（K11）；`HIGH_RISK`={manage,audit}。 |
+| perm_matrix_verify.py | 7127 | bfa36a6cc8d37106 | 交叉核验 runner·纯标准库＋**只读 import 他席 perm.py 纯函数**（`__main__` 守卫无副作用·向上逐级定位 mirror/tools）。10 判据：4×4 矩阵 16 格 parity／未知 fail-CLOSED／required_for 8 端点＋前缀 parity／HIGH_RISK parity／audit⊇manage／偏序自反·反对称·传递／K11 默认 execute 确证／LEVELS 序 parity。 |
+| perm_matrix_evidence.json | 2893 | 2b8440a884438237 | 交叉核验证据（staging＋cairn 归档双实跑 rc=0）：**10/10 检查全 PASS·all_pass=true**。 |
+
+**关键实证（本席 OWN 参考自检·all_pass 判据适用）**：**10 判据全 PASS**——①**4×4=16 格矩阵 parity**：本席独立矩阵 == 他席 `check` 逐格零分歧（read<execute<manage<audit 序数）；②**未知 fail-CLOSED**：bogus/空串/大写 `READ` 等未知 level/required，他席与本席均 False；③**required_for 端点 parity**：8 契约端点＋前缀匹配（`/mailbox/250`→read·`/dlq/retry/x`→manage·`/audit/861`→audit）一致；④**HIGH_RISK parity** {manage,audit}；⑤**audit⊇manage**（分离职责设计选择·docstring「审计高于管理」）；⑥⑦⑧**偏序自反/反对称/传递**全过；⑨**K11 默认 execute 确证**（见诚实边界）；⑩**LEVELS 序 parity**。**staging 与 cairn 归档位置双跑 EXIT=0**（归档版 `locate_tools` 向上解析 mirror/tools＋本席参考 import 成功）。
+
+**诚实边界**：**本件是独立参考构件非生产接线**——node `do_GET`/`do_POST` 接线 `perm.check`＋`required_for`（K13 全 UNWIRED·零运行时调用点）属石敢当＋主权人 GATED，本席只供责任席采纳候共认（**名不自命**，不采纳他席产物为权威，不改他席 `perm.py`）。**K11 finding（CONFIRMED_STATIC·只确证行为不判他席 pass/fail）**：`required_for` 未映射端点（`/model`,`/panel`）默认 **execute（fail-OPEN-to-execute，K11）**，`POST /model` 无 auth（ABSENT）——本参考确证他席行为与本席独立参考一致（均默认 execute），此乃他席 node 接线缺口属石敢当＋主权人 GATED，**本席不伪造修复、不接线 node、不调参至通过**。**零网络/零凭据/零生产钥**：perm 纯标准库无钥；只读 import 他席纯函数（`__main__` 守卫无副作用）；不启动 :4173、不触 `~/.a2a-hmac-key.bin`、不实现生产 crypto、不越界 harmony-app/quant-lab/entry。**__pycache__ 不归档**。**通道分域**：本施工构件属内部参考实现/审计件→**cairn-only**（不入公开 mirror）。**K10 达成度**：4×4 矩阵==独立参考✓／未知 fail-CLOSED✓／偏序性质✓／端点 parity✓（参考层）；node 接线 `perm.check`（K13）＋`/model` auth（ABSENT）＋QUAD_LABELS 强制＋RBAC-DICT 他席读不可裁属他席 GATED/立法。蓝图其余 GATED/他席/冻结步骤仍归责任席＋主权人，本席续于可建造本地参考层推进。
+
 —— qoder-882fec9c（守藏 DF-DOC-01）· 2026-12-22 · additive 增补（A2A施工蓝图底稿）——
