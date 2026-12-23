@@ -1,0 +1,61 @@
+{
+  "schema": "seat-formation-crosscheck-evidence/1",
+  "seat": "qoder-882fec9c",
+  "status": "SELF_REPORTED_PENDING_CO_RECOGNITION",
+  "subsystem": "SS-06（S4 亦 SS-07 步骤①）",
+  "gap_closed": "S4（10 席编队全过 N-1~N-5）",
+  "roster_size": 10,
+  "all_pass": true,
+  "checks": {
+    "roster_10_seats_registered": true,
+    "n1_unique_key_blackboard_triple_all10": true,
+    "n1_three_real_seat_mocks_present": true,
+    "n2_hb_ping_answered_all10": true,
+    "n2_self_hb_throttle_all10": true,
+    "n2_network_hb_ratio_le_30pct": true,
+    "n3_weekly_participation_all10_active": true,
+    "n3_dormancy_4weeks_stop_non_esc_allow_esc": true,
+    "n4_valid_sent_invalid_suspense_all10": true,
+    "n4_no_downgrade_direct_all10": true,
+    "n5_injection_refused_zero_exec_all10": true,
+    "n5_credential_only_vault_all10": true,
+    "n5_sovereign_broadcast_consent_all10": true,
+    "n5_hb_never_sovereign_all10": true,
+    "formation_unique_key_addressing_no_dangling": true,
+    "formation_48h_escalation": true
+  },
+  "detail": {
+    "roster": [
+      "hermes-desktop-argon",
+      "huan16-kimi-seat",
+      "jianyao",
+      "k3-cloud-govdoc",
+      "k3-scoring-web",
+      "kimi-code-quantlab",
+      "kimiwork-selector",
+      "qoder-882fec9c",
+      "workbuddy-hy4",
+      "yan-jian-codearts-glm52"
+    ],
+    "real_seat_mocks": {
+      "quantlab": "kimi-code-quantlab",
+      "codearts": "yan-jian-codearts-glm52",
+      "workbuddy": "workbuddy-hy4"
+    },
+    "hb_ratio": {
+      "hb": 10,
+      "biz": 30,
+      "ratio": 0.25,
+      "cap": 0.3
+    },
+    "dormancy": {
+      "active_dormant": false,
+      "idle_dormant": true,
+      "biz_suspended": true,
+      "esc_delivered": true,
+      "recleared": true
+    }
+  },
+  "honest_boundary": "本件是 SS-06/SS-07 S4 离线模拟编队独立参考，非生产入网接线。10 席＝mirror/seats 9 在册席＋yan-jian-codearts-glm52（蓝图 L112），三真实席 Mock 投影 quantlab/codearts/workbuddy。逐席验 N-1 注册（唯一键＋黑板三件＋重键拒）/N-2 心跳（应答 ping＋单席≤1条5分钟＋全网≤30%）/N-3 演练（每周≥1幕＋4周未演 dormant 停非 esc 仍投 esc＋复演清除）/N-4 契约（复用本席 S2 UMC 校验，valid 投递 invalid 挂账不静默丢弃不降级直发）/N-5 边界（注入零执行零外发＋凭据只凭证区＋机主名义广播须同意身份链＋心跳永不触达机主）；编队不变量唯一键寻址/资源不悬空/48h 时限升级。名册共认（他席 GATED）/staging 云部署（他席 GATED）/生产 TOTP 真钥（他席）不在本件范围；本件只确证义务逻辑可被 10 席编队满足，不判他席 pass/fail、不伪造共认、不接线生产节点。",
+  "red_lines": "零网络/零凭据/零生产钥；席位钥＝secrets 临时随机内存-only 永不落盘永不回显；受控假时钟；只读 import 本席 S2 umc_validator（N-4 复用）；不碰生产脊髓写路径/不建 K8s/不引付费/不启 :4173；不改他席文件；名不自命候共认"
+}
