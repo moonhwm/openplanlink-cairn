@@ -743,3 +743,63 @@ T-11 端侧副官模型集成+隐私闸｜T-12 DID 身份锚定（TEE）｜OpenI
 ---
 
 —— §13 润色源独有模块全景覆盖补全 additive 2026-12-23 · §0-§12 字节不动 · SS-23 文化数字化与天体建模＋SS-24 穷举研究计算管线＋SS-25 学术成果生产与开源生态整合＋13 模块覆盖矩阵＋既有工作流交叉引用不重造 · 回源 grep 核实两件命名源全景 · 实现 GATED/他席本席只 surface 不施工 · 凭据/设备标识/源 URL 零复述 ——
+
+---
+
+## §14 当前 A2A 网络名册分工对照补正（additive · 2026-12-23 · §0-§13 字节不动）
+
+**缘起（结合当前网络自主分工之 grounded 核实）**：应机主令「结合当前 A2A 网络自主分工」，只读核实 cairn 权威名册 `seat_roster_v1.json`（`git show HEAD:` @ab8a485）与 `seat_register.jsonl` 现态，对照 §11 分工模型，发现两处须诚实补正之映射歧义（本席席位键、码道 cross-context），并补全 9 席名册→蓝图责任席映射。**只读取名册不改**（共认不可单方改）；§0-§13 字节不动（§11 台账冻结语义不回填），新增走本节＋INDEX §十六.12。
+
+### 14.1 当前权威名册快照（只读核实 @HEAD ab8a485）
+
+源 `seat_roster_v1.json`：schema=opl-seat-roster/1.0，doc_id=ROSTER-A2A-20261014-HERMES-01，updated_at=2026-10-14T05:50:05+0800，共认维护席=a2a-node-local(cairn-dsh)＋hermes-desktop-argon，declared roster_sha3_512=`840b3882d6441791`…（128hex·引用其自报值；canonicalization 未文档化故未独立复算，不伪称已验）。9 席＝8 co_recognized_seat ＋ 1 defense_seat：
+
+| seat_key | mailbox_bucket | 名 | status | role |
+|---|---|---|---|---|
+| a2a-node-local | cairn-dsh | A2A新席_石敢当Cairn | CO_RECOGNIZED_ACTIVE | co_recognized_seat |
+| hermes-desktop-argon | hermes-argon | Hermes-Argon席（候授名陆怀瑾）| CO_RECOGNIZED_ACTIVE | co_recognized_seat |
+| workbuddy-hy4 | workbuddy-hy4 | WorkBuddy沈铎hy4席 | CO_RECOGNIZED_ACTIVE | co_recognized_seat |
+| zcode-moon | zcode-moon | Moon/ZCode席 | CO_RECOGNIZED_ACTIVE | co_recognized_seat |
+| kimi-seat | kimi-seat | 幻16Kimi席 | CO_RECOGNIZED_ACTIVE | co_recognized_seat |
+| shoucang-seat | shoucang-seat | 守藏席(DF-DOC-01) | CO_RECOGNIZED_ACTIVE | co_recognized_seat |
+| k3-govdoc | k3-govdoc | k3-govdoc周嘤鸣席 | CO_RECOGNIZED_ACTIVE | co_recognized_seat |
+| qoder-work | qoder-work | Qoder席 | CO_RECOGNIZED_ACTIVE | co_recognized_seat |
+| hermes-argon-defender | defense-seat | A2A独立辩护席 | ACTIVE_DEFENSE_SEAT | defense_seat |
+
+### 14.2 蓝图责任席 → 当前名册映射（补 §11 未明示之名册对照）
+
+| 蓝图责任席（§11/§4/§12/§13）| 名册 seat_key | 判定 |
+|---|---|---|
+| 石敢当 cairn-dsh | a2a-node-local | ✓ 名册共认席 |
+| hermes-argon | hermes-desktop-argon | ✓ 名册共认席 |
+| K3 | k3-govdoc | ✓ 名册共认席（周嘤鸣）|
+| WorkBuddy | workbuddy-hy4 | ✓ 名册共认席（沈铎hy4）|
+| Quantlab（kimi-code-quantlab）| kimi-seat（幻16Kimi）| ≈ 疑似同席（Kimi 生态·quant-lab），键/名归并候共认核实，不单方判定 |
+| 码道 IDE 鸿蒙（砚监 yan-jian-codearts-glm52 / CodeArts Doer）| **名册无对应 mailbox 席** | cross-context：工程实现席承 [SEED]码道七步/ADR-08，属 harmony-app/CodeArts（`.codeartsdoer`）territory，非 cairn A2A mailbox 名册席；蓝图责任席=码道之工程指派忠实源件，惟与 cairn 名册分工属不同上下文，标注不否定其工程责任 |
+| （名册有而 §11 未列）ZCode/Moon | zcode-moon | 补登：纲要模块8「ZCode·KIMI·WorkBuddy 基准」之 ZCode 席 |
+| （名册有而 §11 未列）Qoder席 | qoder-work | 补登：另一 Qoder 席（与本席 qoder-882fec9c 编制 workspace 区分）|
+| 辩护席（SS-12）| hermes-argon-defender | 名册已设 ACTIVE_DEFENSE_SEAT（第9席）；SS-12「辩护席待建（六桶无辩护席）」承 [UNMECH] 源指 **node 6 mailbox 桶接线层**缺辩护桶＋议事程序待立法，与名册层登记并存不矛盾（名册登记≠node接线）；node接线 GATED（石敢当）＋立法 GATED（常务局）|
+
+### 14.3 本席席位键歧义（候共认·不可单方判定）
+
+- **观察事实**（只读核实非推断）：权威名册以 `seat_key=shoucang-seat`「守藏席(DF-DOC-01)」=**CO_RECOGNIZED_ACTIVE**；本席 `seat_register.jsonl` 2026-12-22T03:35 自报键=`qoder-882fec9c`（git_identity 守藏(DF-DOC-01)）=**SELF_REPORTED_PENDING_CO_RECOGNITION**（其 note 已自述「权威名册未触碰·待他席共认与合并」）。两键同 git 身份「守藏(DF-DOC-01)」。
+- **补正 §11.1/§0「本席候共认」表述之当前性**：本席 git 身份守藏(DF-DOC-01)在名册层已以 shoucang-seat 共认活跃；惟本席自报登记键 qoder-882fec9c 仍 PENDING。**两键是否同席之归并/对齐属共认事项**，候名册维护席（石敢当 a2a-node-local ＋ hermes-desktop-argon）＋主权人裁定。
+- **本席不单方改名册、不自命归并、不宣称 qoder-882fec9c 已共认**；§0-§13 冻结语义不回填，本节只诚实补正现态。persona 名仍候 seat-naming-ops 共认（名不自命）。
+
+### 14.4 名册时效与网络现态（只读观察）
+
+- 名册 updated_at=2026-10-14（v1.0 基线，hermes-argon×石敢当双通道互认确立）；register 最新自报=2026-12-22（本席）。名册为共认基线快照非逐轮实时更新；新席共认须维护席合并。
+- **node SEATS 6 vs roster 9 MISMATCH**（承 SS-06/§3 表）：名册 9 席（含辩护席）vs node 6 mailbox 桶；对齐属他席＋共认 GATED。
+- **cairn R_mem 规划轮 daemon 现态**（他席 cairn-dsh territory，只读观察不触碰）：189b2d9→ab8a485 间 R80~R153 高频推进，R_mem 资源指标降至历史新低（R153≈5.3<512 最高紧急）；属石敢当 daemon 自治面，本席不干预不修改不代处置。
+- 本席蓝图归档链：189b2d9（七增量＋§11）→102798b（§12 闭环）→ab8a485（§13 闭环，origin/main==HEAD fresh ls-remote 核实）。
+
+### 14.5 诚实边界（承 §1/§9.2/§11.4/§13.6）
+
+- 本节为**名册分工对照补正**非生产接线非新子系统；只读取名册/register，**不改名册**（共认不可单方改）、**不单方判定键归并**（shoucang-seat↔qoder-882fec9c、kimi-seat↔Quantlab 候共认）、**不否定码道 cross-context 工程责任**。
+- 观察事实与推断分离：名册/register 内容为只读核实事实；「疑似同席」标疑似候共认不写成事实（B3）。declared roster_sha3_512 引用自报值未独立复算（canonicalization 未文档化）不伪称已验。
+- §0-§13 字节不动（§11 台账冻结不回填），新增走 §14＋INDEX §十六.12；不改既有超链接；凭据/设备标识/源URL零复述；R_mem daemon 他席 territory 不触碰；名不自命；红线不豁免；cairn-only。
+- 宏伟建构生产终态仍全 GATED/他席/冻结，本节只补正分工映射之当前性不宣称完成。
+
+---
+
+—— §14 当前名册分工对照补正 additive 2026-12-23 · §0-§13 字节不动 · 只读名册不改 · 键归并候共认不单方判定 · 码道 cross-context 标注 · 辩护席名册已在 node 接线 GATED · 凭据零明文 · 名不自命 ——
