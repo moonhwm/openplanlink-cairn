@@ -1,0 +1,122 @@
+{
+  "schema": "dashboard-onepager-crosscheck-evidence/1",
+  "seat": "qoder-882fec9c",
+  "status": "SELF_REPORTED_PENDING_CO_RECOGNITION",
+  "subsystem": "SS-07（S6 亦 T-06）",
+  "gap_closed": "S6（看板四指标＋每周一页纸生成器）",
+  "all_pass": true,
+  "checks": {
+    "one_pager_auto_produced": true,
+    "one_pager_contains_four_metrics": true,
+    "hb_ratio_le_30pct": true,
+    "delivery_latency_measured": true,
+    "suspense_depth_rise_then_clear": true,
+    "participation_rate_100pct": true,
+    "roster_complete_10_all_participated": true,
+    "one_pager_contains_participation_roster": true,
+    "drill_m1_m2_m3_triple_green": true,
+    "one_pager_honest_boundary_present": true
+  },
+  "detail": {
+    "metrics": {
+      "hb_ratio": 0.3,
+      "hb_ratio_cap": 0.3,
+      "delivery_latency_max_s": 60,
+      "delivery_latency_mean_s": 45.0,
+      "suspense_depth_peak": 100,
+      "suspense_depth_final": 0,
+      "participation_rate": 1.0,
+      "participating_seats": 10,
+      "roster_size": 10
+    },
+    "roster": [
+      {
+        "seat": "hermes-desktop-argon",
+        "capability": "桌面运维·hermes 席",
+        "participated": true
+      },
+      {
+        "seat": "huan16-kimi-seat",
+        "capability": "幻16 桥接·kimi 席",
+        "participated": true
+      },
+      {
+        "seat": "jianyao",
+        "capability": "纪要·jianyao 席",
+        "participated": true
+      },
+      {
+        "seat": "k3-cloud-govdoc",
+        "capability": "顾鉴·云治理文档",
+        "participated": true
+      },
+      {
+        "seat": "k3-scoring-web",
+        "capability": "K3·评分 web",
+        "participated": true
+      },
+      {
+        "seat": "kimi-code-quantlab",
+        "capability": "顾权·量化取数",
+        "participated": true
+      },
+      {
+        "seat": "kimiwork-selector",
+        "capability": "KimiWork·选择器",
+        "participated": true
+      },
+      {
+        "seat": "qoder-882fec9c",
+        "capability": "守藏·文档与离线佐证",
+        "participated": true
+      },
+      {
+        "seat": "workbuddy-hy4",
+        "capability": "WorkBuddy·拓扑 MSG 源",
+        "participated": true
+      },
+      {
+        "seat": "yan-jian-codearts-glm52",
+        "capability": "砚坚·码道鸿蒙",
+        "participated": true
+      }
+    ],
+    "drill_summary": {
+      "M1": {
+        "generated_hb": 3000,
+        "rollup_hb": 3000,
+        "sovereign_hb": 0,
+        "hb_ratio": 0.3,
+        "rollup_completeness": 1.0
+      },
+      "M2": {
+        "generated": 1000,
+        "expected_unique": 800,
+        "unique_landed": 800,
+        "dup_count": 200,
+        "consumed": 800,
+        "repeat_consumption": 0,
+        "false_positive": 0
+      },
+      "M3": {
+        "generated": 400,
+        "delivered": 400,
+        "remaining_queue": 0,
+        "final_delivery_rate": 1.0,
+        "suspense_peaks": [
+          100,
+          100,
+          100
+        ],
+        "suspense_cleared": true,
+        "silent_drop": 0,
+        "outage_seconds": 180
+      },
+      "triple_green": true
+    },
+    "one_pager_path": "dashboard_one_pager.md",
+    "one_pager_bytes": 1564
+  },
+  "honest_boundary": "本件是 SS-07 S6（亦十卡 T-06）离线看板四指标＋每周一页纸生成器独立参考，非生产在线看板部署/真实 cron 周报/飞书触发。四指标全从离线模拟产出算得：心跳占比＝S5 M1 hb_ratio 0.30≤0.30；投递时延＝受控假时钟 TimedBus 量 normal100＋3×关停60s×100 之 submit→deliver（max 60s/mean 45s）；挂账深度＝S5 M3 峰值100→终0（先涨后清）；参演率＝S4 编队10席本周参演10/10=100%。一页纸自动产出本地 Markdown（含四指标表＋参演清单10席＋M1–M3三连绿摘要＋诚实边界），读回核验一致。四指标值来自合成确定性演练非生产脊髓遥测；出门演示「机主飞书演练一遍 M3→2分钟内一页纸四指标＋参演清单」（蓝图 L248）属飞书实生态＋S7 合入 GATED 不在本件范围；在线看板/真实 cron 周报/生产脊髓遥测属他席 GATED。本件只确证「一页纸自动产出含四指标」判据逻辑可被满足，不判他席 pass/fail、不伪造共认、不接线生产。",
+  "red_lines": "零网络/零凭据/零生产钥/零生产脊髓读；四指标全离线模拟产出＋受控假时钟；只读 import 本席 S5 drill_engine_ref（M1–M3＋Generator）＋S4 seat_formation_ref（编队/参演）；不碰生产脊髓写路径/不建 K8s/不引付费/不启 :4173/不接真实 cron/飞书/Server酱；不改他席文件；名不自命候共认"
+}
