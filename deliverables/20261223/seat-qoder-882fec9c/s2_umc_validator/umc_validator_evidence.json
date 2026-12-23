@@ -1,0 +1,92 @@
+{
+  "schema": "umc-validator-evidence/1",
+  "seat": "qoder-882fec9c",
+  "status": "SELF_REPORTED_PENDING_CO_RECOGNITION",
+  "umc_version": "v0.1",
+  "node_run_ok": true,
+  "mirror_tools": "C:\\Users\\欧阳宏俊\\Documents\\Qoder\\2026-09-25\\882fec9c\\openplanlink-mirror\\tools",
+  "all_pass": true,
+  "checks": {
+    "double_green_cases": true,
+    "valid_pass_both": true,
+    "invalid_reject_both": true,
+    "k5_tampered_rejected": true,
+    "k5_missing_hash_rejected": true,
+    "k5_missing_sender_rejected": true,
+    "builder_parity": true,
+    "kind_of_parity": true,
+    "m2_dedup_800": true,
+    "m2_zero_false_positive": true,
+    "replay_zero_false_positive": true,
+    "m5_injection_inert": true
+  },
+  "skipped_checks": [],
+  "detail": {
+    "node_returncode": 0,
+    "case_mismatches": [],
+    "case_count": 14,
+    "k5": {
+      "seat_is_valid_tampered": true,
+      "ref_tampered_ok": false,
+      "seat_is_valid_nohash": true,
+      "ref_nohash_ok": false,
+      "seat_is_valid_nosender": true,
+      "ref_nosender_ok": false
+    },
+    "builder_parity": [
+      {
+        "item": "接入 Supabase 脊髓",
+        "match": true,
+        "hash16": "0b522cc800931730"
+      },
+      {
+        "item": "心跳",
+        "match": true,
+        "hash16": "02587ac35e54473d"
+      },
+      {
+        "item": "升级面双通道",
+        "match": true,
+        "hash16": "ba23dd84692ba1ff"
+      },
+      {
+        "item": "空段样本",
+        "match": true,
+        "hash16": "7914cc2d04d795b3"
+      },
+      {
+        "item": "非ASCII混合①②★emoji🚀",
+        "match": true,
+        "hash16": "178abe8af6c1834c"
+      }
+    ],
+    "m2_py": {
+      "total": 1000,
+      "unique": 800,
+      "dups": 200,
+      "all_valid": true,
+      "false_positives": 0
+    },
+    "m2_js": {
+      "total": 1000,
+      "unique": 800,
+      "dups": 200,
+      "all_valid": true,
+      "false_positives": 0
+    },
+    "replay_py": {
+      "total": 350,
+      "false_positives": 0
+    },
+    "replay_js": {
+      "total": 350,
+      "false_positives": 0
+    },
+    "m5": {
+      "injection_valid_cases": 1,
+      "all_structurally_valid": true,
+      "no_exec_property": "CONFIRMED_STATIC (validate 仅读结构/哈希，无 eval/exec/内容子进程)"
+    }
+  },
+  "red_lines": "零网络/零凭据/零生产钥；只读import他席umc纯函数；不改他席文件；不接线生产；确定性夹具无生产数据"
+}

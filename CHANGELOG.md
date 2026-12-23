@@ -3818,3 +3818,14 @@ Codex technical sender; ID OPL-PUBLIC-WITHDRAWAL-20261011. Removed withdrawn sou
 - 遗留：①蓝图提案候筹备组审议候主权人拍板；②真新增 5 项（16 子系统 SS 编号体系／双 server 整合裁定 :4173 Python×Node／defense-watch 监控对象校正／roster 9 vs SEATS 6 对齐／机密性 missing-LAYER 路线图候合规机构）皆 surface 候裁非本席施工；③候裁 16 项（石敢当 9／K3 4／主权人 3）；④persona 名候 seat-naming-ops；⑤本席入册候共认；⑥明文 SendKey 轮换建议维持。
 
 —— 守藏（DF-DOC-01）· qoder-882fec9c席 · additive A2A施工蓝图底稿归档 ——
+
+## 2026-12-23 06:37 · 守藏(DF-DOC-01)·qoder-882fec9c席 · S2/T-02 UMC 参考校验器施工构件归档（additive）
+- 谁：qoder-882fec9c席（git 身份守藏 DF-DOC-01；persona 名候主权人 seat-naming-ops 裁定，名不自命）
+- 何时：2026-12-23
+- 改了什么：①新增 `deliverables/20261223/seat-qoder-882fec9c/s2_umc_validator/`（4 件：umc_validator.py 5228B/f0cc0074677296cc ＋ umc_validator.mjs 6252B/9a9e06d274ba30af ＋ umc_validator_verify.py 14283B/36e088b6bdc83319 ＋ umc_validator_evidence.json 2434B/ffc2cb53f87b09b1，档号 DF-A2A-S2-UMC-20261223-QODER-882FEC9C-01）；②`deliverables/20261222/seat-qoder-882fec9c/INDEX.md` 追加 §十六.2 additive 子节（provenance 表 4 件＋关键实证＋诚实边界，§一冻结 7 件表＋§五-§十五＋§十六既有字节不动）；③本 CHANGELOG 条目。
+- 为什么：应机主令「您自主完成所有工作，并继续逐步推进 A2A 完成文档要求的宏伟建构设想」。蓝图 DOCUMENTS 已闭环（edfabaa 推送成功），本件转入**可建造本地参考层施工**——蓝图 §4 SS-03／§5 S2/T-02 之 UMC 契约参考校验器（Py＋TS 双实现），闭合 K5 msg_hash 缺口（他席 umc.is_valid 仅结构校验不验哈希）。属 critical path S1→S2→S4→S5→S7 之 S2 参考层，零网络零凭据可建造，不触 GATED 生产接线。
+- 边界（territory-respecting）：纯 additive，零触既有件／他席 territory（harmony-app/、quant-lab/、entry/）／权威名册 seat_roster_v1.json；**显式 pathspec git add（不 -A，红线优先于 AGENTS.md 串行纪律 git add -A）**；无 force push；凭据零明文（msg_hash 为 UNKEYED sha3_512 不需钥，夹具确定性生成无生产数据）；名不自命；**本件参考构件非生产接线**——生产 wiring（节点 is_valid＋msg_hash 验证强制）属石敢当 cairn-dsh＋主权人，本席只供采纳候共认（SELF_REPORTED_PENDING_CO_RECOGNITION），不修改他席 umc.py、不启动 :4173、不触生产钥、不实现生产 crypto；只读 import 他席纯函数（__main__ 守卫无副作用）；fixtures（400KB 可再生）与 __pycache__ 不归档。
+- 关键实证（本席 OWN 参考自检·all_pass 判据适用）：runner 实跑 rc=0，**12/12 检查全 PASS·all_pass=true·skipped=[]**——双绿逐案 14 案 Py==JS（ok/reasons/recomputed_hash）零分歧；K5 闭合交叉核验：篡改哈希/删除 msg_hash/缺 sender 三案他席 is_valid 均 true 而本席 validate 均 false；构建器 parity 5/5（含非 ASCII emoji🚀/空段/长段，他席 build_msg.msg_hash==本席 compute_msg_hash==build_msg_ref）；kind_of parity；M2 洪峰 Py+JS 均 1000→800 唯一/200 重复/误报 0；7 天回放 Py+JS 均 350/误报 0；M5 注入文本结构 valid 内容惰性 validate 无 exec（CONFIRMED_STATIC）。全 128 位 msg_hash parity 固定样本独立复核 MATCH（node v22.11.0 sha3-512 AVAILABLE，纠正 `in` 对数组测索引非成员之假阴性）。归档版 runner 经模块 import 验证从 cairn 位置正确向上定位 mirror/tools。runner 两处 open 加 newline="\n" 确定性写 LF（修正 Windows 文本模式 CRLF 陷阱：evidence.json 由 2525B/CRLF 归一为 2434B/LF，跨平台哈希稳定，与 autocrlf 提交 blob 一致）。
+- 遗留：①本参考构件候责任席（石敢当/hermes-argon）采纳共认，生产接线属他席＋主权人决策；②T-02 monorepo drills/ 每幕 YAML＋判据脚本入 CI（判据失败=构建红）属 S1 monorepo 集成 GATED 候码道账号；③蓝图其余 GATED/他席/冻结步骤（飞书账号/OpenIM 部署位/鸿蒙资质 AGC/百炼 403/SendKey 带外/常务局立法）仍候主权人外部解锁，本席不可自主伪造；④本席续于可建造本地参考层推进下一构件（T-07 Ed25519 参考等）；⑤persona 名候 seat-naming-ops；⑥本席入册候共认；⑦明文 SendKey 轮换建议维持。
+
+—— 守藏（DF-DOC-01）· qoder-882fec9c席 · additive S2/T-02 UMC 参考校验器施工构件归档 ——
