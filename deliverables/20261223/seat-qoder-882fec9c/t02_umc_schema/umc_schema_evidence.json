@@ -1,0 +1,63 @@
+{
+  "schema": "umc-schema-crosscheck-evidence/1",
+  "seat": "qoder-882fec9c",
+  "status": "SELF_REPORTED_PENDING_CO_RECOGNITION",
+  "artifact": "umc_v0.1.schema.json",
+  "all_pass": true,
+  "checks": {
+    "schema_wellformed": true,
+    "parity_required_9keys": true,
+    "parity_kind_enum": true,
+    "parity_version_const": true,
+    "parity_hash_pattern_128hex": true,
+    "parity_content_fields_string": true,
+    "valid_both_accept": true,
+    "invalid_structural_both_reject": true,
+    "tampered_hash_divergence_expected": true,
+    "flood_replay_both_accept": true,
+    "reply_to_allowed": true,
+    "unknown_key_rejected": true
+  },
+  "detail": {
+    "schema_id": "https://openplanlink.local/schema/umc-v0.1.json",
+    "required": [
+      "umc",
+      "kind",
+      "item",
+      "status",
+      "done",
+      "blocked",
+      "next",
+      "sender",
+      "msg_hash"
+    ],
+    "kind_enum": [
+      "hb",
+      "biz",
+      "esc"
+    ],
+    "valid_count": 5,
+    "invalid_structural_count": 8,
+    "invalid_ids": [
+      "missing_hash",
+      "missing_sender",
+      "bad_kind",
+      "wrong_version",
+      "malformed_hash",
+      "non_dict_list",
+      "non_dict_null",
+      "non_dict_str"
+    ],
+    "tampered_hash": {
+      "schema_accept": true,
+      "s2_accept": false,
+      "s2_reasons": [
+        "msg_hash_mismatch"
+      ],
+      "boundary": "JSON Schema 结构契约不验哈希正确性；K5 须 S2 validate 重算比对补全"
+    },
+    "flood_replay_count": 1350
+  },
+  "honest_boundary": "JSON Schema 声明式结构契约（键/类型/枚举/常量/128hex 形状）；msg_hash 重算比对（K5）属计算性校验超出 schema 能力，须 S2 validate 补全。tampered_hash 分歧为预期边界非 parity 失败。最小子集求值器仅覆盖本 schema 关键字，非通用引擎，零三方依赖。",
+  "red_lines": "零网络/零凭据/零生产钥；只读 import 本席 S2 参考；不改他席文件；不接线生产；名不自命"
+}

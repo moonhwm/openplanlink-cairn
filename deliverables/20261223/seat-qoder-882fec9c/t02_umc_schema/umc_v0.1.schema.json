@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openplanlink.local/schema/umc-v0.1.json",
+  "title": "UMC v0.1 消息契约（OpenPlanLink A2A）",
+  "description": "UMC v0.1 九键契约之声明式 JSON Schema。grounded: openplanlink-mirror/tools/umc.py + 本席 S2 umc_validator（qoder-882fec9c）。本 schema 强制结构性契约（键完整性/类型/kind 三面枚举/version 常量/msg_hash 128hex 形状）；msg_hash 之 sha3_512 重算比对（K5 闭合）属计算性校验，超出声明式 schema 能力，须 S2 validate 补全——schema 接受不等于哈希正确。reply_to 为 --reply 成链可选父 msg_hash 指针，不入 msg_hash preimage（8 内容字段）。性质 SELF_REPORTED_PENDING_CO_RECOGNITION 候责任席采纳共认；名不自命。",
+  "type": "object",
+  "required": ["umc", "kind", "item", "status", "done", "blocked", "next", "sender", "msg_hash"],
+  "additionalProperties": false,
+  "properties": {
+    "umc": {
+      "type": "string",
+      "const": "v0.1",
+      "description": "契约版本常量"
+    },
+    "kind": {
+      "type": "string",
+      "enum": ["hb", "biz", "esc"],
+      "description": "三面：hb 心跳 / biz 业务 / esc 升级面"
+    },
+    "item": {
+      "type": "string",
+      "description": "五段式·事项"
+    },
+    "status": {
+      "type": "string",
+      "description": "五段式·状态"
+    },
+    "done": {
+      "type": "string",
+      "description": "五段式·已完成"
+    },
+    "blocked": {
+      "type": "string",
+      "description": "五段式·阻塞"
+    },
+    "next": {
+      "type": "string",
+      "description": "五段式·下一步"
+    },
+    "sender": {
+      "type": "string",
+      "description": "席位键（身份标签）"
+    },
+    "msg_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{128}$",
+      "description": "sha3_512(8 内容字段 canonical JSON: sort_keys=True, ensure_ascii=False, separators=(', ', ': ')) hexdigest，恒 128 小写 hex；先算后写，不入自身 preimage。形状由本 schema 强制；重算比对（K5）属 S2 validate。"
+    },
+    "reply_to": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{128}$",
+      "description": "可选·--reply 成链之父 msg_hash 指针；不入 msg_hash preimage（仅 8 内容字段算定）。"
+    }
+  }
+}
