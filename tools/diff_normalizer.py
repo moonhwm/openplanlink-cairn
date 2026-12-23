@@ -12,6 +12,8 @@ SIG = [
     (re.compile(r'[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}'), 'UUID'),
     # ★第六类（v1.1.0）：KSYUN 临时桶图链日期段（2026-12-22→23 类轮换）
     (re.compile(r'(ks3-[a-z0-9-]+\.ksyun\.com/tmp/layout/tmp/)\d{4}-\d{2}-\d{2}'), r'\1KSYUN_TMP_DATE'),
+    # ★第七类（v1.2.0）：KSYUN coop-export 导出哈希轮换（exporter_<40hex> → 每轮换导出批次）
+    (re.compile(r'(ksyun\.com/exporter_)[0-9a-f]{40}'), r'\1KSYUN_EXPORTER'),
 ]
 
 def norm(s):
