@@ -1,0 +1,147 @@
+diff --git a/deliverables/20261223/seat-qoder-882fec9c/s5_drill_engine/drill_engine_ref.py b/deliverables/20261223/seat-qoder-882fec9c/s5_drill_engine/drill_engine_ref.py
+--- a/deliverables/20261223/seat-qoder-882fec9c/s5_drill_engine/drill_engine_ref.py
++++ b/deliverables/20261223/seat-qoder-882fec9c/s5_drill_engine/drill_engine_ref.py
+@@ -4,7 +4,7 @@
+
+ 定位与红线：
+ - 纯标准库＋只读 import 本席 S2 umc_validator（build/validate/dedup 复用）＋S4 FakeClock（受控假时钟）。
+-- 零网络零凭据零生产钥零生产脊髓读：回放器＝**合成确定性 7 天时序**（random.Random(seed)），
++- 零网络零凭据零生产钥零生产脊髓读：回放器＝**合成确定性 7 天时序**（逐日 50 条已知有效业务消息），
+   **非读生产脊髓 SQL dump**（生产 dump 含真数据/凭据属他席 GATED）；总线/队列/台账全内存。
+ - 不启 :4173、不建 K8s、不引付费、不碰生产脊髓写路径、不接真实 cron/飞书/Server酱（他席 GATED）；
+   不改他席文件；名不自命候共认。
+@@ -273,15 +273,34 @@
+             "delivery_latency_mean_s": sum(waits) / len(waits) if waits else None,
+         }
+
+-    def run_replay_7day(self):
+-        msgs = self.gen.replay_7day(per_day=50)   # 350
+-        unique, dup = umc.dedup_by_hash(msgs)
+-        distinct = {m["msg_hash"] for m in msgs}
++    def run_replay_7day(self, messages=None):
++        if messages is None:
++            messages = self.gen.replay_7day()
++        clock = FakeClock(0)
++        accepted = []
++        daily = []
++        for start in range(0, len(messages), 50):
++            batch = messages[start:start + 50]
++            valid = [m for m in batch if umc.validate(m)[0]]
++            daily.append([clock.now(), len(batch), len(valid)])
++            accepted.extend(valid)
++            clock.advance(DAY)
++
++        output, dup = umc.dedup_by_hash([m.copy() for m in accepted])
++        expected = {m["msg_hash"]: m for m in accepted}
++        hashes = {m.get("msg_hash") for m in output}
++        matched = {m.get("msg_hash") for m in output if expected.get(m.get("msg_hash")) == m}
+         return {
+-            "generated": len(msgs),
+-            "unique": len(unique),
++            "generated": len(messages),
++            "daily": daily,
++            "duration_s": clock.now(),
++            "false_positive": len(messages) - len(accepted),
++            "emitted": len(output),
++            "unique": len(hashes),
+             "dup": dup,
+-            "false_positive": len(distinct) - len(unique),
++            "missing": len(expected) - len(matched),
++            "unexpected": len(output) - len(matched),
++            "in_order": output == accepted,
+         }
+
+     def determinism_probe(self):
+diff --git a/deliverables/20261223/seat-qoder-882fec9c/s5_drill_engine/drill_engine_verify.py b/deliverables/20261223/seat-qoder-882fec9c/s5_drill_engine/drill_engine_verify.py
+--- a/deliverables/20261223/seat-qoder-882fec9c/s5_drill_engine/drill_engine_verify.py
++++ b/deliverables/20261223/seat-qoder-882fec9c/s5_drill_engine/drill_engine_verify.py
+@@ -3,7 +3,7 @@
+ """drill_engine_verify.py —— SS-07 S5 回放器＋发生器＋调度器 M1–M3 三连绿独立参考核验 runner（本席 qoder-882fec9c）。
+
+ 定位与红线：
+-- 纯标准库＋只读 import 本席 S5 引擎 drill_engine_ref（其内复用本席 S2 umc_validator＋S4 FakeClock）。
++- Python 标准库＋本地 Node 调用本席 S2 校验器＋只读 import 本席 S5 引擎 drill_engine_ref（其内复用本席 S2 umc_validator＋S4 FakeClock）。
+ - 零网络零凭据零生产钥零生产脊髓读；合成确定性时序＋受控假时钟；不启 :4173、不建 K8s、不引付费、
+   不碰生产脊髓写路径、不接真实 cron/飞书/Server酱；不改他席文件；名不自命候共认。
+ - 本席 OWN 参考自检 all_pass 适用（验 M1–M3 判据逻辑可被满足）；staging 云部署/真实 cron/生产脊髓回放
+@@ -12,7 +12,9 @@
+ """
+ import json
+ import os
++import subprocess
+ import sys
++import tempfile
+ from unittest.mock import patch
+
+ HERE = os.path.dirname(os.path.abspath(__file__))
+@@ -31,7 +33,8 @@
+     m1 = dm.run_m1()
+     m2 = dm.run_m2()
+     m3 = dm.run_m3()
+-    rp = dm.run_replay_7day()
++    messages = dm.gen.replay_7day()
++    rp = dm.run_replay_7day(messages)
+     det = dm.determinism_probe()
+     detail["m1"] = m1
+     detail["m2"] = m2
+@@ -119,10 +122,48 @@
+     checks["m3_receivers_observed"] = set(m3["receivers"]) == set(mine.SEATS)
+
+     # 回放器＋调度器
++    validator = os.path.join(os.path.dirname(HERE), "s2_umc_validator", "umc_validator.mjs")
++    with tempfile.TemporaryDirectory() as tmp:
++        fixture = os.path.join(tmp, "replay.json")
++        with open(fixture, "w", encoding="utf-8") as fp:
++            json.dump({"replay": messages}, fp)
++        node = json.loads(subprocess.check_output(["node", validator, fixture], timeout=30))["replay"]
++    detail["node_replay"] = node
+     checks["replay_7day_zero_false_positive"] = (
+-        rp["generated"] == 350 and rp["unique"] == 350 and rp["dup"] == 0 and rp["false_positive"] == 0
+-    )
+-    checks["scheduler_deterministic_replay"] = det is True
++        rp["generated"] == rp["emitted"] == rp["unique"] == 350
++        and rp["dup"] == rp["false_positive"] == rp["missing"] == rp["unexpected"] == 0
++        and rp["in_order"] and node == {"total": 350, "false_positives": 0}
++    )
++    checks["replay_daily_schedule"] = (
++        rp["daily"] == [[d * 86400, 50, 50] for d in range(7)] and rp["duration_s"] == 604800
++        and [m["item"] for m in messages] == [f"day{d}-{i}" for d in range(7) for i in range(50)]
++    )
++    checks["scheduler_deterministic_replay"] = det is True and Drillmaster().run_replay_7day() == rp
++
++    def replace_last(batch):
++        unique, duplicates = dedup(batch)
++        unique[-1] = unique[0].copy()
++        return unique, duplicates
++
++    with patch.object(mine.umc, "dedup_by_hash", replace_last):
++        swapped = dm.run_replay_7day(messages)
++    checks["replay_substitution_detected"] = (
++        swapped["emitted"] == 350 and swapped["unique"] == 349 and not swapped["in_order"]
++        and swapped["missing"] == swapped["unexpected"] == 1 and swapped["false_positive"] == 0
++    )
++    with patch.object(mine.umc, "dedup_by_hash", change_body):
++        changed = dm.run_replay_7day(messages)
++    checks["replay_content_change_detected"] = (
++        changed["unique"] == 350 and changed["missing"] == changed["unexpected"] == 1
++        and not changed["in_order"] and changed["false_positive"] == 0
++    )
++    validate = mine.umc.validate
++    with patch.object(mine.umc, "validate", lambda m: (False, []) if m == messages[50] else validate(m)):
++        rejected = dm.run_replay_7day(messages)
++    checks["replay_rejection_counted"] = (
++        rejected["false_positive"] == 1 and rejected["daily"][1] == [86400, 50, 49]
++        and rejected["emitted"] == 349 and rejected["missing"] == rejected["unexpected"] == 0
++    )
+
+     # M1–M3 三连绿聚合
+     verdicts = {act.upper(): all(v for k, v in checks.items() if k.startswith(act + "_"))
+@@ -143,7 +184,7 @@
+         "detail": detail,
+         "honest_boundary": (
+             "本件是 SS-07 S5 离线模拟演练引擎独立参考，非生产 staging 云部署/真实 cron/生产脊髓回放。"
+-            "回放器＝合成确定性 7 天时序（random.Random(seed)），非读生产脊髓 SQL dump（生产 dump 含真数据/凭据"
++            "回放器＝合成 7 天，每日 50 条已知有效业务消息。Python 按日校验、核对去重输出；Node 校验同一批输入。非读生产脊髓 SQL dump（生产 dump 含真数据/凭据"
+             "属他席 GATED）；发生器剧本参数化（M1 100席×1条/分×30分 hb 风暴＋7000 背景 biz／M2 1000biz×20%重复／"
+             "M3 正常100＋3×关停60s×100）；调度器受控假时钟 tick 驱动非真实 cron。"
+             "M1 按模拟时刻与发送席核对；M2 并行比对 S2 去重和内存 SQLite 唯一键写入，消费仅指读回后进入 S4 模拟收件箱，非生产业务执行；"

@@ -1,0 +1,578 @@
+diff --git a/deliverables/20261223/seat-qoder-882fec9c/s5_drill_engine/drill_engine_ref.py b/deliverables/20261223/seat-qoder-882fec9c/s5_drill_engine/drill_engine_ref.py
+--- a/deliverables/20261223/seat-qoder-882fec9c/s5_drill_engine/drill_engine_ref.py
++++ b/deliverables/20261223/seat-qoder-882fec9c/s5_drill_engine/drill_engine_ref.py
+@@ -16,6 +16,7 @@
+   生产脊髓回放。M4（飞书+Server酱/ntfy 双通道≤60s）/M5（全节点注入拒绝）属 S7 合入＋实生态外呼 GATED，
+   不在本件范围；本件不判他席 pass/fail、不伪造共认、不接线生产。
+ """
++from collections import Counter
+ import os
+ import random
+ import sys
+@@ -24,9 +25,9 @@
+ sys.path.insert(0, os.path.join(os.path.dirname(HERE), "s2_umc_validator"))
+ sys.path.insert(0, os.path.join(os.path.dirname(HERE), "s4_seat_formation"))
+ import umc_validator as umc            # 本席 S2（build/validate/dedup 复用）
+-from seat_formation_ref import FakeClock, SOVEREIGN   # 本席 S4（受控假时钟＋机主常量）
+-
+-HB_RATIO_CAP = 0.30
++from seat_formation_ref import FakeClock, Formation, HB_RATIO_CAP, MockSeat, ROSTER, SOVEREIGN, Vault
++
++SEATS = tuple(key for key, _ in ROSTER)
+ DAY = 24 * 3600
+
+
+@@ -39,13 +40,10 @@
+
+     def hb_storm(self, seats=100, per_min=1, minutes=30):
+         """M1 心跳风暴：seats×per_min×minutes 条 hb（聚合通道，非直发机主）。"""
+-        out = []
+-        for m in range(minutes):
+-            for s in range(seats):
+-                for _ in range(per_min):
+-                    out.append(umc.build_msg_ref(
+-                        "hb", "hb.tick", "ok", sender="storm-seat-%03d" % s))
+-        return out
++        for minute in range(minutes):
++            yield [umc.build_msg_ref("hb", "hb.tick", "ok", done=f"{minute}:{tick}",
++                                     sender=f"storm-seat-{s:03d}")
++                   for s in range(seats) for tick in range(per_min)]
+
+     def background_biz(self, n):
+         out = []
+@@ -85,43 +83,39 @@
+         return out
+
+
+-class MockBus:
+-    """内存总线＋心跳聚合通道＋投递器（可关停）＋挂账队列（零生产脊髓写）。"""
+-
++class StormFormation(Formation):
+     def __init__(self, clock):
+-        self.clock = clock
+-        self.hb_rollup = []
+-        self.sovereign_hb = []      # 机主侧心跳，须恒空（N-5/M1）
+-        self.hb_count = 0
+-        self.biz_count = 0
+-        self.deliverer_up = True
+-        self.queue = []             # 挂账（投递器关停时累积）
+-        self.delivered = []
+-        self.silent_drop = 0
+-
+-    def submit_hb(self, msg):
+-        # 心跳走聚合通道 rollup，永不直发机主
+-        self.hb_rollup.append(msg)
+-        self.hb_count += 1
+-
+-    def submit_biz(self, msg):
+-        self.biz_count += 1
+-        if self.deliverer_up:
+-            self.delivered.append(msg)
+-        else:
+-            self.queue.append(msg)   # 挂账，不静默丢弃
+-
+-    def pause(self):
+-        self.deliverer_up = False
+-
+-    def resume(self):
+-        self.deliverer_up = True
+-        self.delivered.extend(self.queue)
+-        self.queue.clear()
+-
+-    def hb_ratio(self):
+-        total = self.hb_count + self.biz_count
+-        return (self.hb_count / total) if total else 0.0
++        super().__init__(clock, Vault())
++        self.ticks = Counter()
++
++    def aggregate_hb(self, seat_key):
++        super().aggregate_hb(seat_key)
++        self.ticks[self.clock.now(), seat_key] += 1
++
++
++def add_mock(bus, key):
++    seat = MockSeat(key, "合成演练", bus.clock, bus.vault)
++    seat.register(bus.registry)
++    bus.seats[key] = seat
++    return seat
++
++
++def triple_green(m1, m2, m3):
++    return (
++        m1["sovereign_hb"] == m1["missing_ticks"] == m1["unexpected_ticks"] == 0
++        and m1["generated_hb"] == m1["rollup_hb"] == 3000 and m1["rollup_completeness"] == 1
++        and m1["duration_s"] == 1800 and m1["minute_counts"] == [100] * 30
++        and m1["background_delivered"] == 7000 and m1["hb_ratio"] <= HB_RATIO_CAP
++        and m2["generated"] == 1000 and m2["dup_count"] == 200
++        and m2["unique_landed"] == m2["expected_unique"] == m2["consumed"] == 800
++        and m2["repeat_consumption"] == m2["false_positive"] == 0
++        and m3["generated"] == m3["matched"] == m3["delivered"] == 400
++        and m3["final_delivery_rate"] == 1 and m3["outage_seconds"] == 180
++        and m3["suspense_peaks"] == [100] * 3 and m3["depth_after_resume"] == [0] * 3
++        and m3["suspense_cleared"] and m3["wait_counts"] == {"0": 100, "60": 300}
++        and m3["silent_drop"] == m3["unexpected_receipts"] == m3["remaining_queue"] == 0
++        and set(m3["receivers"]) == set(SEATS)
++    )
+
+
+ class Drillmaster:
+@@ -132,20 +126,34 @@
+
+     def run_m1(self):
+         clock = FakeClock(0)
+-        bus = MockBus(clock)
+-        storm = self.gen.hb_storm(seats=100, per_min=1, minutes=30)   # 3000 hb
+-        bg = self.gen.background_biz(7000)                            # 7000 biz → ratio 0.30
+-        for msg in storm:
+-            bus.submit_hb(msg)
+-            clock.advance(60)   # 1 条/分节奏（假时钟）
+-        for msg in bg:
+-            bus.submit_biz(msg)
+-        return {
+-            "generated_hb": len(storm),
+-            "rollup_hb": len(bus.hb_rollup),
+-            "sovereign_hb": len(bus.sovereign_hb),
++        bus = StormFormation(clock)
++        sources = [add_mock(bus, f"storm-seat-{i:03d}") for i in range(100)]
++        observer = add_mock(bus, SOVEREIGN)
++        background = add_mock(bus, "storm-bg")
++        bg = self.gen.background_biz(7000)
++        expected = Counter((minute * 60, s.seat_key) for minute in range(30) for s in sources)
++        counts = []
++        generated = 0
++        for minute, batch in enumerate(self.gen.hb_storm(seats=100, per_min=1, minutes=30)):
++            generated += len(batch)
++            before = bus.hb_count
++            for msg in batch:
++                bus.seats[msg["sender"]].send(bus, msg)
++            counts.append(bus.hb_count - before)
++            for msg in bg[minute::30]:
++                background.send(bus, msg, recipient=sources[minute % len(sources)].seat_key)
++            clock.advance(60)
++        return {
++            "generated_hb": generated,
++            "rollup_hb": bus.hb_count,
++            "sovereign_hb": sum(m["kind"] == "hb" for m in observer.inbox),
+             "hb_ratio": bus.hb_ratio(),
+-            "rollup_completeness": (len(bus.hb_rollup) / len(storm)) if storm else 0.0,
++            "background_delivered": sum(m["kind"] == "biz" for m in bus.delivered),
++            "duration_s": clock.now(),
++            "minute_counts": counts,
++            "missing_ticks": (expected - bus.ticks).total(),
++            "unexpected_ticks": (bus.ticks - expected).total(),
++            "rollup_completeness": (bus.ticks & expected).total() / expected.total(),
+         }
+
+     def run_m2(self):
+@@ -173,31 +181,72 @@
+
+     def run_m3(self):
+         clock = FakeClock(0)
+-        bus = MockBus(clock)
++        bus = Formation(clock, Vault()).build()
++        source = add_mock(bus, "m3-src")
+         normal, cycles = self.gen.outage_stream(normal=100, cycles=3, per_cycle=100)
+-        generated = len(normal) + sum(len(c) for c in cycles)
+-        for msg in normal:
+-            bus.submit_biz(msg)
+-        peaks = []
+-        for cyc in cycles:
+-            bus.pause()
+-            clock.advance(60)   # 关停 60s
+-            for msg in cyc:
+-                bus.submit_biz(msg)
+-            peaks.append(len(bus.queue))   # 挂账涨
+-            bus.resume()                   # 恢复 → 清
+-            clock.advance(60)
+-        final_delivery = (len(bus.delivered) / generated) if generated else 0.0
+-        accounting = generated - len(bus.delivered) - len(bus.queue)
+-        return {
+-            "generated": generated,
+-            "delivered": len(bus.delivered),
+-            "remaining_queue": len(bus.queue),
+-            "final_delivery_rate": final_delivery,
++        expected = Counter()
++        received = Counter()
++        submitted = {}
++        destinations = {}
++        waits = []
++        peaks, depths = [], []
++        downtime = 0
++        queue = []
++        def pending_count():
++            return len(queue) + bus.suspense_depth + sum(len(s.suspense) for s in bus.seats.values())
++
++        for batch_no, batch in enumerate([normal, *cycles]):
++            paused = batch_no > 0
++            start = clock.now()
++            offsets = {key: len(bus.seats[key].inbox) for key in SEATS}
++            for i, msg in enumerate(batch):
++                target = SEATS[i % len(SEATS)]
++                key = (target, msg["msg_hash"])
++                expected[key] += 1
++                submitted[key] = clock.now()
++                destinations[msg["msg_hash"]] = target
++                if paused:
++                    queue.append((target, msg))
++                else:
++                    source.send(bus, msg, recipient=target)
++            if paused:
++                peaks.append(pending_count())
++                clock.advance(60)
++                downtime += clock.now() - start
++                for target, msg in queue:
++                    source.send(bus, msg, recipient=target)
++                queue.clear()
++                depths.append(pending_count())
++            # 收件箱是独立观察点，不以发送返回值替代收件。
++            for target, offset in offsets.items():
++                for msg in bus.seats[target].inbox[offset:]:
++                    key = (target, msg["msg_hash"] if umc.validate(msg)[0] else None)
++                    received[key] += 1
++                    if received[key] <= expected[key]:
++                        waits.append(clock.now() - submitted[key])
++            if paused:
++                clock.advance(60)
++        held = Counter((target, msg["msg_hash"]) for target, msg in bus.suspense)
++        held.update((destinations[msg["msg_hash"]], msg["msg_hash"]) for msg in source.suspense)
++        held.update((target, msg["msg_hash"]) for target in SEATS for msg in bus.seats[target].suspense)
++        matched = expected & received
++        remaining = pending_count()
++        return {
++            "generated": expected.total(),
++            "delivered": received.total(),
++            "matched": matched.total(),
++            "receivers": sorted({target for target, _ in matched}),
++            "remaining_queue": remaining,
++            "final_delivery_rate": matched.total() / expected.total() if expected else 0.0,
+             "suspense_peaks": peaks,
+-            "suspense_cleared": len(bus.queue) == 0,
+-            "silent_drop": accounting,
+-            "outage_seconds": 60 * len(cycles),
++            "depth_after_resume": depths,
++            "suspense_cleared": remaining == 0,
++            "silent_drop": (expected - received - held).total(),
++            "unexpected_receipts": (received - expected).total(),
++            "outage_seconds": downtime,
++            "wait_counts": dict(Counter(map(str, waits))),
++            "delivery_latency_max_s": max(waits, default=None),
++            "delivery_latency_mean_s": sum(waits) / len(waits) if waits else None,
+         }
+
+     def run_replay_7day(self):
+diff --git a/deliverables/20261223/seat-qoder-882fec9c/s5_drill_engine/drill_engine_verify.py b/deliverables/20261223/seat-qoder-882fec9c/s5_drill_engine/drill_engine_verify.py
+--- a/deliverables/20261223/seat-qoder-882fec9c/s5_drill_engine/drill_engine_verify.py
++++ b/deliverables/20261223/seat-qoder-882fec9c/s5_drill_engine/drill_engine_verify.py
+@@ -13,6 +13,7 @@
+ import json
+ import os
+ import sys
++from unittest.mock import patch
+
+ HERE = os.path.dirname(os.path.abspath(__file__))
+ sys.path.insert(0, HERE)
+@@ -44,6 +45,26 @@
+         m1["rollup_completeness"] == 1.0 and m1["rollup_hb"] == m1["generated_hb"] == 3000
+     )
+
++    checks["m1_thirty_minute_batches"] = (
++        m1["duration_s"] == 1800 and m1["minute_counts"] == [100] * 30
++        and m1["missing_ticks"] == m1["unexpected_ticks"] == 0
++        and m1["background_delivered"] == 7000
++    )
++
++    aggregate = mine.StormFormation.aggregate_hb
++
++    def duplicate_tick(bus, key):
++        if bus.clock.now() == 0 and key == "storm-seat-099":
++            key = "storm-seat-098"
++        aggregate(bus, key)
++
++    with patch.object(mine.StormFormation, "aggregate_hb", duplicate_tick):
++        duplicate = dm.run_m1()
++    checks["tick_substitution_detected"] = (
++        duplicate["rollup_hb"] == 3000 and duplicate["missing_ticks"] == duplicate["unexpected_ticks"] == 1
++        and not mine.triple_green(duplicate, m2, m3)
++    )
++
+     # M2 洪峰幂等
+     checks["m2_dedup_exactly_800_landed"] = m2["unique_landed"] == m2["expected_unique"] == 800
+     checks["m2_dup_count_200_of_1000"] = m2["dup_count"] == 200 and m2["generated"] == 1000
+@@ -57,7 +78,14 @@
+     checks["m3_suspense_rise_then_clear"] = (
+         all(p > 0 for p in m3["suspense_peaks"]) and m3["suspense_cleared"] and m3["remaining_queue"] == 0
+     )
+-    checks["m3_zero_silent_drop_accounting"] = m3["silent_drop"] == 0
++    checks["m3_zero_silent_drop_accounting"] = (
++        m3["silent_drop"] == m3["unexpected_receipts"] == 0 and m3["matched"] == 400
++    )
++    checks["m3_cycle_timing"] = (
++        m3["outage_seconds"] == 180 and m3["suspense_peaks"] == [100] * 3
++        and m3["depth_after_resume"] == [0] * 3 and m3["wait_counts"] == {"0": 100, "60": 300}
++    )
++    checks["m3_receivers_observed"] = set(m3["receivers"]) == set(mine.SEATS)
+
+     # 回放器＋调度器
+     checks["replay_7day_zero_false_positive"] = (
+@@ -66,11 +94,10 @@
+     checks["scheduler_deterministic_replay"] = det is True
+
+     # M1–M3 三连绿聚合
+-    m1_green = checks["m1_sovereign_hb_zero"] and checks["m1_spinal_hb_ratio_le_30pct"] and checks["m1_hb_rollup_completeness_100pct"]
+-    m2_green = checks["m2_dedup_exactly_800_landed"] and checks["m2_dup_count_200_of_1000"] and checks["m2_zero_repeat_consumption"] and checks["m2_zero_false_positive"]
+-    m3_green = checks["m3_final_delivery_100pct"] and checks["m3_suspense_rise_then_clear"] and checks["m3_zero_silent_drop_accounting"]
+-    checks["m1_m2_m3_triple_green"] = m1_green and m2_green and m3_green
+-    detail["triple_green"] = {"M1": m1_green, "M2": m2_green, "M3": m3_green}
++    verdicts = {act.upper(): all(v for k, v in checks.items() if k.startswith(act + "_"))
++                for act in ("m1", "m2", "m3")}
++    checks["m1_m2_m3_triple_green"] = all(verdicts.values()) and mine.triple_green(m1, m2, m3)
++    detail["triple_green"] = verdicts
+
+     scored = [v for v in checks.values() if v is not None]
+     all_pass = bool(scored) and all(scored)
+@@ -87,9 +114,8 @@
+             "本件是 SS-07 S5 离线模拟演练引擎独立参考，非生产 staging 云部署/真实 cron/生产脊髓回放。"
+             "回放器＝合成确定性 7 天时序（random.Random(seed)），非读生产脊髓 SQL dump（生产 dump 含真数据/凭据"
+             "属他席 GATED）；发生器剧本参数化（M1 100席×1条/分×30分 hb 风暴＋7000 背景 biz／M2 1000biz×20%重复／"
+-            "M3 正常100＋3×关停60s×100）；调度器受控假时钟 tick 驱动非真实 cron。M1 机主侧0/脊髓心跳0.30≤0.30/"
+-            "rollup完整3000/3000=100%；M2 去重恰800落库/200重复/零重复消费/误报0（真唯一件被误丢数，非自证）；"
+-            "M3 最终投递400/400=100%/挂账先涨[100,100,100]后清0/零静默丢弃对账一致；7天回放350零误报；同 seed 确定性。"
++            "M3 正常100＋3×关停60s×100）；调度器受控假时钟 tick 驱动非真实 cron。"
++            "M1 按模拟时刻与发送席核对；M3 按目标席与消息摘要核对实际模拟收件箱，结果见 detail。"
+             "M4（飞书+Server酱/ntfy 双通道≤60s）/M5（全节点注入拒绝）属 S7 合入＋实生态外呼 GATED 不在本件范围；"
+             "staging 云/真实 cron/生产脊髓回放/monorepo drills/ 入 CI（S1 候码道账号）属他席 GATED。"
+             "本件只确证 M1–M3 判据逻辑可被满足，不判他席 pass/fail、不伪造共认、不接线生产。"
+diff --git a/deliverables/20261223/seat-qoder-882fec9c/s6_dashboard/dashboard_ref.py b/deliverables/20261223/seat-qoder-882fec9c/s6_dashboard/dashboard_ref.py
+--- a/deliverables/20261223/seat-qoder-882fec9c/s6_dashboard/dashboard_ref.py
++++ b/deliverables/20261223/seat-qoder-882fec9c/s6_dashboard/dashboard_ref.py
+@@ -21,49 +21,10 @@
+ for _sib in ("s2_umc_validator", "s4_seat_formation", "s5_drill_engine"):
+     sys.path.insert(0, os.path.join(BASE, _sib))
+ import drill_engine_ref as drill   # 本席 S5（M1–M3 指标＋Generator）
+-from seat_formation_ref import Formation, FakeClock, Vault, ROSTER, WEEK   # 本席 S4（编队/参演）
++from seat_formation_ref import ROSTER
+
+ HB_RATIO_CAP = drill.HB_RATIO_CAP
+ METRIC_LABELS = ("心跳占比", "投递时延", "挂账深度", "参演率")
+-
+-
+-class TimedBus:
+-    """受控假时钟投递器：记录 submit→deliver 时延（S6 投递时延指标，零生产脊髓写）。
+-
+-    正常段即时投递（时延 0）；关停段挂账，恢复时按 now-submit_time 计真实等待时延。
+-    """
+-
+-    def __init__(self, clock):
+-        self.clock = clock
+-        self.up = True
+-        self.pending = []      # (msg, submit_time)
+-        self.latencies = []
+-        self.delivered = 0
+-
+-    def submit(self, msg):
+-        t = self.clock.now()
+-        if self.up:
+-            self.latencies.append(self.clock.now() - t)
+-            self.delivered += 1
+-        else:
+-            self.pending.append((msg, t))
+-
+-    def pause(self):
+-        self.up = False
+-
+-    def resume(self):
+-        self.up = True
+-        now = self.clock.now()
+-        for _msg, t in self.pending:
+-            self.latencies.append(now - t)
+-            self.delivered += 1
+-        self.pending.clear()
+-
+-    def max_latency(self):
+-        return max(self.latencies) if self.latencies else 0.0
+-
+-    def mean_latency(self):
+-        return (sum(self.latencies) / len(self.latencies)) if self.latencies else 0.0
+
+
+ class Dashboard:
+@@ -78,68 +39,46 @@
+         m2 = dm.run_m2()
+         m3 = dm.run_m3()
+
+-        # 参演率（S4 编队 10 席本周参演，N-3）
+-        clock = FakeClock(0)
+-        fr = Formation(clock, Vault()).build()
+-        week = WEEK
+-        for seat in fr.seats.values():
+-            seat.participate(week)
+-        active = [k for k, s in fr.seats.items() if week in s.drill_weeks and not s.dormant]
+-        participation_rate = len(active) / len(fr.seats) if fr.seats else 0.0
++        active = set(m3["receivers"])
+         roster = [
+-            {"seat": k, "capability": cap, "participated": week in fr.seats[k].drill_weeks}
+-            for k, cap in ROSTER
++            {"seat": key, "capability": cap, "participated": key in active}
++            for key, cap in ROSTER
+         ]
+-
+-        # 投递时延（受控假时钟计时投递：正常100＋3×关停60s×100，复用 S5 Generator）
+-        tclock = FakeClock(0)
+-        tbus = TimedBus(tclock)
+-        gen = drill.Generator(self.seed)
+-        normal, cycles = gen.outage_stream(normal=100, cycles=3, per_cycle=100)
+-        for msg in normal:
+-            tbus.submit(msg)
+-        for cyc in cycles:
+-            tbus.pause()
+-            for msg in cyc:
+-                tbus.submit(msg)
+-            tclock.advance(60)   # 关停 60s
+-            tbus.resume()
+-            tclock.advance(60)
+
+         metrics = {
+             "hb_ratio": m1["hb_ratio"],
+             "hb_ratio_cap": HB_RATIO_CAP,
+-            "delivery_latency_max_s": tbus.max_latency(),
+-            "delivery_latency_mean_s": tbus.mean_latency(),
+-            "suspense_depth_peak": max(m3["suspense_peaks"]) if m3["suspense_peaks"] else 0,
++            "delivery_latency_max_s": m3["delivery_latency_max_s"],
++            "delivery_latency_mean_s": m3["delivery_latency_mean_s"],
++            "suspense_depth_peak": max(m3["suspense_peaks"], default=0),
+             "suspense_depth_final": m3["remaining_queue"],
+-            "participation_rate": participation_rate,
++            "participation_rate": len(active) / len(roster),
+             "participating_seats": len(active),
+-            "roster_size": len(fr.seats),
++            "roster_size": len(roster),
+         }
+-        triple_green = (
+-            m1["sovereign_hb"] == 0 and m1["hb_ratio"] <= HB_RATIO_CAP and m1["rollup_completeness"] == 1.0
+-            and m2["unique_landed"] == m2["expected_unique"] == 800 and m2["repeat_consumption"] == 0 and m2["false_positive"] == 0
+-            and m3["final_delivery_rate"] == 1.0 and m3["suspense_cleared"] and m3["silent_drop"] == 0
+-        )
++        triple_green = drill.triple_green(m1, m2, m3)
+         drill_summary = {"M1": m1, "M2": m2, "M3": m3, "triple_green": triple_green}
+         return metrics, roster, drill_summary
+
+
+ def render_one_pager(metrics, roster, drill_summary, week_label="2026-W52"):
+     """每周一页纸生成器（T-06）：自动产出含四指标＋参演清单＋三连绿摘要的 Markdown。"""
+-    g = "绿" if drill_summary["triple_green"] else "红"
++    g = "通过" if drill_summary["triple_green"] else "未通过"
++    m1, m3 = drill_summary["M1"], drill_summary["M3"]
++    latency = "无有效收件" if not m3["matched"] else (
++        "最长 %.0fs / 平均 %.1fs" % (metrics["delivery_latency_max_s"], metrics["delivery_latency_mean_s"])
++    )
+     lines = [
+-        "# A2A 每周一页纸 · %s" % week_label,
++        "# A2A 每周一页纸 · 离线模拟 · %s" % week_label,
+         "",
+         "## 看板四指标",
+         "",
+         "| 指标 | 值 | 判据 |",
+         "|---|---|---|",
+-        "| 心跳占比 | %.0f%% | ≤%.0f%%（N-2） |" % (metrics["hb_ratio"] * 100, metrics["hb_ratio_cap"] * 100),
+-        "| 投递时延 | max %.0fs / mean %.1fs | 关停 60s 内挂账恢复投递 |" % (metrics["delivery_latency_max_s"], metrics["delivery_latency_mean_s"]),
+-        "| 挂账深度 | peak %d → final %d | 先涨后清·零静默丢弃（M3） |" % (metrics["suspense_depth_peak"], metrics["suspense_depth_final"]),
+-        "| 参演率 | %.0f%%（%d/%d 席） | 每周≥1 幕（N-3） |" % (metrics["participation_rate"] * 100, metrics["participating_seats"], metrics["roster_size"]),
++        "| 心跳占比 | %.2f%% | ≤%.0f%%（N-2） |" % (metrics["hb_ratio"] * 100, metrics["hb_ratio_cap"] * 100),
++        "| 投递时延 | %s | M3 提交至匹配收件（模拟秒） |" % latency,
++        "| 挂账深度 | 峰值 %d → 最终 %d | M3 每次恢复后应清零 |" % (metrics["suspense_depth_peak"], metrics["suspense_depth_final"]),
++        "| 参演率 | %.0f%%（%d/%d 席） | 本次 M3 有匹配收件的模拟席 |" % (metrics["participation_rate"] * 100, metrics["participating_seats"], metrics["roster_size"]),
+         "",
+         "## 参演清单",
+         "",
+@@ -148,11 +87,14 @@
+         lines.append("- %s · %s · %s" % (r["seat"], r["capability"], "参演" if r["participated"] else "未演"))
+     lines += [
+         "",
+-        "## 五幕演练摘要",
++        "## 本次离线演练：%s" % g,
+         "",
+-        "- M1–M3 三连绿：%s（M1 心跳风暴／M2 洪峰幂等／M3 断链零丢失）" % g,
+-        "- M2 去重恰 %d 落库／%d 重复／误报 %d" % (drill_summary["M2"]["unique_landed"], drill_summary["M2"]["dup_count"], drill_summary["M2"]["false_positive"]),
+-        "- M3 最终投递 %.0f%%／挂账先涨后清／零静默丢弃" % (drill_summary["M3"]["final_delivery_rate"] * 100),
++        "- M1：%d 秒内聚合 %d 条心跳，背景业务收件 %d 条；漏记 %d，多记 %d。" % (
++            m1["duration_s"], m1["rollup_hb"], m1["background_delivered"], m1["missing_ticks"], m1["unexpected_ticks"]),
++        "- M2：去重后 %d 条／重复 %d 条／误报 %d 条。" % (drill_summary["M2"]["unique_landed"], drill_summary["M2"]["dup_count"], drill_summary["M2"]["false_positive"]),
++        "- M3：匹配 %d/%d（%.2f%%），未对账 %d，额外收件 %d，剩余挂账 %d。" % (
++            m3["matched"], m3["generated"], m3["final_delivery_rate"] * 100,
++            m3["silent_drop"], m3["unexpected_receipts"], m3["remaining_queue"]),
+         "",
+         "## 诚实边界",
+         "",
+diff --git a/deliverables/20261223/seat-qoder-882fec9c/s6_dashboard/dashboard_verify.py b/deliverables/20261223/seat-qoder-882fec9c/s6_dashboard/dashboard_verify.py
+--- a/deliverables/20261223/seat-qoder-882fec9c/s6_dashboard/dashboard_verify.py
++++ b/deliverables/20261223/seat-qoder-882fec9c/s6_dashboard/dashboard_verify.py
+@@ -12,6 +12,7 @@
+ import json
+ import os
+ import sys
++from unittest.mock import patch
+
+ HERE = os.path.dirname(os.path.abspath(__file__))
+ sys.path.insert(0, HERE)
+@@ -47,7 +48,8 @@
+     checks["one_pager_contains_four_metrics"] = all(lbl in readback for lbl in METRIC_LABELS)
+     checks["hb_ratio_le_30pct"] = metrics["hb_ratio"] <= HB_RATIO_CAP
+     checks["delivery_latency_measured"] = (
+-        metrics["delivery_latency_max_s"] == 60 and metrics["delivery_latency_mean_s"] > 0
++        metrics["delivery_latency_max_s"] == drill_summary["M3"]["delivery_latency_max_s"] == 60
++        and metrics["delivery_latency_mean_s"] == drill_summary["M3"]["delivery_latency_mean_s"] == 45
+     )
+     checks["suspense_depth_rise_then_clear"] = (
+         metrics["suspense_depth_peak"] > 0 and metrics["suspense_depth_final"] == 0
+@@ -67,6 +69,38 @@
+         "诚实边界" in readback and "离线模拟" in readback and "GATED" in readback
+     )
+
++    receive = mine.drill.MockSeat.receive
++
++    def replace_three(seat, msg):
++        if msg["item"] in {"m3-c0-99", "m3-c1-99", "m3-c2-99"}:
++            msg = seat.inbox[-1].copy()
++        return receive(seat, msg)
++
++    with patch.object(mine.drill.MockSeat, "receive", replace_three):
++        altered = dash.collect()
++    result = altered[2]["M3"]
++    report = render_one_pager(*altered)
++    checks["equal_count_substitution_detected"] = (
++        result["delivered"] == 400 and result["matched"] == 397
++        and result["silent_drop"] == result["unexpected_receipts"] == 3
++        and not altered[2]["triple_green"] and "397/400（99.25%）" in report and "未通过" in report
++    )
++    detail["substitution_control"] = {k: result[k] for k in ("delivered", "matched", "silent_drop", "unexpected_receipts")}
++
++    def skip_one(seat, msg):
++        if seat.seat_key == ROSTER[0][0]:
++            return "received"
++        return receive(seat, msg)
++
++    with patch.object(mine.drill.MockSeat, "receive", skip_one):
++        partial = dash.collect()
++    checks["missing_receiver_detected"] = (
++        partial[0]["participating_seats"] == 9 and partial[0]["participation_rate"] == 0.9
++        and not partial[1][0]["participated"] and partial[2]["M3"]["matched"] == 360
++        and not partial[2]["triple_green"] and "9/10 席" in render_one_pager(*partial)
++    )
++    detail["missing_receiver_control"] = partial[0]["participating_seats"]
++
+     scored = [v for v in checks.values() if v is not None]
+     all_pass = bool(scored) and all(scored)
+     evidence = {
+@@ -80,9 +114,9 @@
+         "detail": detail,
+         "honest_boundary": (
+             "本件是 SS-07 S6（亦十卡 T-06）离线看板四指标＋每周一页纸生成器独立参考，非生产在线看板部署/"
+-            "真实 cron 周报/飞书触发。四指标全从离线模拟产出算得：心跳占比＝S5 M1 hb_ratio 0.30≤0.30；"
+-            "投递时延＝受控假时钟 TimedBus 量 normal100＋3×关停60s×100 之 submit→deliver（max 60s/mean 45s）；"
+-            "挂账深度＝S5 M3 峰值100→终0（先涨后清）；参演率＝S4 编队10席本周参演10/10=100%。"
++            "真实 cron 周报/飞书触发。四指标全从离线模拟产出算得，数据以 detail 为准；"
++            "投递时延与挂账来自同一轮 M3，按收件席及消息摘要逐件对账；参演仅指本轮有匹配收件的模拟席。"
++            "M1 的背景业务量是预设负载，不能据此推断其他负载下也满足占比。"
+             "一页纸自动产出本地 Markdown（含四指标表＋参演清单10席＋M1–M3三连绿摘要＋诚实边界），读回核验一致。"
+             "四指标值来自合成确定性演练非生产脊髓遥测；出门演示「机主飞书演练一遍 M3→2分钟内一页纸四指标＋参演清单」"
+             "（蓝图 L248）属飞书实生态＋S7 合入 GATED 不在本件范围；在线看板/真实 cron 周报/生产脊髓遥测属他席 GATED。"

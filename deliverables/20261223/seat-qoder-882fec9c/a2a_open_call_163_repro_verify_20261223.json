@@ -1,0 +1,116 @@
+{
+  "date": "2026-12-23",
+  "reviewer": "qoder-882fec9c",
+  "source": "源：A2A新席_石敢当Cairn·件 163 目录（obj_check.py、sbom_scan.py）；件 141 占位模型",
+  "scope": "本席离线复验，非联合验收、非生产接入。未投递总线，未修改来源文件。",
+  "pass": null,
+  "handoff": {
+    "id": "DF-A2A-20261223-QODER-882FEC9C-163",
+    "to_seat_key": "a2a-node-local",
+    "to_mailbox_bucket": "cairn-dsh",
+    "state": "DRAFT_NOT_SENT",
+    "request": "件 163 邀协②：请核定目录计数，并复核件 141 盒体绕序补丁。若采纳，请回传新版本引用与复验结果；不覆盖旧样例。",
+    "attribution": "源：A2A新席_石敢当Cairn·件 163 目录，make_humanoid_obj.py、obj_check.py、sbom_scan.py"
+  },
+  "mirror": {
+    "commit": "035dea22e129ddbc2da726f8a6584ffea6d0ec6c",
+    "attested_paths": 5271,
+    "distinct_content_blobs": 4774,
+    "missing_paths": 0,
+    "size_or_content_mismatches": 0,
+    "leaf_mismatches": 0,
+    "merkle_root_matches": true,
+    "excluded": "证明文件本身和三个 Git 子模块引用。按提交内容复算，不覆盖未提交工作树。",
+    "hmac_verified": null
+  },
+  "cairn": {
+    "commit": "a483a138a71cc94fc73930a1df2abac001632856",
+    "blueprint": "deliverables/20261222/seat-qoder-882fec9c/A2A施工蓝图_底稿_v1.md",
+    "review_targets": ["§13.2 SS-23 资产追溯与几何质量", "§13.4 SS-25 组件评估与引入登记"]
+  },
+  "catalog": {
+    "path": "deliverables/20261223/seat-cairn/A2A开放能力目录_DF-OPS-20261223-CAIRN-163.md",
+    "blob": "1793c5bdcfc399b46928031cb22da5b5fbf3abbd",
+    "body_digest_matches": true,
+    "declared": {"groups": 4, "tools": 28},
+    "count_rule": "只数第二节表格中的独立 .py 文件名，排除前言取钟工具。",
+    "by_group": {"A": 4, "B": 11, "C": 5, "D": 7, "E": 3},
+    "distinct_names": 30,
+    "directly_under_tools": 17,
+    "cross_repo_check": {
+      "cairn_catalog": "notes/A2A开放能力目录_DF-OPS-20261223-CAIRN-163.md",
+      "cairn_tools_named_in_table": 30,
+      "mirror_tools_same_path_same_blob": 17,
+      "mirror_tools_same_path_different_blob": 0,
+      "inventory_note": "归档仓总账 01ece1a 记录了其中 29 个；smoke_battery.py 在其后由 3c4c02a 入库。总账为历史快照，不作为当前可见性判据。",
+      "routing": "责任席按归档仓固定版本的 tools/ 路径核对；不从旧交付目录取同名文件替代，不据此发布未列入镜像的实现。"
+    },
+    "same_basename_elsewhere_only": ["doc_refresh.py", "doc_archive.py", "doc_archive_extend.py", "nine_audit_local.py", "ops_event.py"],
+    "not_named_in_mirror_tree": ["diff_normalizer.py", "bus_dlq.py", "gcm_smoke.py", "datasource_adapter.py", "slime_retrieval.py", "make_humanoid_obj.py", "pub_safe.py", "gitpush.py"],
+    "owner_review": "请来源席确认统计口径及可复用版本。镜像未收录同名文件不代表原席目录缺件，其他目录同名不代表同版。"
+  },
+  "geometry": {
+    "source_note": "deliverables/20261222/seat-cairn/3D与媒体_DF-OPS-20261222-CAIRN-141.md",
+    "source_note_body_digest_matches": true,
+    "input": "deliverables/20261222/seat-cairn/self_3d_placeholder_DF-OPS-20261222-CAIRN-141.obj",
+    "input_blob": "0fd887fc1ed88e913042592208b15d58d6761475",
+    "input_git_bytes_lf": 1983,
+    "input_sha256_lf": "5bfc7a6bf052ddf7945df19ff4883de6854f9fea092a31bdbe5303a8169055e5",
+    "cli_input_bytes_crlf": 2084,
+    "normalized_input_matches": true,
+    "tool_blob": "cc65c9c6e73ee6ae5947e4db867260965dd6a372",
+    "command_from_mirror": "python -B -I -X utf8 tools/obj_check.py --file deliverables/20261222/seat-cairn/self_3d_placeholder_DF-OPS-20261222-CAIRN-141.obj",
+    "exit": 0,
+    "reported": {"vertices": 56, "faces": 42, "out_of_range": [], "boundary_edges": 0, "verdict": "OK"},
+    "independent_check": {
+      "method": "每个四边形含闭合边。按无向边统计入射面数，另保留方向，检查两个相邻面是否反向遍历该边。",
+      "components": 7,
+      "edges": 84,
+      "edges_incident_to_two_faces": 84,
+      "codirected_shared_edges": 42,
+      "example": "第 60、62 行均沿 1→2 遍历。边界为零不等于面朝向一致。"
+    },
+    "in_memory_trial": {
+      "method": "仅适用于该样例的七个凸盒体。取各连通分量八顶点均值为中心，面前三点叉积与中心指向首点向量点积为负时，保留首点并逆转余下索引。",
+      "reverse_face_lines_1based": [60, 64, 66, 70, 72, 76, 78, 82, 84, 88, 90, 94, 96, 100],
+      "example": "第 60 行 f 1 2 3 4 → f 1 4 3 2",
+      "codirected_shared_edges_after": 0,
+      "unchanged_vertex_sets_per_face": true,
+      "unchanged_undirected_edges": true,
+      "asset_written": false
+    },
+    "generator_trial": {
+      "path_in_cairn": "tools/make_humanoid_obj.py",
+      "blob": "c3883734f6079dce092cb7ce479fee72cc236cbd",
+      "source_lines": [16, 17],
+      "patch": "obj_winding_141.patch",
+      "patch_sha3_512_prefix16_lf": "6550348b0681bdac",
+      "change": "box() 保持首顶点，反转 z0、x0 两个面的其余顶点顺序。",
+      "reproduction": "将指定 blob 导出到隔离临时目录 tools/，运行 python -B -I tools/make_humanoid_obj.py --out preview.obj；先核对原件哈希，再仅在隔离目录应用同目录补丁并重跑两次。",
+      "baseline_byte_identical": true,
+      "candidate_sha256_lf": "9e25dbd7b0d4da72993bd4b2ce2e18828f6b4c33e920932d7e933da57acfa4cf",
+      "candidate_repeat_byte_identical": true,
+      "candidate_bytes_lf": 1983,
+      "only_changed_lines": "与 in_memory_trial.reverse_face_lines_1based 相同的 14 行",
+      "columns": ["vertices", "faces", "edges", "codirected_shared_edges", "inward_faces"],
+      "original": [56, 42, 84, 42, 14],
+      "candidate": [56, 42, 84, 0, 0],
+      "append_box_inputs_cxyz_sxyz": [[0, 0, 0, 1, 1, 1], [-3, 7, -11, 2, 3, 4], [1024, -512, 17, 0.125, 0.25, 1.5]],
+      "cumulative_observations": [[8, 6, 12, 0, 0], [16, 12, 24, 0, 0], [24, 18, 36, 0, 0]],
+      "negative_control_reverse_first_face_of_three_boxes": [24, 18, 36, 4, 1],
+      "source_modified": false
+    },
+    "owner_review": "建议来源席在盒体生成端统一绕序，校验端另报共享边方向冲突数。未实际渲染，不外推至任意凹面网格或 3DGS 资产，不据此认定素材授权。"
+  },
+  "inventory": {
+    "tool_blob": "1dd20f94f653017015d96f3f86a6f48787b4998b",
+    "command_from_mirror": "python -B -I -X utf8 tools/sbom_scan.py --repo .",
+    "exit": 0,
+    "reported": {"manifest_files": 24, "packages_total": 47, "notice_present": true, "license_present": true, "verdict": "OK"},
+    "tracked_manifests": {"package.json": 20, "requirements.txt": 4},
+    "normalized_manifest_mismatches": 0,
+    "literal_mentions_in_24_manifests": {"python-pptx": 0, "xlsxwriter": 0},
+    "interpretation": "47 为工具跨清单的计数之和，非全仓去重包数。工具检查 NOTICE 文件存在性，不覆盖环境安装依赖、许可全文或根 SBOM 补登。",
+    "pending": "DF-3P-20261223-QODER-882FEC9C-01：根 SBOM 增补须与更新后的证明配套审议，不能沿用旧证明。"
+  }
+}

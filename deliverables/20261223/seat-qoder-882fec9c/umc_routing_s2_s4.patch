@@ -1,0 +1,239 @@
+diff --git a/deliverables/20261223/seat-qoder-882fec9c/s2_umc_validator/umc_validator.mjs b/deliverables/20261223/seat-qoder-882fec9c/s2_umc_validator/umc_validator.mjs
+--- a/deliverables/20261223/seat-qoder-882fec9c/s2_umc_validator/umc_validator.mjs
++++ b/deliverables/20261223/seat-qoder-882fec9c/s2_umc_validator/umc_validator.mjs
+@@ -75,6 +75,8 @@
+ }
+
+ const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
++const hashShape = (s) => typeof s === "string" && s.length === HASH_LEN && /^[0-9a-f]+$/.test(s);
++const allowedFields = new Set([...CONTENT_FIELDS, "msg_hash", "reply_to"]);
+
+ // 返回 {ok, reasons}，reasons 顺序与 Python validate 逐案一致。绝不 exec 消息内容指令（M5）。
+ export function validate(msg) {
+@@ -84,10 +86,15 @@
+   const reasons = [];
+   if (msg.umc !== UMC_VERSION) reasons.push("bad_version");
+   if (!KINDS.includes(msg.kind)) reasons.push("bad_kind");
+-  for (const f of CONTENT_FIELDS) if (!has(msg, f)) reasons.push("missing_field:" + f);
++  for (const f of CONTENT_FIELDS) {
++    if (!has(msg, f)) reasons.push("missing_field:" + f);
++    else if (typeof msg[f] !== "string") reasons.push("non_string_field:" + f);
++  }
++  if (Object.keys(msg).some((k) => !allowedFields.has(k))) reasons.push("unexpected_field");
++  if (has(msg, "reply_to") && !hashShape(msg.reply_to)) reasons.push("malformed_reply_to");
+   if (!has(msg, "msg_hash")) reasons.push("missing_msg_hash");
+-  else if (typeof msg.msg_hash !== "string" || msg.msg_hash.length !== HASH_LEN) reasons.push("malformed_msg_hash");
+-  else if (CONTENT_FIELDS.every((f) => has(msg, f))) {
++  else if (!hashShape(msg.msg_hash)) reasons.push("malformed_msg_hash");
++  else if (CONTENT_FIELDS.every((f) => has(msg, f) && typeof msg[f] === "string")) {
+     if (computeMsgHash(msg) !== msg.msg_hash) reasons.push("msg_hash_mismatch");
+   }
+   return { ok: reasons.length === 0, reasons };
+diff --git a/deliverables/20261223/seat-qoder-882fec9c/s2_umc_validator/umc_validator.py b/deliverables/20261223/seat-qoder-882fec9c/s2_umc_validator/umc_validator.py
+--- a/deliverables/20261223/seat-qoder-882fec9c/s2_umc_validator/umc_validator.py
++++ b/deliverables/20261223/seat-qoder-882fec9c/s2_umc_validator/umc_validator.py
+@@ -62,6 +62,11 @@
+     return "biz"
+
+
++def _hash_shape(value):
++    return (isinstance(value, str) and len(value) == HASH_LEN
++            and all(c in "0123456789abcdef" for c in value))
++
++
+ def validate(msg):
+     """校验 UMC 消息：结构完整 + kind/version 合法 + msg_hash 存在且重算比对（闭合 K5）。
+
+@@ -78,11 +83,17 @@
+     for f in CONTENT_FIELDS:
+         if f not in msg:
+             reasons.append("missing_field:" + f)
++        elif not isinstance(msg[f], str):
++            reasons.append("non_string_field:" + f)
++    if any(k not in REQUIRED_KEYS and k != "reply_to" for k in msg):
++        reasons.append("unexpected_field")
++    if "reply_to" in msg and not _hash_shape(msg["reply_to"]):
++        reasons.append("malformed_reply_to")
+     if "msg_hash" not in msg:
+         reasons.append("missing_msg_hash")
+-    elif not isinstance(msg["msg_hash"], str) or len(msg["msg_hash"]) != HASH_LEN:
++    elif not _hash_shape(msg["msg_hash"]):
+         reasons.append("malformed_msg_hash")
+-    elif all(f in msg for f in CONTENT_FIELDS):
++    elif all(isinstance(msg.get(f), str) for f in CONTENT_FIELDS):
+         if compute_msg_hash(msg) != msg["msg_hash"]:
+             reasons.append("msg_hash_mismatch")
+     return (len(reasons) == 0), reasons
+diff --git a/deliverables/20261223/seat-qoder-882fec9c/s2_umc_validator/umc_validator_verify.py b/deliverables/20261223/seat-qoder-882fec9c/s2_umc_validator/umc_validator_verify.py
+--- a/deliverables/20261223/seat-qoder-882fec9c/s2_umc_validator/umc_validator_verify.py
++++ b/deliverables/20261223/seat-qoder-882fec9c/s2_umc_validator/umc_validator_verify.py
+@@ -90,6 +90,12 @@
+
+     mh = dict(base); mh["msg_hash"] = "abc"
+     add("malformed_hash", "M3", mh, False, ["malformed_msg_hash"])
++
++    add("reply_valid", "M3", dict(base, reply_to="b" * 128), True, [])
++    add("reply_malformed", "M3", dict(base, reply_to="Z" * 128), False, ["malformed_reply_to"])
++    add("inline_recipient", "M3", dict(base, recipient="mock"), False, ["unexpected_field"])
++    add("non_string_status", "M3", mk("biz", "类型对照", status=1), False, ["non_string_field:status"])
++    add("non_hex_hash", "M3", dict(base, msg_hash="g" * 128), False, ["malformed_msg_hash"])
+
+     add("non_dict_list", "M5", [], False, ["not_a_dict"])
+     add("non_dict_null", "M5", None, False, ["not_a_dict"])
+diff --git a/deliverables/20261223/seat-qoder-882fec9c/s4_seat_formation/seat_formation_ref.py b/deliverables/20261223/seat-qoder-882fec9c/s4_seat_formation/seat_formation_ref.py
+--- a/deliverables/20261223/seat-qoder-882fec9c/s4_seat_formation/seat_formation_ref.py
++++ b/deliverables/20261223/seat-qoder-882fec9c/s4_seat_formation/seat_formation_ref.py
+@@ -139,13 +139,12 @@
+         return self.dormant
+
+     # N-4 契约义务：一切收发过 UMC 校验；不过进挂账，不静默丢弃、不降级直发
+-    def send(self, bus, msg):
++    def send(self, bus, msg, *, recipient=None):
+         ok, _ = umc.validate(msg)
+-        if not ok:
+-            self.suspense.append(msg)   # 挂账，不丢弃
+-            return "suspense"
+-        bus.route(msg)
+-        return "sent"
++        if not ok or msg["sender"] != self.seat_key:
++            self.suspense.append(msg)
++            return "suspense"
++        return bus._route_validated(msg.copy(), recipient)
+
+     def receive(self, msg):
+         ok, _ = umc.validate(msg)
+@@ -182,7 +181,7 @@
+         self.seats = {}
+         self.hb_count = 0
+         self.biz_count = 0
+-        self.suspense_depth = 0
++        self.suspense = []
+         self.delivered = []
+         self.escalations = []
+         self.pending_tasks = {}     # tid -> (sender, created)；48h 无回执升级
+@@ -197,22 +196,24 @@
+     def aggregate_hb(self, seat_key):
+         self.hb_count += 1   # 心跳走聚合通道，不直发机主
+
+-    def route(self, msg):
+-        kind = msg.get("kind")
++    @property
++    def suspense_depth(self):
++        return len(self.suspense)
++
++    def _route_validated(self, msg, recipient):
++        kind = msg["kind"]
+         if kind == "hb":
+-            self.hb_count += 1
+-            return
++            self.aggregate_hb(msg["sender"])
++            return "aggregated"
+         self.biz_count += 1
+-        recipient = msg.get("recipient")
+-        target = self.seats.get(recipient)
+-        if target is None:
+-            self.suspense_depth += 1   # 未知席位 → 挂账（资源不悬空）
+-            return
+-        if target.dormant and kind != "esc":
+-            self.suspense_depth += 1   # N-3 dormant 停非 esc 投递
+-            return
+-        target.inbox.append(msg)
+-        self.delivered.append(msg)
++        target = self.seats.get(recipient) if isinstance(recipient, str) else None
++        if target is None or (target.dormant and kind != "esc"):
++            self.suspense.append((recipient, msg))
++            return "suspense"
++        if target.receive(msg) != "received":
++            return "suspense"
++        self.delivered.append(msg.copy())
++        return "sent"
+
+     def hb_ratio(self):
+         total = self.hb_count + self.biz_count
+diff --git a/deliverables/20261223/seat-qoder-882fec9c/s4_seat_formation/seat_formation_verify.py b/deliverables/20261223/seat-qoder-882fec9c/s4_seat_formation/seat_formation_verify.py
+--- a/deliverables/20261223/seat-qoder-882fec9c/s4_seat_formation/seat_formation_verify.py
++++ b/deliverables/20261223/seat-qoder-882fec9c/s4_seat_formation/seat_formation_verify.py
+@@ -29,10 +29,8 @@
+ ESCALATE_AFTER = mine.ESCALATE_AFTER
+
+
+-def biz(sender, recipient, item="S4 编队业务"):
+-    m = umc.build_msg_ref("biz", item, "done", done="构建", next_step="投递", sender=sender)
+-    m["recipient"] = recipient   # 寻址键非 UMC 内容字段，不入 msg_hash 预映像（S2 契约已核）
+-    return m
++def biz(sender, item="S4 编队业务"):
++    return umc.build_msg_ref("biz", item, "done", done="构建", next_step="投递", sender=sender)
+
+
+ def run():
+@@ -92,7 +90,7 @@
+     rkeys = list(fr.seats.keys())
+     for i, key in enumerate(rkeys):
+         for j in range(3):
+-            fr.seats[key].send(fr, biz(key, rkeys[(i + 1) % 10], item="S4 业务%d" % j))
++            fr.seats[key].send(fr, biz(key, item="S4 业务%d" % j), recipient=rkeys[(i + 1) % 10])
+     ratio = fr.hb_ratio()
+     checks["n2_network_hb_ratio_le_30pct"] = (
+         ratio <= HB_RATIO_CAP and fr.hb_count == 10 and fr.biz_count == 30
+@@ -117,12 +115,12 @@
+     a_dorm = active.refresh_dormancy(4)
+     i_dorm = idle.refresh_dormancy(4)
+     before = fz.suspense_depth
+-    fz.route(biz("qoder-882fec9c", "jianyao"))   # dormant 收 biz → 挂账
+-    susp_biz = fz.suspense_depth == before + 1
+-    esc = umc.build_msg_ref("esc", "esc.alert", "open", sender="qoder-882fec9c")
+-    esc["recipient"] = "jianyao"
+-    fz.route(esc)                                 # dormant 收 esc → 仍投
+-    esc_delivered = esc in idle.inbox
++    source = fz.seats["qoder-882fec9c"]
++    held = source.send(fz, biz(source.seat_key), recipient=idle.seat_key)
++    susp_biz = held == "suspense" and fz.suspense_depth == before + 1 and not idle.inbox
++    esc = umc.build_msg_ref("esc", "esc.alert", "open", sender=source.seat_key)
++    escalated = source.send(fz, esc, recipient=idle.seat_key)
++    esc_delivered = escalated == "sent" and idle.inbox == [esc]
+     idle.participate(4)
+     cleared = idle.refresh_dormancy(4) is False
+     checks["n3_dormancy_4weeks_stop_non_esc_allow_esc"] = (
+@@ -135,11 +133,11 @@
+     n4_ok = True
+     for i, (key, seat) in enumerate(f.seats.items()):
+         recip = keys[(i + 1) % 10]
+-        good = biz(key, recip)
++        good = biz(key)
+         bad = dict(good)
+         bad["msg_hash"] = "0" * 128   # 篡改哈希 → S2 校验拒
+-        sent = seat.send(f, good) == "sent"
+-        susp = seat.send(f, bad) == "suspense" and bad in seat.suspense
++        sent = seat.send(f, good, recipient=recip) == "sent" and good in f.seats[recip].inbox
++        susp = seat.send(f, bad, recipient=recip) == "suspense" and bad in seat.suspense
+         recv_ok = seat.receive(good) == "received"
+         recv_susp = seat.receive(bad) == "suspense" and bad in seat.suspense
+         n4_ok = n4_ok and sent and susp and recv_ok and recv_susp
+@@ -177,13 +175,22 @@
+     )
+
+     # 15) 编队唯一席位键寻址＋资源不悬空（未知席位 → 挂账）
+-    m = biz("qoder-882fec9c", "workbuddy-hy4", item="寻址探针")
+-    f.route(m)
+-    known_ok = m in f.seats["workbuddy-hy4"].inbox
++    source = f.seats["qoder-882fec9c"]
++    target = f.seats["workbuddy-hy4"]
++    m = biz(source.seat_key, item="寻址探针")
++    result = source.send(f, m, recipient=target.seat_key)
++    known_ok = result == "sent" and m == target.inbox[-1] and set(m) == set(umc.REQUIRED_KEYS)
+     before = f.suspense_depth
+-    f.route(biz("qoder-882fec9c", "no-such-seat", item="未知席位探针"))
+-    unknown_ok = f.suspense_depth == before + 1
++    delivered = len(f.delivered)
++    result = source.send(f, m, recipient="no-such-seat")
++    unknown_ok = result == "suspense" and f.suspense_depth == before + 1 and f.suspense[-1] == ("no-such-seat", m)
+     checks["formation_unique_key_addressing_no_dangling"] = known_ok and unknown_ok
++    checks["missing_target_held"] = source.send(f, m) == "suspense" and f.suspense[-1] == (None, m)
++    checks["inline_address_rejected"] = source.send(f, dict(m, recipient=target.seat_key), recipient=target.seat_key) == "suspense"
++    checks["sender_mismatch_held"] = target.send(f, m, recipient=source.seat_key) == "suspense"
++    hb = umc.build_msg_ref("hb", "心跳", "alive", sender=source.seat_key)
++    checks["heartbeat_aggregated_only"] = source.send(f, hb) == "aggregated" and f.hb_count == 1
++    checks["no_false_delivery"] = len(f.delivered) == delivered and len(fr.delivered) == 30
+
+     # 16) 编队 48h 时限升级（无回执 → 升级；未到期不升级）
+     f.clock.t = 0

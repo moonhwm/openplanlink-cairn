@@ -1,0 +1,225 @@
+diff --git a/deliverables/20261223/seat-qoder-882fec9c/s5_drill_engine/drill_engine_ref.py b/deliverables/20261223/seat-qoder-882fec9c/s5_drill_engine/drill_engine_ref.py
+--- a/deliverables/20261223/seat-qoder-882fec9c/s5_drill_engine/drill_engine_ref.py
++++ b/deliverables/20261223/seat-qoder-882fec9c/s5_drill_engine/drill_engine_ref.py
+@@ -99,23 +99,66 @@
+     return seat
+
+
++def failed_criteria(m1, m2, m3):
++    failures = []
++
++    def expect(label, actual, target):
++        if actual != target:
++            failures.append(f"{label}：{actual}（应为 {target}）")
++
++    expect("M1 机主收到心跳", m1["sovereign_hb"], 0)
++    expect("M1 漏记", m1["missing_ticks"], 0)
++    expect("M1 多记", m1["unexpected_ticks"], 0)
++    expect("M1 生成心跳", m1["generated_hb"], 3000)
++    expect("M1 聚合心跳", m1["rollup_hb"], 3000)
++    expect("M1 聚合完整率", m1["rollup_completeness"], 1)
++    expect("M1 时长（秒）", m1["duration_s"], 1800)
++    expect("M1 分钟批数", len(m1["minute_counts"]), 30)
++    for minute, count in enumerate(m1["minute_counts"], 1):
++        expect(f"M1 第 {minute} 分钟心跳", count, 100)
++    expect("M1 背景业务收件", m1["background_delivered"], 7000)
++    if not m1["hb_ratio"] <= HB_RATIO_CAP:
++        failures.append(f"M1 心跳占比：{m1['hb_ratio']}（上限 {HB_RATIO_CAP}）")
++
++    expect("M2 输入", m2["generated"], 1000)
++    expect("M2 去重识别重复", m2["dup_count"], 200)
++    expect("M2 入库识别重复", m2["storage_duplicates"], 200)
++    expect("M2 预期唯一件", m2["expected_unique"], 800)
++    expect("M2 去重输出", m2["dedup_unique"], 800)
++    expect("M2 去重匹配", m2["dedup_matched"], 800)
++    expect("M2 入库读回", m2["unique_landed"], 800)
++    expect("M2 入库匹配", m2["stored_matched"], 800)
++    expect("M2 模拟收件", m2["consumed"], 800)
++    expect("M2 消费匹配", m2["consumption_matched"], 800)
++    expect("M2 重复消费", m2["repeat_consumption"], 0)
++    expect("M2 误报", m2["false_positive"], 0)
++    expect("M2 无效输入", m2["invalid_inputs"], 0)
++
++    expect("M3 生成", m3["generated"], 400)
++    expect("M3 匹配", m3["matched"], 400)
++    expect("M3 收件", m3["delivered"], 400)
++    expect("M3 最终投递率", m3["final_delivery_rate"], 1)
++    expect("M3 累计停投（秒）", m3["outage_seconds"], 180)
++    expect("M3 各轮峰值", m3["suspense_peaks"], [100] * 3)
++    expect("M3 各轮恢复后挂账", m3["depth_after_resume"], [0] * 3)
++    if not m3["suspense_cleared"]:
++        failures.append("M3 挂账未清零")
++    if m3["wait_counts"] != {"0": 100, "60": 300}:
++        waits = "、".join(f"{seconds} 秒 {count} 件" for seconds, count in m3["wait_counts"].items())
++        failures.append(f"M3 等待分布：{waits or '无匹配收件'}（应为 0 秒 100 件、60 秒 300 件）")
++    expect("M3 未对账", m3["silent_drop"], 0)
++    expect("M3 额外收件", m3["unexpected_receipts"], 0)
++    expect("M3 剩余挂账", m3["remaining_queue"], 0)
++    receivers = set(m3["receivers"])
++    for key in sorted(set(SEATS) - receivers):
++        failures.append(f"M3 无匹配收件：{key}")
++    for key in sorted(receivers - set(SEATS)):
++        failures.append(f"M3 名册外收件：{key}")
++    return failures
++
++
+ def triple_green(m1, m2, m3):
+-    return (
+-        m1["sovereign_hb"] == m1["missing_ticks"] == m1["unexpected_ticks"] == 0
+-        and m1["generated_hb"] == m1["rollup_hb"] == 3000 and m1["rollup_completeness"] == 1
+-        and m1["duration_s"] == 1800 and m1["minute_counts"] == [100] * 30
+-        and m1["background_delivered"] == 7000 and m1["hb_ratio"] <= HB_RATIO_CAP
+-        and m2["generated"] == 1000 and m2["dup_count"] == m2["storage_duplicates"] == 200
+-        and m2["dedup_unique"] == m2["dedup_matched"] == m2["expected_unique"] == 800
+-        and m2["unique_landed"] == m2["stored_matched"] == m2["consumed"] == m2["consumption_matched"] == 800
+-        and m2["repeat_consumption"] == m2["false_positive"] == m2["invalid_inputs"] == 0
+-        and m3["generated"] == m3["matched"] == m3["delivered"] == 400
+-        and m3["final_delivery_rate"] == 1 and m3["outage_seconds"] == 180
+-        and m3["suspense_peaks"] == [100] * 3 and m3["depth_after_resume"] == [0] * 3
+-        and m3["suspense_cleared"] and m3["wait_counts"] == {"0": 100, "60": 300}
+-        and m3["silent_drop"] == m3["unexpected_receipts"] == m3["remaining_queue"] == 0
+-        and set(m3["receivers"]) == set(SEATS)
+-    )
++    return not failed_criteria(m1, m2, m3)
+
+
+ class Drillmaster:
+diff --git a/deliverables/20261223/seat-qoder-882fec9c/s6_dashboard/dashboard_ref.py b/deliverables/20261223/seat-qoder-882fec9c/s6_dashboard/dashboard_ref.py
+--- a/deliverables/20261223/seat-qoder-882fec9c/s6_dashboard/dashboard_ref.py
++++ b/deliverables/20261223/seat-qoder-882fec9c/s6_dashboard/dashboard_ref.py
+@@ -56,8 +56,8 @@
+             "participating_seats": len(active),
+             "roster_size": len(roster),
+         }
+-        triple_green = drill.triple_green(m1, m2, m3)
+-        drill_summary = {"M1": m1, "M2": m2, "M3": m3, "triple_green": triple_green}
++        failures = drill.failed_criteria(m1, m2, m3)
++        drill_summary = {"M1": m1, "M2": m2, "M3": m3, "triple_green": not failures, "failures": failures}
+         return metrics, roster, drill_summary
+
+
+@@ -87,23 +87,32 @@
+         lines.append("- %s · %s · %s" % (r["seat"], r["capability"], "参演" if r["participated"] else "未演"))
+     lines += [
+         "",
+-        "## 本次离线演练：%s" % g,
++        "## 本次离线演练（M1–M3）：%s" % g,
+         "",
+-        "- M1：%d 秒内聚合 %d 条心跳，背景业务收件 %d 条；漏记 %d，多记 %d。" % (
+-            m1["duration_s"], m1["rollup_hb"], m1["background_delivered"], m1["missing_ticks"], m1["unexpected_ticks"]),
+-        "- M2：去重输出 %d，匹配 %d/%d，重复 %d，误报 %d；内存 SQLite 读回 %d，匹配 %d/%d，重复 %d，无效输入 %d；"
++    ]
++    if drill_summary["failures"]:
++        lines.append("**未达标项**")
++        lines.append("")
++        lines.extend(f"- {reason}" for reason in drill_summary["failures"])
++        lines.extend(["", "**三幕实测（模拟）**", ""])
++    lines += [
++        "- M1：%d 秒内聚合 %d 条心跳，机主收到 %d 条，背景业务收件 %d 条；漏记 %d，多记 %d。" % (
++            m1["duration_s"], m1["rollup_hb"], m1["sovereign_hb"], m1["background_delivered"],
++            m1["missing_ticks"], m1["unexpected_ticks"]),
++        "- M2：输入 %d，去重输出 %d，匹配 %d/%d，重复 %d，误报 %d；内存 SQLite 读回 %d，匹配 %d/%d，重复 %d，无效输入 %d；"
+         "模拟收件 %d，消费匹配 %d/%d，重复消费 %d。" % (
+-            m2["dedup_unique"], m2["dedup_matched"], m2["expected_unique"], m2["dup_count"], m2["false_positive"],
++            m2["generated"], m2["dedup_unique"], m2["dedup_matched"], m2["expected_unique"], m2["dup_count"], m2["false_positive"],
+             m2["unique_landed"], m2["stored_matched"], m2["expected_unique"], m2["storage_duplicates"], m2["invalid_inputs"],
+             m2["consumed"], m2["consumption_matched"], m2["expected_unique"], m2["repeat_consumption"]),
+-        "- M3：匹配 %d/%d（%.2f%%），未对账 %d，额外收件 %d，剩余挂账 %d。" % (
++        "- M3：匹配 %d/%d（%.2f%%），未对账 %d，额外收件 %d，剩余挂账 %d。累计停投 %d 秒，各轮恢复后挂账 %s。" % (
+             m3["matched"], m3["generated"], m3["final_delivery_rate"] * 100,
+-            m3["silent_drop"], m3["unexpected_receipts"], m3["remaining_queue"]),
++            m3["silent_drop"], m3["unexpected_receipts"], m3["remaining_queue"],
++            m3["outage_seconds"], " / ".join(map(str, m3["depth_after_resume"]))),
+         "",
+         "## 诚实边界",
+         "",
+         "离线模拟产出（S5 合成确定性演练＋S4 编队＋受控假时钟），非生产看板/真实 cron 周报/飞书触发。",
+-        "四指标值来自合成演练非生产脊髓遥测；M4/M5＋飞书「演练一遍 M3」出门演示属 S7 合入＋实生态 GATED。",
++        "M4、M5 未测，不计入本次结果；双通道通知、逐节点拒绝与飞书触发 M3 均待 S7 现场验证（GATED）。",
+         "本件只确证「一页纸自动产出含四指标」判据逻辑可被满足，不判他席 pass/fail、不伪造共认、不接线生产。",
+         "",
+     ]
+diff --git a/deliverables/20261223/seat-qoder-882fec9c/s6_dashboard/dashboard_verify.py b/deliverables/20261223/seat-qoder-882fec9c/s6_dashboard/dashboard_verify.py
+--- a/deliverables/20261223/seat-qoder-882fec9c/s6_dashboard/dashboard_verify.py
++++ b/deliverables/20261223/seat-qoder-882fec9c/s6_dashboard/dashboard_verify.py
+@@ -117,8 +117,78 @@
+     )
+     detail["missing_receiver_control"] = partial[0]["participating_seats"]
+
+-    scored = [v for v in checks.values() if v is not None]
+-    all_pass = bool(scored) and all(scored)
++    checks["offline_scope_explicit"] = (
++        "M1–M3）：通过" in readback and "M4、M5 未测" in readback
++        and "未达标项" not in readback and drill_summary["failures"] == []
++    )
++
++    def simulate(**changes):
++        with patch.object(mine.drill, "Drillmaster") as factory:
++            for act in ("M1", "M2", "M3"):
++                run_act = getattr(factory.return_value, "run_" + act.lower())
++                run_act.return_value = {**drill_summary[act], **changes.get(act, {})}
++            result = dash.collect()
++        return result[2], render_one_pager(*result)
++
++    backlog, report = simulate(M3={"depth_after_resume": [0, 1, 0]})
++    checks["intermediate_backlog_reported"] = (
++        not backlog["triple_green"] and "峰值 100 → 最终 0" in report
++        and "M3 各轮恢复后挂账：[0, 1, 0]（应为 [0, 0, 0]）" in report
++        and "未通过" in report
++    )
++    detail["backlog_control"] = backlog["failures"]
++
++    combined, report = simulate(
++        M1={"sovereign_hb": 1, "minute_counts": [99, 101] + [100] * 28},
++        M2={"generated": 999}, M3={"outage_seconds": 179},
++    )
++    checks["all_failed_criteria_reported"] = (
++        not combined["triple_green"] and len(combined["failures"]) == 5
++        and all(text in report for text in (
++            "M1 机主收到心跳：1", "M1 第 1 分钟心跳：99", "M1 第 2 分钟心跳：101",
++            "M2 输入：999", "M3 累计停投（秒）：179",
++        ))
++    )
++    detail["combined_control"] = combined["failures"]
++
++    shifted, report = simulate(M3={"wait_counts": {"0": 100, "59": 1, "60": 299},
++                                   "delivery_latency_mean_s": 44.9975})
++    checks["rounded_latency_does_not_hide_shift"] = (
++        not shifted["triple_green"] and "平均 45.0s" in report
++        and "M3 等待分布" in report and "59 秒 1 件" in report
++    )
++
++    def delay_one(seat, msg):
++        if msg["item"] == "m3-c1-0":
++            seat.suspense.append(msg)
++            return "suspense"
++        if msg["item"] == "m3-c2-0":
++            receive(seat, seat.suspense.pop())
++        return receive(seat, msg)
++
++    with patch.object(mine.drill.MockSeat, "receive", delay_one):
++        delayed = dash.collect()
++    late = delayed[2]["M3"]
++    report = render_one_pager(*delayed)
++    checks["late_receipt_not_hidden_by_final_delivery"] = (
++        late["matched"] == 400 and late["remaining_queue"] == 0 and not delayed[2]["triple_green"]
++        and late["depth_after_resume"] == [0, 1, 0] and late["delivery_latency_max_s"] == 180
++        and "各轮恢复后挂账 0 / 1 / 0" in report and "180 秒 1 件" in report
++    )
++    detail["late_receipt_control"] = {k: late[k] for k in (
++        "matched", "remaining_queue", "depth_after_resume", "suspense_peaks", "wait_counts",
++    )}
++
++    with patch.object(mine.drill.MockSeat, "receive", return_value="received"):
++        empty_m3 = mine.drill.Drillmaster().run_m3()
++    empty, report = simulate(M3=empty_m3)
++    checks["no_receipts_not_zero_latency"] = (
++        not empty["triple_green"] and empty_m3["matched"] == 0 and empty_m3["silent_drop"] == 400
++        and "无有效收件" in report and "0/10 席" in report and "未通过" in report
++        and "最长" not in report
++    )
++
++    all_pass = all(v is True for v in checks.values())
+     evidence = {
+         "schema": "dashboard-onepager-crosscheck-evidence/1",
+         "seat": "qoder-882fec9c",

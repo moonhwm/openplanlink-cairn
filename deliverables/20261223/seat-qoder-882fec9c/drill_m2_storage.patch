@@ -1,0 +1,220 @@
+diff --git a/deliverables/20261223/seat-qoder-882fec9c/s5_drill_engine/drill_engine_ref.py b/deliverables/20261223/seat-qoder-882fec9c/s5_drill_engine/drill_engine_ref.py
+--- a/deliverables/20261223/seat-qoder-882fec9c/s5_drill_engine/drill_engine_ref.py
++++ b/deliverables/20261223/seat-qoder-882fec9c/s5_drill_engine/drill_engine_ref.py
+@@ -17,8 +17,11 @@
+   不在本件范围；本件不判他席 pass/fail、不伪造共认、不接线生产。
+ """
+ from collections import Counter
++from contextlib import closing
++import json
+ import os
+ import random
++import sqlite3
+ import sys
+
+ HERE = os.path.dirname(os.path.abspath(__file__))
+@@ -52,19 +55,15 @@
+         return out
+
+     def biz_flood(self, n=1000, dup_ratio=0.20):
+-        """M2 洪峰幂等：n 条 biz，其中 dup_ratio 为重复件（恰 n*(1-dup_ratio) 唯一）。
+-
+-        返回 (flood, uniq_n, orig_hashes)：orig_hashes＝生成时真唯一件哈希集，
+-        供误报判据（真唯一件被误丢数）独立比对，非以去重结果自证。
+-        """
++        """M2 在重复和乱序前保存唯一件正文，供三处独立对账。"""
+         uniq_n = int(round(n * (1 - dup_ratio)))
+         uniq = [umc.build_msg_ref("biz", "flood-%d" % i, "done", sender="flood-src")
+                 for i in range(uniq_n)]
+-        orig_hashes = {m["msg_hash"] for m in uniq}
++        expected = {m["msg_hash"]: m.copy() for m in uniq}
+         dups = [dict(uniq[i % uniq_n]) for i in range(n - uniq_n)]
+         flood = uniq + dups
+         self.rng.shuffle(flood)
+-        return flood, uniq_n, orig_hashes
++        return flood, uniq_n, expected
+
+     def outage_stream(self, normal=100, cycles=3, per_cycle=100):
+         """M3 断链零丢失：正常段＋cycles 个关停段（每段 per_cycle 条待投递）。"""
+@@ -106,9 +105,10 @@
+         and m1["generated_hb"] == m1["rollup_hb"] == 3000 and m1["rollup_completeness"] == 1
+         and m1["duration_s"] == 1800 and m1["minute_counts"] == [100] * 30
+         and m1["background_delivered"] == 7000 and m1["hb_ratio"] <= HB_RATIO_CAP
+-        and m2["generated"] == 1000 and m2["dup_count"] == 200
+-        and m2["unique_landed"] == m2["expected_unique"] == m2["consumed"] == 800
+-        and m2["repeat_consumption"] == m2["false_positive"] == 0
++        and m2["generated"] == 1000 and m2["dup_count"] == m2["storage_duplicates"] == 200
++        and m2["dedup_unique"] == m2["dedup_matched"] == m2["expected_unique"] == 800
++        and m2["unique_landed"] == m2["stored_matched"] == m2["consumed"] == m2["consumption_matched"] == 800
++        and m2["repeat_consumption"] == m2["false_positive"] == m2["invalid_inputs"] == 0
+         and m3["generated"] == m3["matched"] == m3["delivered"] == 400
+         and m3["final_delivery_rate"] == 1 and m3["outage_seconds"] == 180
+         and m3["suspense_peaks"] == [100] * 3 and m3["depth_after_resume"] == [0] * 3
+@@ -157,26 +157,50 @@
+         }
+
+     def run_m2(self):
+-        flood, uniq_n, orig_hashes = self.gen.biz_flood(n=1000, dup_ratio=0.20)
+-        unique, dup_count = umc.dedup_by_hash(flood)
+-        # 消费器逐件跳过已见哈希：真验「零重复消费」（非以去重结果自证）
+-        seen = set()
+-        consumed = []
+-        for m in flood:
+-            h = m["msg_hash"]
+-            if h not in seen:
+-                seen.add(h)
+-                consumed.append(m)
+-        landed_hashes = {m["msg_hash"] for m in unique}
+-        false_positive = len(orig_hashes - landed_hashes)   # 真唯一件被误丢数
++        flood, uniq_n, expected = self.gen.biz_flood(n=1000, dup_ratio=0.20)
++        orig_hashes = expected.keys()
++
++        def matched(messages):
++            return len({m["msg_hash"] for m in messages if expected.get(m.get("msg_hash")) == m})
++
++        # 两条路径各自处理全部输入，避免把 S2 的输出当作数据库去重的证据。
++        unique, dup_count = umc.dedup_by_hash([m.copy() for m in flood])
++        invalid = duplicates = 0
++        with closing(sqlite3.connect(":memory:")) as db:
++            db.execute("CREATE TABLE events (msg_hash TEXT PRIMARY KEY NOT NULL, body TEXT NOT NULL)")
++            with db:
++                for msg in flood:
++                    if not umc.validate(msg)[0]:
++                        invalid += 1
++                        continue
++                    inserted = db.execute(
++                        "INSERT INTO events VALUES (?, ?) ON CONFLICT(msg_hash) DO NOTHING",
++                        (msg["msg_hash"], json.dumps(msg, ensure_ascii=False)),
++                    )
++                    if inserted.rowcount == 0:
++                        duplicates += 1
++            stored = [json.loads(body) for (body,) in db.execute("SELECT body FROM events ORDER BY rowid")]
++
++        bus = Formation(FakeClock(0), Vault())
++        source = add_mock(bus, "flood-src")
++        consumer = add_mock(bus, "flood-consumer")
++        for msg in stored:
++            source.send(bus, msg, recipient=consumer.seat_key)
++        consumed = consumer.inbox
+         return {
+             "generated": len(flood),
+             "expected_unique": uniq_n,
+-            "unique_landed": len(unique),
++            "dedup_unique": len(unique),
++            "dedup_matched": matched(unique),
+             "dup_count": dup_count,
++            "false_positive": len(orig_hashes - {m.get("msg_hash") for m in unique}),
++            "invalid_inputs": invalid,
++            "storage_duplicates": duplicates,
++            "unique_landed": len(stored),
++            "stored_matched": matched(stored),
+             "consumed": len(consumed),
+-            "repeat_consumption": len(consumed) - len(unique),
+-            "false_positive": false_positive,
++            "consumption_matched": matched(consumed),
++            "repeat_consumption": len(consumed) - len({m.get("msg_hash") for m in consumed}),
+         }
+
+     def run_m3(self):
+diff --git a/deliverables/20261223/seat-qoder-882fec9c/s5_drill_engine/drill_engine_verify.py b/deliverables/20261223/seat-qoder-882fec9c/s5_drill_engine/drill_engine_verify.py
+--- a/deliverables/20261223/seat-qoder-882fec9c/s5_drill_engine/drill_engine_verify.py
++++ b/deliverables/20261223/seat-qoder-882fec9c/s5_drill_engine/drill_engine_verify.py
+@@ -70,6 +70,37 @@
+     checks["m2_dup_count_200_of_1000"] = m2["dup_count"] == 200 and m2["generated"] == 1000
+     checks["m2_zero_repeat_consumption"] = m2["repeat_consumption"] == 0 and m2["consumed"] == 800
+     checks["m2_zero_false_positive"] = m2["false_positive"] == 0
++    checks["m2_database_and_consumer_match"] = (
++        m2["dedup_unique"] == m2["dedup_matched"] == m2["stored_matched"] == m2["consumption_matched"] == 800
++        and m2["storage_duplicates"] == 200 and m2["invalid_inputs"] == 0
++    )
++
++    dedup = mine.umc.dedup_by_hash
++
++    def change_body(messages):
++        unique, duplicates = dedup(messages)
++        unique[-1] = dict(unique[-1], item="changed-body")
++        return unique, duplicates
++
++    with patch.object(mine.umc, "dedup_by_hash", change_body):
++        altered = dm.run_m2()
++    checks["dedup_body_change_detected"] = (
++        altered["dedup_unique"] == altered["stored_matched"] == 800 and altered["dedup_matched"] == 799
++        and not mine.triple_green(m1, altered, m3)
++    )
++    detail["dedup_body_control"] = altered
++
++    def omit_one(messages):
++        unique, duplicates = dedup(messages)
++        return unique[:-1], duplicates + 1
++
++    with patch.object(mine.umc, "dedup_by_hash", omit_one):
++        omitted = dm.run_m2()
++    checks["dedup_omission_not_counted_as_repeat"] = (
++        omitted["false_positive"] == 1 and omitted["repeat_consumption"] == 0
++        and omitted["consumption_matched"] == 800 and not mine.triple_green(m1, omitted, m3)
++    )
++    detail["dedup_omission_control"] = omitted
+
+     # M3 断链零丢失
+     checks["m3_final_delivery_100pct"] = (
+@@ -115,7 +146,8 @@
+             "回放器＝合成确定性 7 天时序（random.Random(seed)），非读生产脊髓 SQL dump（生产 dump 含真数据/凭据"
+             "属他席 GATED）；发生器剧本参数化（M1 100席×1条/分×30分 hb 风暴＋7000 背景 biz／M2 1000biz×20%重复／"
+             "M3 正常100＋3×关停60s×100）；调度器受控假时钟 tick 驱动非真实 cron。"
+-            "M1 按模拟时刻与发送席核对；M3 按目标席与消息摘要核对实际模拟收件箱，结果见 detail。"
++            "M1 按模拟时刻与发送席核对；M2 并行比对 S2 去重和内存 SQLite 唯一键写入，消费仅指读回后进入 S4 模拟收件箱，非生产业务执行；"
++            "M3 按目标席与消息摘要核对实际模拟收件箱，结果见 detail。"
+             "M4（飞书+Server酱/ntfy 双通道≤60s）/M5（全节点注入拒绝）属 S7 合入＋实生态外呼 GATED 不在本件范围；"
+             "staging 云/真实 cron/生产脊髓回放/monorepo drills/ 入 CI（S1 候码道账号）属他席 GATED。"
+             "本件只确证 M1–M3 判据逻辑可被满足，不判他席 pass/fail、不伪造共认、不接线生产。"
+diff --git a/deliverables/20261223/seat-qoder-882fec9c/s6_dashboard/dashboard_ref.py b/deliverables/20261223/seat-qoder-882fec9c/s6_dashboard/dashboard_ref.py
+--- a/deliverables/20261223/seat-qoder-882fec9c/s6_dashboard/dashboard_ref.py
++++ b/deliverables/20261223/seat-qoder-882fec9c/s6_dashboard/dashboard_ref.py
+@@ -64,7 +64,7 @@
+ def render_one_pager(metrics, roster, drill_summary, week_label="2026-W52"):
+     """每周一页纸生成器（T-06）：自动产出含四指标＋参演清单＋三连绿摘要的 Markdown。"""
+     g = "通过" if drill_summary["triple_green"] else "未通过"
+-    m1, m3 = drill_summary["M1"], drill_summary["M3"]
++    m1, m2, m3 = drill_summary["M1"], drill_summary["M2"], drill_summary["M3"]
+     latency = "无有效收件" if not m3["matched"] else (
+         "最长 %.0fs / 平均 %.1fs" % (metrics["delivery_latency_max_s"], metrics["delivery_latency_mean_s"])
+     )
+@@ -91,7 +91,11 @@
+         "",
+         "- M1：%d 秒内聚合 %d 条心跳，背景业务收件 %d 条；漏记 %d，多记 %d。" % (
+             m1["duration_s"], m1["rollup_hb"], m1["background_delivered"], m1["missing_ticks"], m1["unexpected_ticks"]),
+-        "- M2：去重后 %d 条／重复 %d 条／误报 %d 条。" % (drill_summary["M2"]["unique_landed"], drill_summary["M2"]["dup_count"], drill_summary["M2"]["false_positive"]),
++        "- M2：去重输出 %d，匹配 %d/%d，重复 %d，误报 %d；内存 SQLite 读回 %d，匹配 %d/%d，重复 %d，无效输入 %d；"
++        "模拟收件 %d，消费匹配 %d/%d，重复消费 %d。" % (
++            m2["dedup_unique"], m2["dedup_matched"], m2["expected_unique"], m2["dup_count"], m2["false_positive"],
++            m2["unique_landed"], m2["stored_matched"], m2["expected_unique"], m2["storage_duplicates"], m2["invalid_inputs"],
++            m2["consumed"], m2["consumption_matched"], m2["expected_unique"], m2["repeat_consumption"]),
+         "- M3：匹配 %d/%d（%.2f%%），未对账 %d，额外收件 %d，剩余挂账 %d。" % (
+             m3["matched"], m3["generated"], m3["final_delivery_rate"] * 100,
+             m3["silent_drop"], m3["unexpected_receipts"], m3["remaining_queue"]),
+diff --git a/deliverables/20261223/seat-qoder-882fec9c/s6_dashboard/dashboard_verify.py b/deliverables/20261223/seat-qoder-882fec9c/s6_dashboard/dashboard_verify.py
+--- a/deliverables/20261223/seat-qoder-882fec9c/s6_dashboard/dashboard_verify.py
++++ b/deliverables/20261223/seat-qoder-882fec9c/s6_dashboard/dashboard_verify.py
+@@ -70,6 +70,22 @@
+     )
+
+     receive = mine.drill.MockSeat.receive
++
++    def replace_consumption(seat, msg):
++        if seat.seat_key == "flood-consumer" and len(seat.inbox) == 799:
++            msg = seat.inbox[-1].copy()
++        return receive(seat, msg)
++
++    with patch.object(mine.drill.MockSeat, "receive", replace_consumption):
++        repeated = dash.collect()
++    flood = repeated[2]["M2"]
++    report = render_one_pager(*repeated)
++    checks["m2_consumption_substitution_detected"] = (
++        flood["unique_landed"] == flood["consumed"] == 800 and flood["consumption_matched"] == 799
++        and flood["repeat_consumption"] == 1 and not repeated[2]["triple_green"]
++        and "消费匹配 799/800" in report and "重复消费 1" in report and "未通过" in report
++    )
++    detail["consumption_control"] = flood
+
+     def replace_three(seat, msg):
+         if msg["item"] in {"m3-c0-99", "m3-c1-99", "m3-c2-99"}:
