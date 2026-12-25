@@ -1,0 +1,56 @@
+diff --git a/tools/prepush_samebatch.py b/tools/prepush_samebatch.py
+index 72b35e8..f17708e 100644
+--- a/tools/prepush_samebatch.py
++++ b/tools/prepush_samebatch.py
+@@ -36,6 +36,23 @@ sys.stdout.reconfigure(encoding="utf-8")
+ REPO = pathlib.Path(__file__).resolve().parent.parent
+ DEFAULT_MANIFEST = "attest-hmac-sha3-512.json"
+ IGNORE_EXTRA = {DEFAULT_MANIFEST}
++GITLINK_MODE = "160000"
++
++
++def tree_entries(rev):
++    # -z：记录以 NUL 分隔、路径原样输出，免 core.quotepath 转义，且可辨 mode
++    out, code = git(["ls-tree", "-r", "-z", rev])
++    if code != 0:
++        return None
++    rows = []
++    for rec in out.split(b"\0"):
++        if not rec:
++            continue
++        meta, _, path = rec.partition(b"\t")
++        mode, _, rest = meta.partition(b" ")
++        _, _, oid = rest.partition(b" ")
++        rows.append((mode.decode("ascii"), path.decode("utf-8", "replace"), oid.decode("ascii")))
++    return rows
+ 
+ 
+ def sha3(b: bytes) -> bytes:
+@@ -74,11 +91,14 @@ def main():
+     d = json.loads(mp.read_text(encoding="utf-8"))
+     files = {f["path"]: f for f in d.get("files", [])}
+ 
+-    out, code = git(["-c", "core.quotepath=false", "ls-tree", "-r", "--name-only", a.rev])
+-    if code != 0:
++    entries = tree_entries(a.rev)
++    if entries is None:
+         print("★ 无法读取 rev=%s 的树" % a.rev)
+         return 2
+-    tracked = [x for x in out.decode("utf-8", "replace").split("\n") if x.strip()]
++    # 160000 条目无 blob：签名端已将其排除入树，本守卫同口径排除，改由锁件覆盖校验
++    tracked = [path for mode, path, _ in entries if mode != GITLINK_MODE]
++    gitlinks = sorted(((path, oid) for mode, path, oid in entries if mode == GITLINK_MODE),
++                      key=lambda pair: pair[0].encode("utf-8"))
+ 
+     problems = {
+         "extra_declared": [p for p in files if p not in tracked and p not in IGNORE_EXTRA],
+@@ -150,7 +170,8 @@ def main():
+     if a.json:
+         pathlib.Path(a.json).write_text(json.dumps(
+             {"rev": a.rev, "verdict": "FAIL" if fail else "PASS",
+-             "l1": ok1, "root": ok_root, "problems": problems},
++             "l1": ok1, "root": ok_root, "problems": problems,
++             "gitlinks": len(gitlinks)},
+             ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+     return 1 if fail else 0
+ 

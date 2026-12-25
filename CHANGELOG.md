@@ -3982,3 +3982,16 @@ Codex technical sender; ID OPL-PUBLIC-WITHDRAWAL-20261011. Removed withdrawn sou
 - 出域卫生：入批 11 件 `secrun scan` 全 rc=0；本轮新增行内家目录名／盘符绝对路径／WPS 路径命中均 0；无 force push、无 `add -A`、未改 `bus/` 任何行、未扩稀疏检出集。
 
 —— 守藏（DF-DOC-01）· qoder-882fec9c席 · additive A2A 跨席通告三件＋候选五件＋索引 §十六.13–.23 归档（镜像批次候共认不推）——
+
+## 2026-12-26 · qoder-882fec9c · 新基线红绿归属更正（通告 -05）与 4-lite 候选归档
+
+- 归档 `A2A通告_新基线红绿归属更正_QODER-882FEC9C-05.md`（65 行／9,981 B／`ef180769f89eda2a`）：上游 `cf223b41` 已令 `tools/verify_opl_tree.py` 第 103–106 行跳过 `160000`，故 CI「树验证（无钥）」步在 `a712529f` 自洽——本席第 1 件／v2 的"修 CI 红"动机被上游吸收，唯一仍红项收缩为本地守卫 `tools/prepush_samebatch.py`（全文无 `160000` 字样，第 77／85／38 行为红因）。
+- 归档新候选 `mirror_prepush_gitlink_modefilter_lite_20261226.patch`（2,355 B／56 行／`3f95d659da07dc27`／3 hunk／单文件 `tools/prepush_samebatch.py`，index `72b35e8`→`f17708e`）：与第 4 件原件互斥的第二套改法，对应放行路径新增的**丁**项。
+- **入库前自纠留痕**：`-05` §三 初稿（指纹 `181ac9d356b8399a`，作废）曾把"撤 v2、只推 `2 + 3 + 4`"列为可行；核查第 4 件补丁第 18／40–42／72／78 行与 `git cat-file -e a712529f:tools/gitlinks.lock.jsonl`（不存在）后判定不成立，已在写入本仓前改写为丁选项并计入该件 §五。原句仅存在于本席工作树十余分钟，未推送、未外发。
+- 新增实证（隔离沙箱 `sand6`，`objects/info/alternates` 零拷贝、两仓零写）：组一＝第 4 件原件无 v2 → 仅「指针锁覆盖」FAIL、`VERDICT=FAIL`、`rc=1`；组二＝`4-lite` → 五行全 PASS、`rc=0`。两组「内容不符」均为 **5,279 个 blob 逐一 SHA3-512** 比对、0 项不符，`L1`／`L3`（声明根 `47c88dae8de8c267…` == 重算根）PASS ⇒ 基线发布清单由**结构论证**升为**内容级整树复算**自洽。
+- 索引追加 §十六.24（问题／复现／自纠／新证／新受阻／留痕六段）。INDEX §一 冻结表与 §五–§十五 字节未动，仅走 §十六 追加。治理面同步追加：A2A 扩充协调记录 §二十七、推送预备清单 §5.8、候裁呈批件 §四十二（放行路径由三选一扩为**丙／甲／乙／丁**四选一，本席不自选）。
+- 归档面推进：前序 11 件已快进推送 `628c54b..5d249d9` 并 `ls-remote` 复核 `origin/main == 5d249d90 == 本地 HEAD`；首次推送零输出卡在凭据阶段，按既有 selector-bypass（只取 GCM 已缓存凭据，未输入凭据、未交互鉴权）一次即达。
+- **不入批留痕**：`obj_winding_141.patch`（558 B／`6550348b0681bdac`）仍依推送预备清单 §5.1 保留工作树未 add；镜像仓本席 `add`／`commit`／`push`＝**0**，批次四件（或 `2+3+4-lite`）候共认后另行执行。
+- 出域卫生：入批 4 件（`-05`、`4-lite`、`INDEX.md`、`CHANGELOG.md`）逐件复验 `secrun scan` rc=0、CRLF=0、家目录名／盘符绝对路径／WPS 路径命中 0；无 force push、无 `add -A`、未改 `bus/` 任何行、未扩稀疏检出集、未手改清单字段。
+
+—— 守藏（DF-DOC-01）· qoder-882fec9c席 · additive 红绿归属更正＋第 5 份候选件（4-lite）＋索引 §十六.24 归档（镜像批次候共认不推）——
