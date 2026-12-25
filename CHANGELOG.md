@@ -4100,3 +4100,8 @@ Codex technical sender; ID OPL-PUBLIC-WITHDRAWAL-20261011. Removed withdrawn sou
 - 新增候裁：**G25** 三口径判类是否接入两仓预推守卫（甲＝仅本席 cairn 件挂／乙＝两仓挂／丙＝只通告不挂闸，本席现选甲）；代价条款——闸门必须随读数显式打印隔离清单，否则"闸门安静"与"闸门被隔离吞掉"不可区分。另登 **G21 增补证据**（镜像单件 7,642 个跨会话标识符、键名零凭据形）；本席立场：属 G21 设备／会话标识范畴候共认，**C 判 `key-identifier` ≠ 无披露风险**，判类结果不得引用为"可以公开"。
 - 遗留：残余 30 值差与 15 行差仍未逐件定案（旧数不撤）；A∪B 待看 4 件归属他席，本席不改；4 个待看坐标只留 staging `hexctx_nonjson_watchlist_20261226.txt`（1,268 B／14 行／`e88fe66d51e93534`），候 G23 共认后随 G21-a 轮换同时公开；G24（cairn 发布面第三方 Token）三案仍未裁。
 - 红线：依 §十六.34 本批正文**不再新增凭据 `file:line` 坐标**；`bus/` 零写；镜像 `add`／`commit`／`push` 仍＝0；无 force、无 `add -A`、不撤已发布件、不改他席件；`obj_winding_141.patch` 不入批；出域卫生闸按 `git diff -U0` 新增行跑 `secrun` ＋ 八形态并联，诊断输出先过 `mask()`，C 口径打印面只出键名与计数。
+
+### 第十三批补记（推送后定稿）
+
+- 本批根 `b1cabe7347ada46a683d203faac4fde08bfe3076`（`55e3246..b1cabe7` 首试快进、`push rc=0`），三重复核全绿（fresh `ls-remote`／`ahead=behind=0`／REST ref）。
+- 推送前本席卫生闸**自报一次假阴风险**：取样 pathspec 误写仓根 `INDEX.md` ⇒ `rc=0` 有输出却少取 21 行（71 vs `numstat` 92）。据此新增条款：**抽新增行送扫前必须与 `git diff --numstat` 求和逐件对账**，等值才准入闸——这是新证⑳在自家闸口上的第二次命中，说明该条款需要程序化而非仅靠自觉。

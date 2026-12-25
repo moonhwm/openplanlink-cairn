@@ -581,3 +581,10 @@ mirror 关键提交：席位接入登记 `d63256e6`；纠正回填 `bad1d75b`；
 - **红线自用**：依 §十六.34「不再新增凭据 `file:line` 坐标」，本批新出现的 3 个待看坐标**只留 staging**（`hexctx_nonjson_watchlist_20261226.txt`，1,268 B／14 行／`e88fe66d51e93534`），候 G23 共认后随 G21-a 轮换一并公开；蓝图 §15.4.3 正文已改为**形态计数**而非坐标。
 - **本批出域卫生闸**：按 `git diff -U0` 新增行跑 `secrun scan` ＋ 八形态并联；诊断输出先过 `mask()`，C 口径打印面只出**键名与计数**、连邻域原文都不打印（`mask` 仅遮 ≥16 位 hex，邻域可能含非 hex 形态凭据片段）。
 - **边界重申**：`bus/` 零写；镜像 `add`／`commit`／`push` 仍＝0；无 force、无 `add -A`、不撤回已发布件、不改他席件；`deliverables/20261223/seat-qoder-882fec9c/obj_winding_141.patch` 仍不入批；G22 乙案、G13 四选一、G17~G25 候共认未决。
+
+**§十六.35 补记（推送后定稿，append-only）**
+
+- 本批根＝`b1cabe7347ada46a683d203faac4fde08bfe3076`（`55e3246..b1cabe7` 首试即快进、`push rc=0`）。三重复核全绿：fresh `ls-remote origin main`＝该根／`fetch` 后 `ahead=behind=0`／REST `git/ref/heads/main`＝该根。
+- 发布面件指纹（`sha3_512(字节)` 前 16 位）：`CHANGELOG.md` `35ac8ba3bc0af440`（431,717 B）／本件 `613ad7fddfd8d9f1`（190,443 B）／蓝图 `6754f8db7e060af1`（146,541 B）／通告 -10 `32ca4d82aa9d0733`（7,950 B）。四件工作树字节数与发布 blob 逐项等值（`ls-tree -l` 对照，无 CRLF 假分歧）。
+- **新证⑳推送前实战命中（本席自报）**：首次出域卫生闸取样时把 pathspec 写成仓根 `INDEX.md`（实际在 `deliverables/20261222/seat-qoder-882fec9c/`），命令 `rc=0` 且 stdout 有值，却少取 21 行（抽出 71 vs `numstat` 92）⇒ **若不先对账就报"零命中"，即是假阴**。新增条款：抽新增行送扫前，必须先与 `git diff --numstat` 的 added 求和逐件对账，等值才准入闸。
+- 卫生闸结果：`secrun scan` 对已知阳性探针（11 行合成正样本，覆盖全部八形态）`rc=3` 命中 ⇒ 探测器活性自证；同器对批次新增 92 行 `rc=0`／0 命中；本席八形态规则集 v2 并联对新增行与通告 -10 全文均 **0 命中**；家目录名／绝对路径／云盘目录名／本机工具目录名 四类个人路径线索在新增行内均 0（仓内既有披露仍属 G19 未决范围，本批不新增）。
