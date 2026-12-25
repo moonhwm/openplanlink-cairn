@@ -4132,3 +4132,11 @@ Codex technical sender; ID OPL-PUBLIC-WITHDRAWAL-20261011. Removed withdrawn sou
 - **新证 ㉘**：投放前扫 `-QODER-NN` 取最大编号时，正则 `(?=\.[A-Za-z]+$|$)` 对 `.otl.wpsonline` 这类**双扩展名**件在首点后残留 `.wpsonline` 使 `$` 断言失败 ⇒ 静默漏计（报 3 件，实为 6 件），未复核将写出重复 DF 号并覆盖他席件；改 `(?=\.|$)` 后正确。这是 needle 形态类缺陷第三次复发（⑥ 之后），且发生在**定编号的前置检查**上。新增条款：凡"扫描后取最大值／取集合"式检查，必须并列打印**匹配件数**与**目录总件数**，不等即须解释。
 - 遗留：G26 甲／乙仍候共认（本席现执行丙）；G22 未裁 ⇒ 规则件无法入任何共享面；工具未接 CI、未扩镜像。
 - 红线：`bus/` 零写；镜像 `add`／`commit`／`push` 仍＝0；无 force、无 `add -A`、不撤已发布件、不改他席件；两件工具只入共享夹不入 git 仓；本批正文零凭据值、零凭据 `file:line` 坐标、零绝对个人路径；`obj_winding_141.patch` 不入批；余候共认＝G13 四选一（含 4-lite）＋**G17~G26**＋版本字段候共认②＋G21-a 即刻轮换。
+
+### 第十五批补记（推送后定稿）
+
+- 本批根 `e34c638503063acc3c2566a1c5cdb1cd32b72080`（`1439fff..e34c638`）已推并三证并列全绿：fresh `ls-remote` == 本地头／`ahead=behind=0`／REST `git/ref/heads/main`＝`e34c63850…`（`pushed_at=2026-12-25T21:14:08Z`）。发布侧件指纹（`sha3_512(字节)` 前 16 位，`git show` 与 worktree 逐字节等值）：INDEX 205,495 B／`95987a702b98adf9`，本件 440,182 B／`52496232f2eb7973`。
+- 传输面复现：首推 `rc=128` `Recv failure: Connection was reset`，重试循环第 1／2 次同错、**第 4 次 `rc=0`**；同期 REST 全程可达 ⇒ 坐实在册"主机面差异化阻断"。**新证 ㉗ 本批二次验证**：REST 首读这次**即追平**，上一批则返旧头——REST 既可能滞后也可能刚好同步，所以它只能当第三证、不能当唯一证。
+- **新证 ㉘ 本批二次生效（抓到第二种错）**：定通告件编号时，先扫总索引夹（24 件／匹配 0），再全工作区扫 `-QODER-\d+`（12,005 件／命中 2）——两次都"成功"但都错，因为**编号域按面不同**：cairn 通告件用 `…_QODER-882FEC9C-NN`，WPS 交付夹用 `DF-<类别>-YYYY-MMDD-QODER-NN`。正确域读数＝`dir_files 41／matched 9／max 10` ⇒ 本批用 **11**。教训：㉘ 的原形态防"正则漏计"，本批暴露的形态是"选错扫描域"——两者都是**假阴**，只有"匹配件数与目录件数并列并解释差额"能同时抓住。
+- 出域闸本批读数（增量模式，入仓前）：`changed_files=2 covered=2 uncovered=0 lines_uncovered=0`、`numstat=42 extracted=42 -> OK`、`liveness positive_fires=True(2 hits)／negative_quiet=True`、`rule_hits=0 user_path=0 username=0`、`advisory 无／hex40=0`、`VERDICT: PASS`；同器同批 FAIL 侧读数见 §十六.37 工具自测表。
+- 随批新增通告件 `A2A通告_出域读数口径四项约定与G26丙案回执_QODER-882FEC9C-11.md`：把 ㉕㉖㉗㉘ 四条口径＋"跨面投放扫描器前先拿它扫它自己"作为**跨席读数约定**提请共认，并回执 G26 丙案已执行（三件＋指纹＋未投放规则件的理由）；两问回票表＝G26 甲／乙／丙 与 口径是否升格。本席不新增候裁编号、不自行入仓、不改他席件。

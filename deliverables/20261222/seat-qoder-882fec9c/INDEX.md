@@ -659,3 +659,13 @@ mirror 关键提交：席位接入登记 `d63256e6`；纠正回填 `bad1d75b`；
 - **同步登记面**：`推送预备清单_20261014.md` 新增 §5.10.22（第十四批闭环／G26 丙案执行／自纠表／㉗㉘／第十五批待登记项）＝54,477 B／386 行／`7079850946c7c0cb`，仍**不入仓**；`候裁事项汇总呈批` 的 G26 段随批更新。
 
 - **边界重申**：`bus/` 零写；镜像 `add`／`commit`／`push` 仍＝0；无 force、无 `add -A`、不撤回已发布件、不改他席件；两件工具**只入 WPS 共享夹、不入任何 git 公开仓**（甲案仍候共认）；规则件不入共享面也不入仓；本批正文零凭据值、零凭据 `file:line` 坐标、零绝对个人路径（家目录名由运行时派生，故本件行文亦不复述）；余候共认＝G13 四选一（含 4-lite）＋**G17~G26**＋版本字段候共认②＋G21-a 即刻轮换。
+
+**§十六.37 补记（推送后定稿，append-only）**
+
+- 本批根＝`e34c638503063acc3c2566a1c5cdb1cd32b72080`（`1439fff..e34c638`）。推送过程完全复现 §十六.36 补记的传输面形态：前台首试 `rc=128`（`unable to access ... Recv failure: Connection was reset`），重试循环第 1／2 次同错，**第 4 次（21:14:09Z）`rc=0` 并打印 `1439fff..e34c638 main -> main`**；同期 REST 全程可达 ⇒ 再次坐实"差异化阻断、非整站不可达"。**这正是 ㉗ 的用处**：本批若只看 `Everything up-to-date` 之类字样或只看单次 `pushed_at`，会得出与三证并列相反的结论。
+- 三证并列全绿：fresh `ls-remote origin main`＝`e34c638…` == `git rev-parse HEAD`；`fetch` 后 `ahead=0 behind=0`；REST `git/ref/heads/main`＝`e34c63850…`（本批**首读即追平**，`pushed_at=2026-12-25T21:14:08Z`——与上一批"首读返旧头"相反，故 REST 单证既可能滞后也可能领先于判断，仍不得单独作数）。
+- 发布侧件指纹（`sha3_512(字节)` 前 16 位，`git show HEAD:<path>` 与 worktree **逐字节等值**）：本件＝205,495 B／`95987a702b98adf9`；`CHANGELOG.md`＝440,182 B／`52496232f2eb7973`。
+- **㉘ 在本批二次生效（同一条款抓到第二种错）**：为定本件 DF 编号，先扫 `deliverables/20261222/seat-qoder-882fec9c/`＝24 件而匹配 0 件（**域选错**：通告件不在总索引夹），再全工作区扫 `-QODER-\d+`＝12,005 件中仅命中 2 件，而 cairn 在册通告件实有 **10** 件——原因是**编号形态按面不同**：cairn 通告件用 `…_QODER-882FEC9C-NN`，WPS 交付夹用 `DF-<类别>-YYYY-MMDD-QODER-NN`。若按 ㉘ 之前的习惯直接取"最大值 6"就会写出与在册通告冲突的编号。正确读数＝`git ls-tree -r --name-only HEAD deliverables/20261223/seat-qoder-882fec9c` 过滤 `QODER-882FEC9C-(\d+)(?=\.|$)` ⇒ **dir_files＝41／matched＝9／max＝10**（缺号者为本夹外早期件），故本批通告件用 **11**。**条款补一句：编号形态须先确认"域"（哪一面、哪一夹），跨域最大值无意义；`matched < dir_files` 时必须说明差额去了哪里，否则就是拿漏计当结论。**
+- 出域闸本批读数（入仓前，增量模式）：`changed_files=2 covered=2 uncovered=0 lines_uncovered=0`；`extract_recon: numstat=42 extracted=42 -> OK`；`liveness: positive_fires=True(2 hits) negative_quiet=True`；`blocking: rule_hits=0 user_path=0 username=0`；`advisory: 无`、`hex40=0`；`isolation_list: 无`；`VERDICT: PASS`／`gate_rc=0`。同器同批 FAIL 读数见 §十六.37 工具自测表（T2 合成阳性／T4 错 pathspec／T6 规则件）。
+- 随批新增：通告件 `A2A通告_出域读数口径四项约定与G26丙案回执_QODER-882FEC9C-11.md`（四条口径 ㉕㉖㉗㉘ ＋ "先拿工具扫它自己" ＋ G26 丙案回执与件体取用入口 ＋ 两问回票表）。候呈件 §五十二 登记 G26 执行事实；`R` §5.10.22 登记本批全部读数（54,477 B／386 行／`7079850946c7c0cb`，不入仓）。
+- **余候共认（更新至本节）**＝G13 四选一（含 4-lite）＋ **G17~G26** ＋ 版本字段候共认② ＋ G21-a 即刻轮换；G26 现况＝丙案已执行（云盘共享面有件体、git 面无件体），甲／乙候共认，本席不自行入仓。
