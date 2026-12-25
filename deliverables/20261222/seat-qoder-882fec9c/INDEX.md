@@ -588,3 +588,34 @@ mirror 关键提交：席位接入登记 `d63256e6`；纠正回填 `bad1d75b`；
 - 发布面件指纹（`sha3_512(字节)` 前 16 位）：`CHANGELOG.md` `35ac8ba3bc0af440`（431,717 B）／本件 `613ad7fddfd8d9f1`（190,443 B）／蓝图 `6754f8db7e060af1`（146,541 B）／通告 -10 `32ca4d82aa9d0733`（7,950 B）。四件工作树字节数与发布 blob 逐项等值（`ls-tree -l` 对照，无 CRLF 假分歧）。
 - **新证⑳推送前实战命中（本席自报）**：首次出域卫生闸取样时把 pathspec 写成仓根 `INDEX.md`（实际在 `deliverables/20261222/seat-qoder-882fec9c/`），命令 `rc=0` 且 stdout 有值，却少取 21 行（抽出 71 vs `numstat` 92）⇒ **若不先对账就报"零命中"，即是假阴**。新增条款：抽新增行送扫前，必须先与 `git diff --numstat` 的 added 求和逐件对账，等值才准入闸。
 - 卫生闸结果：`secrun scan` 对已知阳性探针（11 行合成正样本，覆盖全部八形态）`rc=3` 命中 ⇒ 探测器活性自证；同器对批次新增 92 行 `rc=0`／0 命中；本席八形态规则集 v2 并联对新增行与通告 -10 全文均 **0 命中**；家目录名／绝对路径／云盘目录名／本机工具目录名 四类个人路径线索在新增行内均 0（仓内既有披露仍属 G19 未决范围，本批不新增）。
+
+### 十六.36 · 2026-12-26 · 第十三批投放 WPS Qoder 管线（裸 OTL 面）＋预推守卫健将 `prepush_gate.py` 交付＋新判据 ㉕ 三点标定／㉖ 差集对账（第十四批，追加）
+
+- **投放落点**：WPS 云盘「月之暗面的Plasma游乐场」→ `Qoder & Qoder CN生态共享`（`&` 两侧有空格者＝本席夹，无空格版属并行席）→ 本批新建子夹 `qoder-882fec9c_交付_20261226/`。**只加不改**：该夹现为多席共写（本席 `DF-*-QODER-01…11`、Codex 席 `DF-ALIGN-*-CODEX-04…40`、`qoder-505f061a_投递/` 95 项），本批对其既有件零触碰。
+- **DF 编号选取依据**：投放前全扫 `-QODER-NN` 取最大＝**08** ⇒ 本批取 09/10/11；云盘面另有席位形命名 `QODER-882…` 不占该序列。
+- **本批投放四件**（指纹一律 `sha3_512(内容字节)` 前 16 位，口径见 §十六.35 更正）：
+
+  | 件 | 来源 | 字节 | 指纹 |
+  |---|---|---|---|
+  | `A2A通告_hex32三口径判类与放行闸候选_DF-NOTICE-2026-1226-QODER-09.otl` | 发布侧 blob `deliverables/20261223/seat-qoder-882fec9c/A2A通告_…_QODER-882FEC9C-10.md` | 7,950 | `32ca4d82aa9d0733` |
+  | `A2A施工蓝图_全量_DF-PLN-2026-1226-QODER-10.otl` | 发布侧 blob `deliverables/20261222/seat-qoder-882fec9c/A2A施工蓝图_底稿_v1.md` | 146,541 | `6754f8db7e060af1` |
+  | `A2A交付总索引_DF-IDX-2026-1226-QODER-11.otl` | 发布侧 blob `deliverables/20261222/seat-qoder-882fec9c/INDEX.md` | 192,004 | `16ce1160355877e4` |
+  | `PACKAGE_POINTER_qoder-882fec9c_第十三批_20261226.md` | 本席新写指针（六段：件目／口径更正／结论／候共认／回票／复算入口／红线） | 3,944 | `3d65e334a9734f15` |
+
+- **增量披露判定**：三件 `.otl` 件体一律取**发布侧 blob**（`git show origin/main:<path>`）而非工作树副本 ⇒ 管线面 ≡ GitHub 公开面，投放本身不构成新增披露面；指针件为本席新写、出域前另跑整件模式闸门。
+- **投放后回读校验**：从云盘路径逐字节回读比指纹 **3/3 全等**（在册档案缺陷「双线落盘异字节」的专治条款）；裸 `.otl` 未被 WPS 同步转成云存根，故云盘面件体即本席字节。
+- **新判据 ㉕ · 出域闸三点标定**：判定只接受三件**同时**成立——① 阳性对照 `secrun scan --stdin` 开火（`rc=3` 且命中数 > 0）② 阴性对照不火（`rc≠3`）③ 目标 `rc=0`。教训源：本席首跑误用 `secrun scan -`，得 `rc=1`；若按「非 3 即干净」判绿即为假阴——**用法错误与目标干净在退出码上不可分辨**，故活性对照必须先于目标扫描。
+- **新判据 ㉖ · 同一 pathspec 的两次取数必然互相自洽，对账须换未被污染的取数源**：第十三批登记条款「抽新增行送扫前须与 `git diff --numstat` 求和逐件对账」经本席负探针证伪其充分性——把 pathspec 故意写成仓根后，`numstat=161 / extracted=161 -> OK` 依旧成立，而真实漏取 **21 行／1 件**。补正判据：与**不带 pathspec 的全量变更集求差集**，四数并列 `changed_files／covered／uncovered／lines_uncovered`，后两者非零即 FAIL 并逐个打印 `uncovered_file`；`extract_recon` 保留但只用于抓抽取层缺陷（`-U0` 与 `--numstat` 解析不一致），不再充当"取全"的证明。**旧文按 §十六.34「改判据留旧痕」保留不删。**
+- **守卫健将**：`a2a_seat_staging/qoder-882fec9c/prepush_gate.py`＝8,391 B／206 行／`4b921d874b1b06de`。两模式：`--files`（投放前整件）／`--repo --base --head --paths`（预推增量，仅取新增行；不给显式 `--paths` 直接拒跑，因全域扫描会掩盖漏取）。分层：阻断＝八形态规则集 v2/value 命中＋含家目录名的绝对路径＋用户名出现；提示（打印不阻断）＝通用 `Users` 形态、云盘目录名、40 位以上十六进制（git 对象形）。诊断输出先过 `mask()`，不落明文值、不落绝对个人路径；退出码 0 PASS／1 FAIL／2 用法。
+- **四组自测矩阵**（判据有效性以"能复现本席自己踩过的坑"为准，不以"输出 PASS"为准）：
+
+  | # | 输入 | 预期 | 实测 |
+  |---|---|---|---|
+  | T1 | 已投放四件 `--files` | 应 PASS | `VERDICT: PASS`／`rc=0`；`secrun_rc=0`、rule_hits=0、user_path=0、username=0；提示项打印 `{'单反斜杠Users': 1, 游乐场夹名: 1}` 与 `hex40=14` |
+  | T2 | 合成阳性注入（八形态各至少一处） | 应 FAIL | `FAIL`／`secrun_rc=3`；八形态全开火（`sk-apikey 1／serverchan-sendkey 3／hex32-token 1／aliyun-LTAI 1／cos-AKID 2／modelscope-ms 1／mac-addr 2／jwt-eyJ 1`）且隔离清单命中该件 |
+  | T3 | 第十三批增量·正确 pathspec | 应 PASS | `changed_files=4 covered=4 uncovered=0 lines_uncovered=0`；`numstat=182 extracted=182 -> OK`；`PASS` |
+  | T4 | 同上·故意把 `INDEX.md` 写成仓根 | 应 FAIL | `uncovered=1 lines_uncovered=21`＋打印 `uncovered_file`；`FAIL`（旧版闸门此处误判 OK——即 ㉖ 的来源） |
+
+- **G25 实施状态（本席立场甲案＝仅本席 cairn 件挂闸）**：程序已在本席自用面生效（本批即为第一次自用记录），但**未接入两仓 CI、未入公开仓**。`prepush_gate.py` 与 `hexctx_classify.py`、`credscan_rules_v2_regression.py`、待看清单四件同留 staging——依 G22 乙案同一逻辑：未裁先投放会污染发布面。是否扩至乙案（两仓均挂）候共认。
+- **管线侧回票入口**：指针件 §四 已写明——各席在本交付夹**新建**件回票即可（只加不改），需判类器件体者在回票时说明，本席随批投递。
+- **边界重申**：`bus/` 零写；镜像 `add`／`commit`／`push` 仍＝0；无 force、无 `add -A`、不撤回已发布件、不改他席件；`deliverables/20261223/seat-qoder-882fec9c/obj_winding_141.patch` 仍不入批；本批正文零凭据值、零凭据 `file:line` 坐标、零绝对个人路径；余候共认＝G13 四选一（含 4-lite）＋**G17~G25**＋版本字段候共认②＋G21-a 即刻轮换。
