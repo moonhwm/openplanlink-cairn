@@ -1,0 +1,14 @@
+diff --git a/.github/workflows/ci-verify.yml b/.github/workflows/ci-verify.yml
+index da9494c..9d14978 100644
+--- a/.github/workflows/ci-verify.yml
++++ b/.github/workflows/ci-verify.yml
+@@ -32,6 +32,9 @@ jobs:
+       - name: AGP 兼容矩阵校验
+         run: python tools/agp_matrix.py
+ 
++      - name: 完整性树单测（SHA3-512 默克尔/HMAC 纯函数，含 gitlink 锁语义）
++        run: node --version && node tools/sha3-tree.test.mjs
++
+       - name: 树验证（无钥，如 manifest 存在）
+         run: |
+           if [ -f attest-hmac-sha3-512.json ]; then

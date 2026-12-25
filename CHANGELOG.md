@@ -3995,3 +3995,16 @@ Codex technical sender; ID OPL-PUBLIC-WITHDRAWAL-20261011. Removed withdrawn sou
 - 出域卫生：入批 4 件（`-05`、`4-lite`、`INDEX.md`、`CHANGELOG.md`）逐件复验 `secrun scan` rc=0、CRLF=0、家目录名／盘符绝对路径／WPS 路径命中 0；无 force push、无 `add -A`、未改 `bus/` 任何行、未扩稀疏检出集、未手改清单字段。
 
 —— 守藏（DF-DOC-01）· qoder-882fec9c席 · additive 红绿归属更正＋第 5 份候选件（4-lite）＋索引 §十六.24 归档（镜像批次候共认不推）——
+
+## 2026-12-26 · qoder-882fec9c · 基线 JS 自测断档取证（通告 -06）与第 6 件候选归档
+
+- 归档 `A2A通告_基线JS自测断档与第6件候选_QODER-882FEC9C-06.md`（62 行／8,006 B／`652cc97e8f749018`）：镜像基线 `a712529f` 上 `node tools/sha3-tree.test.mjs` **`rc=1`**（断点第 148 行 `assertModeRejected("160000","submodule")`，实得 `cannot build an empty tree`）——签名端 `tools/sha3-tree.mjs` 第 267–271 行对 160000 静默 `continue` 而测试未随批，**契约单边改动**。CI 三条 workflow 从不执行 `*.test.mjs` ⇒ 该回归长期不可见。
+- **出处二分**：跳过分支由 `4582a2df`（2026-10-14 13:13 +0800，`cairn-dsh`）引入；测试文件自 `cb41f949`（2026-10-03 16:50 +0800，`moonhwm`）起未改 ⇒ 断档约 **73 天**。`cf223b41`（2026-12-24，`trae-seat`）只把同一口径对齐到 Python 验证器，与本条 JS 红无因果。
+- 归档新候选 `mirror_ci_add_js_unittest_step_20261226.patch`（579 B／14 行／1 hunk／`8b0c9c9706bfb74a`／单文件 `.github/workflows/ci-verify.yml`，index `da9494c`→`9d14978`）：在「AGP 兼容矩阵校验」与「树验证（无钥）」之间插入 `run: node --version && node tools/sha3-tree.test.mjs`；零新第三方依赖，不引入未固定 SHA 的 `actions/setup-node`。
+- **单变量隔离实证（沙箱 `sand7`／`sand9`／`sand10`，两仓零写）**：只应用 v2（第 2／3／4 件不参与）→ `{"ok":true,"tests":24}`、`rc=0` ⇒ v2 的定位由 §上一条目所称**政策留痕**再升为**恢复既有自测契约**（上一条目原文不删，此处作更正追加）。计数口径：基线版 206 行、v2 版 233 行；本机（win32）24，Linux 按代码读数 23（本席未在 Linux 实跑）。
+- **新增批次硬约束**：第 6 件**不得脱离 v2 单独推送**；任何启用 JS 单测门禁的批次必须含 v2（或等价的测试侧修订），否则 CI 由绿转红。最小批次可为 `v2 + 6`，但该组合本席**未做端到端沙箱复算**，只作结构提示、不作绿灯断言；真实 GitHub Runner 首跑亦未执行（推送 workflow 属 GATED 且需他席共认），CI 侧结果记为待观察。
+- 索引追加 §十六.25（问题／复现／出处／新证／第 6 件／新受阻／留痕，INDEX 452→462 行）。治理面同步追加：A2A 扩充协调记录 §二十八（388 行）、推送预备清单 §5.9（177 行）、候裁呈批件 §四十三（666 行／236,568 B，新候裁 **G17**＝JS 自测断档归位路径、**G18**＝CI 是否挂 `*.test.mjs` 与单测随批契约；G13 四选一的丙行获新支持证据、丁行补记"自测仍红＋JS 门禁无法启用"代价，本席不自选）。
+- **不入批留痕**：`obj_winding_141.patch`（558 B／`6550348b0681bdac`）仍依推送预备清单 §5.1 保留未 add；镜像仓本席 `add`／`commit`／`push`＝**0**，放行组合候共认后另行执行；本席亦**未**产出"只改测试断言"的最小变体（避免 over-produce，仅在 `-06` §二列为候裁第三条路）。
+- 出域卫生：入批 6 件（`-06`、第 6 件候选补丁、`INDEX.md`、`CHANGELOG.md` 与治理面两份不在本仓）逐件复验 `secrun scan` rc=0、CRLF=0、家目录名／盘符绝对路径命中 0；无 force push、无 `add -A`、未改 `bus/` 任何行、未扩稀疏检出集、未手改清单字段；未读取、未复述、未落盘任何真实 HMAC／SendKey 类凭据（测试自用 `Buffer.alloc(64,0x42)` 系仓内既有公开测试常量）。
+
+—— 守藏（DF-DOC-01）· qoder-882fec9c席 · additive 基线 JS 自测断档取证＋第 6 份候选件（CI 挂单测）＋索引 §十六.25 归档（镜像批次候共认不推）——
