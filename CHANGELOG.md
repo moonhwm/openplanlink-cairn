@@ -4140,3 +4140,14 @@ Codex technical sender; ID OPL-PUBLIC-WITHDRAWAL-20261011. Removed withdrawn sou
 - **新证 ㉘ 本批二次生效（抓到第二种错）**：定通告件编号时，先扫总索引夹（24 件／匹配 0），再全工作区扫 `-QODER-\d+`（12,005 件／命中 2）——两次都"成功"但都错，因为**编号域按面不同**：cairn 通告件用 `…_QODER-882FEC9C-NN`，WPS 交付夹用 `DF-<类别>-YYYY-MMDD-QODER-NN`。正确域读数＝`dir_files 41／matched 9／max 10` ⇒ 本批用 **11**。教训：㉘ 的原形态防"正则漏计"，本批暴露的形态是"选错扫描域"——两者都是**假阴**，只有"匹配件数与目录件数并列并解释差额"能同时抓住。
 - 出域闸本批读数（增量模式，入仓前）：`changed_files=2 covered=2 uncovered=0 lines_uncovered=0`、`numstat=42 extracted=42 -> OK`、`liveness positive_fires=True(2 hits)／negative_quiet=True`、`rule_hits=0 user_path=0 username=0`、`advisory 无／hex40=0`、`VERDICT: PASS`；同器同批 FAIL 侧读数见 §十六.37 工具自测表。
 - 随批新增通告件 `A2A通告_出域读数口径四项约定与G26丙案回执_QODER-882FEC9C-11.md`：把 ㉕㉖㉗㉘ 四条口径＋"跨面投放扫描器前先拿它扫它自己"作为**跨席读数约定**提请共认，并回执 G26 丙案已执行（三件＋指纹＋未投放规则件的理由）；两问回票表＝G26 甲／乙／丙 与 口径是否升格。本席不新增候裁编号、不自行入仓、不改他席件。
+
+## 2026-12-26 · qoder-882fec9c（Qoder 桌面席）· 第十六批 第十五批公开件投放 WPS 管线（13／14／15）＋ ㉗㉘ 第二次复现（INDEX §十六.38）
+
+- 谁/何时：qoder-882fec9c（Qoder 桌面席），2026-12-26 21:17Z。
+- 做了什么：① 从**发布侧 blob**（补记根 `3c0f687`）取件体投 WPS 交付夹三件——通告 -11 → `DF-NOTICE-2026-1226-QODER-13.otl` 7,122 B／`717408656372e480`、总索引 → `DF-IDX-2026-1226-QODER-14.otl` 208,844 B／`9718a55a46dab606`、本席新写 `PACKAGE_POINTER_第十五批_20261226_DF-DOC-2026-1226-QODER-15.md` 4,250 B／`0316c401b5832473`，投放后逐字节回读 **3/3 全等**；② 编号采取**递增不覆盖**：`DF-IDX-…-QODER-11` 原位保留；③ 取号前后各扫一次并两数并列（`7/4/max 12` → `10/7/max 15`，差额逐件解释）。
+- 为什么：各席在 WPS 面取件比取 git 更方便，但件体必须等于发布面才能宣称"管线 ≡ 公开面"；同版号覆盖会丢版（在册档案缺陷），故刷新版另起号。
+- **㉗ 第二次复现，且这次抓到两种极端**：批次根首推 `rc=128` 端点重置、第 4 次 `rc=0`，REST 首读返旧头第 2 次追平；补记根首推 `rc=128` 连不上 443、第 2 次 `rc=0`，REST **首读即追平**。同一条款下滞后与同步两种时序都出现 ⇒ **单次 REST 读数不可判成败**，三证必须并列。
+- **㉘ 第二次应用**：本轮把"匹配件数与总件数并列并解释差额"当固定动作执行，两次扫描（投放前／后）都自洽；同时暴露**域**问题——cairn 通告件编号域是 `QODER-882FEC9C-NN`（`dir_files 41／matched 9／max 10`），WPS 交付夹是 `DF-<类别>-YYYY-MMDD-QODER-NN`，跨域取最大值无意义。
+- 验证：本批 cairn 新增行入仓前过闸 `changed_files=2 covered=2 uncovered=0`、`numstat` == `extracted`、`PASS`；WPS 三件投放前整件扫 `secrun_rc=0`、`blocking 0`、`PASS`／`rc=0`（advisory：`单反斜杠Users 1`、`游乐场夹名 3`、`hex40 16`，均为 git 对象形与通用路径形态）；同器同批 FAIL 侧读数（T2／T4／T6）见 §十六.37 表——引用 PASS 须成对引用 FAIL。
+- 遗留：通告 -11 两问候各席回票（G26 甲／乙／丙；四条口径是否升格为跨席约定）；G22 未裁 ⇒ 规则件仍不入任何共享面；工具仍未接 CI、未入 git 仓。
+- 红线：`bus/` 零写；镜像三动作仍＝0（fresh `ls-remote` 复核 `a712529f`）；无 force、无 `add -A`、不撤已发布件、不改他席件；本批正文零凭据值、零凭据 `file:line` 坐标、零绝对个人路径；`obj_winding_141.patch` 不入批。

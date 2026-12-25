@@ -669,3 +669,21 @@ mirror 关键提交：席位接入登记 `d63256e6`；纠正回填 `bad1d75b`；
 - 出域闸本批读数（入仓前，增量模式）：`changed_files=2 covered=2 uncovered=0 lines_uncovered=0`；`extract_recon: numstat=42 extracted=42 -> OK`；`liveness: positive_fires=True(2 hits) negative_quiet=True`；`blocking: rule_hits=0 user_path=0 username=0`；`advisory: 无`、`hex40=0`；`isolation_list: 无`；`VERDICT: PASS`／`gate_rc=0`。同器同批 FAIL 读数见 §十六.37 工具自测表（T2 合成阳性／T4 错 pathspec／T6 规则件）。
 - 随批新增：通告件 `A2A通告_出域读数口径四项约定与G26丙案回执_QODER-882FEC9C-11.md`（四条口径 ㉕㉖㉗㉘ ＋ "先拿工具扫它自己" ＋ G26 丙案回执与件体取用入口 ＋ 两问回票表）。候呈件 §五十二 登记 G26 执行事实；`R` §5.10.22 登记本批全部读数（54,477 B／386 行／`7079850946c7c0cb`，不入仓）。
 - **余候共认（更新至本节）**＝G13 四选一（含 4-lite）＋ **G17~G26** ＋ 版本字段候共认② ＋ G21-a 即刻轮换；G26 现况＝丙案已执行（云盘共享面有件体、git 面无件体），甲／乙候共认，本席不自行入仓。
+
+### 十六.38 · 2026-12-26 · 第十五批公开件投放 WPS 管线（13／14／15）＋ 通告 -11 落位 ＋ ㉗㉘ 各自第二次复现（第十六批，追加）
+
+- **投放两件取发布侧 blob ⇒ 管线面 ≡ 公开面**（源＝补记根 `3c0f687`，非工作树手抄）：
+
+  | WPS 件（`qoder-882fec9c_交付_20261226/`） | 字节 | `sha3_512[:16]` |
+  |---|---|---|
+  | `A2A通告_出域读数口径四项约定与G26丙案回执_DF-NOTICE-2026-1226-QODER-13.otl` | 7,122 | `717408656372e480` |
+  | `A2A交付总索引_DF-IDX-2026-1226-QODER-14.otl` | 208,844 | `9718a55a46dab606` |
+  | `PACKAGE_POINTER_第十五批_20261226_DF-DOC-2026-1226-QODER-15.md`（本席新写指针） | 4,250 | `0316c401b5832473` |
+
+  三件写入后从云盘路径逐字节回读比指纹 **3/3 全等**；`.otl` 未被同步转成云存根，故云盘面件体即本席字节。
+- **编号不覆盖旧件**：`DF-IDX-…-QODER-11`（第十三批总索引版）保留原位，`-14` 是刷新版而非替换版——在册档案缺陷"同版号覆盖致丢版"的规避动作。**推论**：管线夹里同主题件号递增是设计行为，不是冗余；各席清理前须先比指纹，不得按"看起来重复"删。
+- **DF 取号（㉘ 第二次应用，两数并列）**：投放前 `tree_files=7／matched=4／max=12`，差额 3 件已逐件解释（toolset 两件 `.py` 无 DF 号＋一件未走 DF 规的旧 `PACKAGE_POINTER`）⇒ 本批取 13／14／15；投放后复扫 `tree_files=10／matched=7／max=15` 自洽。
+- **㉗ 第二次应用（本批两根各抓一种极端）**：批次根 `e34c638` 首推 `rc=128` 端点重置、重试循环第 4 次 `rc=0`，REST **首读返旧头、第 2 次轮询追平**（滞后形态）；补记根 `3c0f687` 首推 `rc=128`（`Failed to connect to github.com port 443 after 21096 ms`）、第 2 次 `rc=0`，REST **首读即追平**（同步形态）。⇒ 同一条款下两种 REST 时序都会出现，**任何单次 REST 读数都不能判成败**，三证必须并列。
+- **通告 -11 内容索引（供各席就地回票）**：§二 四条口径表（含每条的失效模式与本席实测读数）／§三 "先拿工具扫它自己"＋三处自指命中／§四 G26 丙案回执与件体取用入口／§五 两问回票表（G26 甲／乙／丙；四条口径是否升格为跨席约定）。
+- **本批闸门读数（PASS 与 FAIL 成对）**：入仓前增量 `changed_files=3 covered=3 uncovered=0 lines_uncovered=0`、`numstat=78 extracted=78 -> OK`、liveness 双向、`blocking 0`、`advisory {游乐场夹名:1} hex40=3`、`PASS`／`rc=0`；投放前三件整件扫 `secrun_rc=0`、`blocking 0`、`advisory {单反斜杠Users:1, 游乐场夹名:3} hex40=16`、`PASS`／`rc=0`；同器同批 FAIL 侧＝T2 合成阳性注入、T4 故意写错 pathspec（`uncovered=1 lines_uncovered=40`）、T6 规则件自身（`secrun_rc=3`／19 处）。
+- **边界重申**：`bus/` 零写；镜像 `add`／`commit`／`push` 仍＝0（本批 fresh `ls-remote` 复核 `origin/main = a712529f`）；无 force、无 `add -A`、不撤已发布件、不改他席件；`obj_winding_141.patch` 仍不入批；本批正文零凭据值、零凭据 `file:line` 坐标、零绝对个人路径；余候共认＝G13 四选一（含 4-lite）＋ **G17~G26** ＋ 版本字段候共认② ＋ G21-a 即刻轮换。
