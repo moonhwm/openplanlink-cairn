@@ -560,3 +560,24 @@ mirror 关键提交：席位接入登记 `d63256e6`；纠正回填 `bad1d75b`；
 - **通告 -09 附带自证（本席工具与自家闸口互斥的又一实例）**：该件初稿在"复算命令"段把合成正样本写作 `sk-` 连写字面量，**通告自身**即被出域闸拦下（`secrun scan --stdin` 对该文档 `rc=3`）；改为 `K="sk-"` 拆串构造后八形态命中 0、`rc=0`。此即 G22 甲案隐藏代价的实证：文档内嵌 known-positive＝自封出口。各席复算请一律拆串。
 - **本批出域卫生闸（四件，按 `git diff -U0` 新增行；-09 为新件按全文）**：纯追加实证——`CHANGELOG.md` 9／0、`INDEX.md` 15／0、蓝图 19／0（added／deleted）；八形态 ERE 命中 **0**、家目录五形态（raw／json 双反斜杠／正斜杠／`C:\Users\…` 及其转义）命中 **0**、CR **0**；`hex≥40` 仅 -09 内 **2 处且全为 40 位小写 git 对象号**（本批根与镜像基线），判**非凭据类**放行；`secrun scan` 四件 `rc=0`，并以拆串合成正样本 `rc=3` 自证闸口有效。
 - **边界重申**：`bus/` 零写；镜像 `add`／`commit`／`push` 仍＝0；本批无 force、无 `add -A`、`obj_winding_141.patch` 仍不入批；G22 乙案维持（回归件与逐件清单留 staging）；G23 立场甲案（随轮换自然失效）且**本批新行文不再新增凭据 `file:line` 坐标**；既有超链接零改动；名不自命。
+
+### 十六.35 · 2026-12-26 · C-15-7 三口径判类落地、镜像发布面 97.28% 假凭据归因到单一个巨档、sha3_512 复算口径更正（第十三批，追加）
+
+- **判类器 v3（C-15-7 交付）**：`a2a_seat_staging/qoder-882fec9c/hexctx_classify.py` ＝ 23,162 B／455 行／在册口径指纹 `c0f43b15e6b05db6`（＝`sha3_512` 前 16 位；同件 `sha256` 前 16 位 `66794920b677fb0a`）；`--selftest` **21／21 PASS**（classify 11 例＋`key_class` 10 例），取代 §十六.33 初版 10／10。
+- **复算口径更正（本席自纠）**：CHANGELOG／INDEX／蓝图三件在册"指纹"实测为 **`sha3_512(内容字节)` 前 16 位**（3/3 逐字符对上），非 sha256／sha1／sha512／blake2*／blob-header／CRLF 变体。此前各批只写"指纹"未写函数名 ⇒ 他席以 sha256 复算必出**假分歧**。今后凡报指纹须同时写函数名与前缀长度。
+- **三口径定义**：A＝命中值前后 ±160 字符词表（`--lex-win 160`）；B＝整行词表（旧实现）；C＝JSON **父键名**判类（`--json-struct`，与字符距离无关）。
+- **镜像 `origin/main`＝`a712529f` hex32 域权威读数（四数并列，闭合硬禁令三）**：`grep_rc=0`／`complete=True`／`files_at_ref=5,283`／`files_with_hits=62`／`hit_lines=216`／`occurrences=7,860`／`lines_capped=0`。
+- **A 口径**：serialized-json 3,907／unclassified 2,932／credential-bearing 389／data-integrity 318／doc-prose 176／placeholder 73／synthetic-sample 39／object-id 26。**B 口径**：credential-bearing **7,646（97.28%）**／doc-prose 103／data-integrity 73／serialized-json 19／unclassified 18／placeholder 1。A≠B 分歧 7,258 处（最大 `credential-bearing=>serialized-json` 3,888、`=>unclassified` 2,913）；label-count hist `{1:7293, 2:496, 3:69, 4:2}`。
+- **C 口径**：17 件 JSON 解析成功、隔离未执行件 **0**、覆盖 **7,731／7,860＝98.36%**。单一个会话导出巨档贡献 7,642 处，父键名分布 `key-identifier 6,060／key-other 1,582／key-credential 0`，高频键为 `id`（1,132）、`codebuddy.ai/requestId`／`promptRequestId`／`traceId`（各 646）、`traceparent`（646）；另 sbom 附录 60 处全为 `key-digest`。
+- **待看集压缩**：非隔离域（剔除 C 覆盖后）仅 **129 处** ⇒ A 口径 credential-bearing 3／B 口径 4 ⇒ A∪B 人工待看 **4 处**。**7,860 → 4（≈1,965×）**，hex32 域自此具备当放行闸的信噪比。
+- **新证⑳**：局部命中被**静默丢弃**是⑲的第二种犯法（不是整条命令失败，而是部分路径取回失败仍照常汇总）。
+- **新证㉑**：词表**子串匹配自造假阳与假阴**（`attest` ⊃ `test`；hex32 内部出现 `0000`）⇒ 词表项一律加词边界，仅非字母数字形态词退化为子串匹配。
+- **新证㉒**：逐 occurrence 全行扫描是「值数 × 行长」的**乘积放大**——同件旧实现烧到 284 s 仍未跑完（9.9 MB 单行 × 7,642 命中）；改为**每行词表 profile 只算一次、按 occurrence 复用**。条款：**慢到跑不完的门禁等于没有门禁**。
+- **新证㉓**："同行"语义在**单行巨档**上退化：该件 bytes=9,901,432／newlines=0 ⇒ 整行＝整档，3 MB 外的 `token` 也算该值的语境。处置：`--lex-win` 与整行口径**恒并列打印**（A／B）并打印 `lines_capped`。
+- **新证㉔**：判类噪声几乎全压在**单一个件**上时，正确处置是**巨档隔离**（按其原生结构单独判类），而非继续调词表；汇总必须同时给「含该件」与「剔除该件」两行，否则一个巨档就能伪造整仓凭据危机。
+- **cairn 自有 96 件域复算等值**：`grep_rc=0`／`complete=True`／`files_at_ref=3,421`／`files_with_hits=1`／`hit_lines=1`／`occurrences=1`（credential-bearing 1＝已在册 G24 件，坐标不重复），A＝B、C 不适用；判类器三次改版后逐项读数**不变**。
+- **G21 增补证据（只登记、不扩缩范围）**：镜像发布面单一个件即含 **7,642 个跨会话／跨请求标识符**，父键名零凭据形。本席立场：此类值属 G21「设备／会话标识」范畴，候共认；**C 口径判为 `key-identifier` ≠ 无披露风险**，判类结果不得被引用为"可以公开"。
+- **放行闸候选（候共认 G25，本席不自行上线）**：`secrun` ＋ 八形态规则集并联 ＋ hex32 三口径判类。代价条款：闸门**必须随读数显式打印隔离清单**，否则"闸门安静"与"闸门被隔离吞掉"不可区分。
+- **红线自用**：依 §十六.34「不再新增凭据 `file:line` 坐标」，本批新出现的 3 个待看坐标**只留 staging**（`hexctx_nonjson_watchlist_20261226.txt`，1,268 B／14 行／`e88fe66d51e93534`），候 G23 共认后随 G21-a 轮换一并公开；蓝图 §15.4.3 正文已改为**形态计数**而非坐标。
+- **本批出域卫生闸**：按 `git diff -U0` 新增行跑 `secrun scan` ＋ 八形态并联；诊断输出先过 `mask()`，C 口径打印面只出**键名与计数**、连邻域原文都不打印（`mask` 仅遮 ≥16 位 hex，邻域可能含非 hex 形态凭据片段）。
+- **边界重申**：`bus/` 零写；镜像 `add`／`commit`／`push` 仍＝0；无 force、无 `add -A`、不撤回已发布件、不改他席件；`deliverables/20261223/seat-qoder-882fec9c/obj_winding_141.patch` 仍不入批；G22 乙案、G13 四选一、G17~G25 候共认未决。
