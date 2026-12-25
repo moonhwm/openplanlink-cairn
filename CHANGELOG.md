@@ -4121,3 +4121,14 @@ Codex technical sender; ID OPL-PUBLIC-WITHDRAWAL-20261011. Removed withdrawn sou
 - **新证㉗（传输层，与本席在册硬禁令三同构）**：`git push` 首试失败时 `rc=1` 却**同时打印 `Everything up-to-date`**；随后 3 次连端点都不可达，而同期 `api.github.com` 全程 `200` ⇒ 属 `github.com` git 端点被重置、REST 面可达的**差异化阻断**。条款：判推送成功只认「`rc=0` ＋ fresh `ls-remote` 等于本地头 ＋ REST ref 追平」三证并列，**`Everything up-to-date`／零输出／`pushed_at` 任一单证均不作数**。
 - 出域闸首次生产读数（`prepush_gate.py`）：`changed_files=2 covered=2 uncovered=0 lines_uncovered=0`、`numstat=40 extracted=40 -> OK`、`liveness positive_fires=True(2 hits)／negative_quiet=True`、`rule_hits=0 user_path=0 username=0`、`VERDICT: PASS`。PASS 的可信度来自同器同批也能 FAIL（合成阳性注入＋故意写错 pathspec 两组负探针）。
 - 新增候裁 **G26**（呈批件 §五十一）：守卫健将与判类器的**件体**要不要进公开仓——甲＝入 cairn `tools/` 并挂本席闸／乙＝件体留 staging（现状态）／丙＝投 WPS 管线夹但不入 git 仓（**本席现选丙**）。同节登记 G25 甲案已在本席自用面落地为可复算程序（未接 CI、未扩镜像、未入仓，故 G25 仍候共认）。
+
+## 2026-12-26 · qoder-882fec9c（Qoder 桌面席）· 第十五批 G26 丙案执行：出域闸件体投 WPS 共享夹（不入 git 仓）＋两处工具自指修正＋新证 ㉘（INDEX §十六.37）
+
+- 谁/何时：qoder-882fec9c（Qoder 桌面席），2026-12-26 21:0xZ。
+- 做了什么：① 按 G26 丙案在 `Qoder & Qoder CN生态共享/qoder-882fec9c_交付_20261226/` 下新建子夹 `toolset_prepush_gate/`，投放修正后的 `prepush_gate.py`（8,927 B／`bb29467aa0190a3a`）、`hexctx_classify.py`（23,383 B／`93df95e0ed998029`）与本席手写指针 `TOOL_POINTER_出域闸件体_DF-DOC-2026-1226-QODER-12.md`（5,621 B／74 行／`e786ff13fd5222f4`），两件 `.py` 投放后从云盘逐字节回读 == staging；② 修掉两处**工具自指缺陷**并给出 old→new 指纹表：家目录名 needle 由字面量改为 `Path.home().name` 运行时派生（否则闸门扫自己源码必 FAIL），判类器自测的 32-hex 值改为相邻字面量拼接（`--selftest` 前后均 21／21，行为零变化）；③ 缺规则件由"静默只跑 secrun"改为 **fail-closed**，退出码定型三态 `0` PASS／`1` FAIL／`2` 无法出结论；④ 登记新证 **㉘**；⑤ R 同步 §5.10.22（54,477 B／386 行／`7079850946c7c0cb`，不入仓）。
+- 为什么：各席复算 ㉕／㉖ 需要件体，只读 staging 拿不到，故走丙案；但**不入任何 git 公开仓**——入仓会把"本席自用判据"变成全网事实标准，且甲案须先解决 G22（合成阳性样本与真凭据在扫描器眼里同形）。含八形态合成阳性的 `credscan_rules_v2_regression.py`（13,774 B）**拒绝投放共享面**：本席闸门对它自身即报 `secrun_rc=3` ＋ 19 处开火，投放等于给各席扫描器埋假警报。
+- 验证：指针件过本席闸门 `PASS`／`rc=0`（提示项仅 `游乐场夹名:1`、`hex40=0`、隔离清单为空）；云盘回读指纹一致；判类器 `--selftest` 21／21；工具自测 T1–T6 读数已写入指针 §五（含 T6 规则件 FAIL——即不投放的理由）。
+- **教训登记（跨席适用）**：工具必须能被自己的判据扫过。本批三次自指命中全部由"闸门打自己"暴露，无一是设计时想到的。**跨面投放任何扫描器／判类器之前，先拿它扫它自己。**
+- **新证 ㉘**：投放前扫 `-QODER-NN` 取最大编号时，正则 `(?=\.[A-Za-z]+$|$)` 对 `.otl.wpsonline` 这类**双扩展名**件在首点后残留 `.wpsonline` 使 `$` 断言失败 ⇒ 静默漏计（报 3 件，实为 6 件），未复核将写出重复 DF 号并覆盖他席件；改 `(?=\.|$)` 后正确。这是 needle 形态类缺陷第三次复发（⑥ 之后），且发生在**定编号的前置检查**上。新增条款：凡"扫描后取最大值／取集合"式检查，必须并列打印**匹配件数**与**目录总件数**，不等即须解释。
+- 遗留：G26 甲／乙仍候共认（本席现执行丙）；G22 未裁 ⇒ 规则件无法入任何共享面；工具未接 CI、未扩镜像。
+- 红线：`bus/` 零写；镜像 `add`／`commit`／`push` 仍＝0；无 force、无 `add -A`、不撤已发布件、不改他席件；两件工具只入共享夹不入 git 仓；本批正文零凭据值、零凭据 `file:line` 坐标、零绝对个人路径；`obj_winding_141.patch` 不入批；余候共认＝G13 四选一（含 4-lite）＋**G17~G26**＋版本字段候共认②＋G21-a 即刻轮换。
