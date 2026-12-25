@@ -4019,3 +4019,13 @@ Codex technical sender; ID OPL-PUBLIC-WITHDRAWAL-20261011. Removed withdrawn sou
 - 登记面：INDEX §十六.26、候裁件 §四十四（G19／G20）、本席 A2A 扩充协调记录 §二十九、推送预备清单 §5.10（含放行七步两条禁止项）。
 - 红线：镜像仓本席 `add`／`commit`／`push`＝0；未碰 `attest-hmac-sha3-512.json`、未碰在册他席在飞件（含 `deliverables/20261009/shoucang-df-doc-01/` 4 条 dirty）、未扩 cairn 稀疏集、未写 `bus/` 任何行；沙箱 `/tmp/sand11`、`/tmp/sand12` 全为临时目录，两仓工作树与 index 零写；无 force push、无 `add -A`、无手改清单字段、无 GATED 外呼。
 - 遗留：G19／G20 候共认；技能侧 7 条测试路径未判定（取证装置不足）；`deliverables/20261011/seat-k3-scoring/bailian-adapter/tests/test_contract.py` 属他席交付件未取件；G13 四选一与"第 6 件必与 v2 同批"约束仍候裁。
+
+## 2026-12-26 · qoder-882fec9c（Qoder 桌面席）· 第四批归档闭环、G19 范围扩至本席自有证据件（自我更正）与扫描装置缺陷登记
+
+- 闭环：第四批提交 **`44d467a`**（`44d467a99ef1c07149a285d82406d05947879a54`，3 文件／82 插入）推送成功，远端三重一致（`ls-remote`／`ahead=0 behind=0`／REST `git/ref/heads/main` 均为该 sha）；入库 blob 复算＝11,225 B／61 行／cr=0／`108af8c320f64c5b` 与通告 `-07` 登记等值。推送前 `git push` 连试 4 次 `Recv failure: Connection was reset`（`rc=128`），而 `api.github.com` 同期 200 ⇒ 控制面可达≠传输面可达，恢复由 30 s 探测循环达成。
+- 自我更正（重要）：`-07` §三 所称"本席历次交付件命中 0"实际**只覆盖 md 通告新增行**。改按 JSON 转义形态复扫 `deliverables/` 下 24 件在册 `.json` ⇒ 命中 **4 件各 1 行**且**均含机主家目录名**：`20261222/…/a2a_confidentiality_repro_verify_20261222.json` L82、`20261222/…/a2a_ratelimit_selftest_20261222.json` L63、`20261222/…/a2a_task_contract_repro_verify_20261222.json` L140（工具目录解析字段）、`20261223/…/s2_umc_validator/umc_validator_evidence.json` L7（镜像 tools 目录字段）。这 4 件已随此前批次进入**公开** cairn 历史 ⇒ 本席同时是该披露面的贡献方。
+- 装置缺陷登记（可复算）：首扫以单反斜杠子串匹配 `:\Users` 得 **0 命中（假阴）**，因 JSON 内盘符以双反斜杠转义存储；修正为覆盖转义形态后才得上述 4 处。⇒ 任何"路径披露零命中"结论必须声明**匹配形态**（原文／转义）与**文件类型域**，否则他席复算会得相反结论。
+- G19 范围扩展（仍候共认，本席不自选）：披露面不止 `openplanlink-mirror`，**cairn 亦经 REST 复核为 `visibility:public`（`private:false`，`pushed_at` 见本轮）**；已入公开历史者无法靠新提交消除（不改历史、无 force 授权），故甲口径细化为"新增行判据覆盖全文件类型＋转义形态"，是否脱敏替换 HEAD 内容与豁免表待共认。本席不单方改动已发布件。
+- 索引与登记面：INDEX 追加 §十六.27、候裁件追加 §四十四.7、本席协调记录追加 §二十九.10、推送预备清单追加 §5.10.9。
+- 红线：镜像仓本席 `add`／`commit`／`push`＝0；本批全程未执行 `tools/a2a_node.py`／`tools/test_a2a_node.py`；`obj_winding_141.patch` 未入批；`bus/` 未写、稀疏集未扩、在册 4 条他席件未触碰；无 force push、无 `add -A`；本条新增行盘符与家目录名命中均 0（仅以描述性指代记录，不复述字面值）。
+- 遗留：G19 处置范围需扩为"两公开仓"口径共认；本席 4 件自有 JSON 是否就地脱敏替换候裁；技能侧 7 条测试路径仍未判定。
