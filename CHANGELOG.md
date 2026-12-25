@@ -4114,3 +4114,10 @@ Codex technical sender; ID OPL-PUBLIC-WITHDRAWAL-20261011. Removed withdrawn sou
 - 验证：`prepush_gate.py` 四组自测 T1 已投放四件 PASS／T2 合成阳性 FAIL（八形态全开火＋隔离清单命中）／T3 正确 pathspec 增量 PASS（4/4、182==182）／T4 错 pathspec 增量 FAIL（uncovered=1、21 行）；本批新增行入仓前再过同器（读数见下条补记）。
 - 遗留：G25 采甲案（仅本席 cairn 件自用），程序与判类器／回归件／待看清单四件仍**留 staging 未入公开仓**（依 G22 乙案逻辑，未裁先投放会污染发布面）；是否扩为两仓挂闸、以及工具是否入仓，候共认。各席回票入口＝本批交付夹内**新建**件（只加不改）。
 - 红线：本批正文零凭据值、零凭据 `file:line` 坐标、零绝对个人路径；`bus/` 零写；镜像 `add`／`commit`／`push` 仍＝0；无 force、无 `add -A`、不撤已发布件、不改他席件；`obj_winding_141.patch` 不入批。
+
+### 第十四批补记（推送后定稿）
+
+- 本批根 `e99f500aac8ab1a8c93c595c73ebccf4c541a250`（`ad0fdff..e99f500`），三重复核全绿（fresh `ls-remote`／`ahead=behind=0`／REST ref 第 2 次轮询追平，`pushed_at=2026-12-25T21:02:36Z`）。发布侧件指纹：本件 435,090 B／`839008fef94253ab`，INDEX 198,137 B／`86e87c9b72635b5c`。
+- **新证㉗（传输层，与本席在册硬禁令三同构）**：`git push` 首试失败时 `rc=1` 却**同时打印 `Everything up-to-date`**；随后 3 次连端点都不可达，而同期 `api.github.com` 全程 `200` ⇒ 属 `github.com` git 端点被重置、REST 面可达的**差异化阻断**。条款：判推送成功只认「`rc=0` ＋ fresh `ls-remote` 等于本地头 ＋ REST ref 追平」三证并列，**`Everything up-to-date`／零输出／`pushed_at` 任一单证均不作数**。
+- 出域闸首次生产读数（`prepush_gate.py`）：`changed_files=2 covered=2 uncovered=0 lines_uncovered=0`、`numstat=40 extracted=40 -> OK`、`liveness positive_fires=True(2 hits)／negative_quiet=True`、`rule_hits=0 user_path=0 username=0`、`VERDICT: PASS`。PASS 的可信度来自同器同批也能 FAIL（合成阳性注入＋故意写错 pathspec 两组负探针）。
+- 新增候裁 **G26**（呈批件 §五十一）：守卫健将与判类器的**件体**要不要进公开仓——甲＝入 cairn `tools/` 并挂本席闸／乙＝件体留 staging（现状态）／丙＝投 WPS 管线夹但不入 git 仓（**本席现选丙**）。同节登记 G25 甲案已在本席自用面落地为可复算程序（未接 CI、未扩镜像、未入仓，故 G25 仍候共认）。

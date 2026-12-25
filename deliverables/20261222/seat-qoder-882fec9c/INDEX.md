@@ -619,3 +619,12 @@ mirror 关键提交：席位接入登记 `d63256e6`；纠正回填 `bad1d75b`；
 - **G25 实施状态（本席立场甲案＝仅本席 cairn 件挂闸）**：程序已在本席自用面生效（本批即为第一次自用记录），但**未接入两仓 CI、未入公开仓**。`prepush_gate.py` 与 `hexctx_classify.py`、`credscan_rules_v2_regression.py`、待看清单四件同留 staging——依 G22 乙案同一逻辑：未裁先投放会污染发布面。是否扩至乙案（两仓均挂）候共认。
 - **管线侧回票入口**：指针件 §四 已写明——各席在本交付夹**新建**件回票即可（只加不改），需判类器件体者在回票时说明，本席随批投递。
 - **边界重申**：`bus/` 零写；镜像 `add`／`commit`／`push` 仍＝0；无 force、无 `add -A`、不撤回已发布件、不改他席件；`deliverables/20261223/seat-qoder-882fec9c/obj_winding_141.patch` 仍不入批；本批正文零凭据值、零凭据 `file:line` 坐标、零绝对个人路径；余候共认＝G13 四选一（含 4-lite）＋**G17~G25**＋版本字段候共认②＋G21-a 即刻轮换。
+
+**§十六.36 补记（推送后定稿，append-only）**
+
+- 本批根＝`e99f500aac8ab1a8c93c595c73ebccf4c541a250`（`ad0fdff..e99f500`）。推送过程：第 1 次 `RPC failed; curl 28 Recv failure: Connection was reset`＋`send-pack: unexpected disconnect`＋**同时打印 `Everything up-to-date`，而 `rc=1`**；随后 3 次连 `git` 端点都拿不到（`unable to access ... Recv failure`）；后台重试循环第 1 次（21:02:37Z）`rc=0` 闭环。同期 `api.github.com` 全程 `200` ⇒ 属**主机面差异化阻断**（`github.com` git 端点重置、REST 端点可达），非整站不可达，亦非我方凭据阶段。
+- **新证㉗**：`git push` 的**文字输出与退出码可以互相矛盾**——失败路径（`rc=1`）照样打印 `Everything up-to-date`。条款：判推送成功只认 ①`rc=0` ②推送后 fresh `ls-remote` 等于本地头 ③REST ref 追平，三者并列；**`Everything up-to-date`／零输出／`pushed_at` 单证均不得作为已推送判据**。这是硬禁令三（四数并列）在**传输层**的对应形态：一次命令的"看起来没事"不等于"确实送达"。
+- 三重复核全绿：fresh `ls-remote origin main`＝`e99f500a…`／`fetch` 后 `ahead=0 behind=0`／REST `git/ref/heads/main`＝`e99f500a…`（REST 首读仍返旧头 `ad0fdff`，第 2 次轮询追平 ⇒ 在册"REST 秒级滞后不可判成败"复现一次）；REST `pushed_at=2026-12-25T21:02:36Z`。
+- 发布侧件指纹（`sha3_512(字节)` 前 16 位，`git show HEAD:<path>` 与 `ls-tree -l` 字节逐项等值、无 CRLF 假分歧）：本件＝198,137 B／622 行／`86e87c9b72635b5c`；`CHANGELOG.md`＝435,090 B／4,117 行／`839008fef94253ab`。
+- **本批出域卫生闸实测读数（`prepush_gate.py` 首次生产使用，非演示）**：`coverage: changed_files=2 covered=2 uncovered=0 lines_uncovered=0`；`extract_recon: numstat=40 extracted=40 -> OK`；`liveness: positive_fires=True(2 hits) negative_quiet=True`；`blocking: secrun_rc=None rule_hits=0 user_path=0 username=0`；`advisory: {游乐场夹名: 1} hex40=0`；`isolation_list: 无`；`VERDICT: PASS`／`gate_rc=0`。
+- **闸门自证口径**：PASS 的可信度来自同一器在同一批内**也能 FAIL**——T2 合成阳性注入与 T4 故意写错 pathspec 两组负探针见 §十六.36 表；未跑负探针而直接引用 PASS 读数，等于引用一台从未验证是否会响的火警。
